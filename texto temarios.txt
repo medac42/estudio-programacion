@@ -1,0 +1,1925 @@
+
+================================================================================
+ARCHIVO: entornos desarrollo 2.docx
+================================================================================
+
+Guía de Refactorización Profesional
+Conceptos Clave y Dominio de IntelliJ IDEA
+¿Qué es la Refactorización?
+Es la técnica de reestructurar código existente sin alterar su comportamiento externo. Es como cambiar las tuberías de una casa sin que el usuario note que el agua sale distinta; simplemente ahora el sistema es más eficiente y fácil de mantener.
+Casos Habituales (Code Smells)
+Nombres Genéricos: Variables como x, data o temp.
+Métodos Largos: Funciones que requieren scroll para leerse completas.
+Números Mágicos: Valores literales (ej. 0.18) cuyo origen se desconoce.
+Código Duplicado: El famoso "Copiar y Pegar" que dispersa la lógica.
+Dominando IntelliJ IDEA
+IntelliJ es tu mejor aliado. No hagas cambios a mano; usa sus herramientas automatizadas para evitar errores humanos.
+Ejemplo Práctico: El flujo de trabajo
+Paso 1: Detectar el problema
+// Código sucio: Nombre feo y número mágico double d = cant * 1.21;
+Paso 2: Aplicar Refactorización en IntelliJ
+Pulsa Ctrl+Alt+V sobre 1.21 y nómbralo IVA_GENERAL.
+Pulsa Shift+F6 sobre d y cámbialo a precioFinal.
+Paso 3: Resultado Limpio
+final double IVA_GENERAL = 1.21; double precioFinal = cant * IVA_GENERAL;
+Guía creada para alumnos de Programación - Especialidad Calidad de Código
+
+[TABLA 1]
+Acción | Windows / Linux | macOS
+Rename (Renombrar todo) | Shift + F6 | Shift + F6
+Extract Method (Crear función) | Ctrl + Alt + M | Cmd + Opt + M
+Extract Variable (Quitar magia) | Ctrl + Alt + V | Cmd + Opt + V
+Change Signature (Cambiar params) | Ctrl + F6 | Cmd + F6
+Reformat Code (Limpiar visual) | Ctrl + Alt + L | Cmd + Opt + L
+
+
+================================================================================
+ARCHIVO: entornos desarrollo.docx
+================================================================================
+
+El Ecosistema (pom.xml)	4. Plantilla Maestra (Copiar y Entender)
+Ciclo de Vida ( JUnit)
+Validaciones (Assertions)
+5. Comandos Básicos (El Mando)
+"El 90% de los errores son una letra mal escrita. Lee la consola y respira." - Guía de Supervivencia QA
+
+
+================================================================================
+ARCHIVO: LENGUAJE DE MARCAS TIPO EXAMEN.pdf
+================================================================================
+
+--- PÁGINA 1 ---
+C I C LO
+— 1.º Curso
+AS I G N AT U R A
+Lenguaje de Marcas y
+Digitalización
+T E M AS
+Ejemplo: varios temas
+D U R AC I Ó N
+60 minutos
+📝
+M O D E L O  D E  E X A M E N
+PRÁCTICA DE EXAMEN: Estructura y formato 
+EJEMPLO
+AP E L L ID OS , N OM B R E
+FE CHA
+CAL IFICACIÓN
+ / 10
+Instrucciones generales
+Este es un modelo de examen para que conozcas la estructura y los tipos de pregunta que
+aparecerán en la prueba real. El contenido de este modelo es de temática general de informática
+y no corresponde a las preguntas del examen real.
+⚠ Importante: En la Sección 1, las respuestas incorrectas restan 0,25 puntos (mínimo 0 en esa
+sección). Si tienes dudas, deja la casilla en blanco.
+01 Verdadero o falso
+Indica si cada afirmación es verdadera (V) o falsa (F)
+2,5 puntos
+Penaliza error
+Marca con V (verdadero) o F (falso). Cada error resta 0,25 pts. Mínimo 0 en esta sección.
+N.º
+AFIRMACIÓN
+V / F
+1
+HTTP es el protocolo de transferencia de hipertexto utilizado en la web.
+2
+CSS se utiliza para definir el comportamiento dinámico de una pagina web.
+3
+Una URL es la dirección única que identifica un recurso en internet.
+4
+El puerto por defecto para HTTPS es el 80.
+5
+Un servidor web aloja paginas y las entrega a los clientes que las solicitan.
+6
+JavaScript es un lenguaje compilado que se ejecuta exclusivamente en el servidor.
+7
+Un dominio es un nombre único que identifica un sitio web en internet.
+8
+El protocolo FTP se utiliza para la transferencia de archivos entre equipos.
+9
+MySQL es un sistema operativo de codigo abierto basado en Linux.
+M E D A C  ·  F O R M A C I Ó N  P R O F E S I O N A L  —  R A M A  I N F O R M ÁT I C A
+MODELO DE EXAMEN — 3.ª Evaluación
+Curso 2025/2026  |  
+S I M U L A C R O
+
+--- PÁGINA 2 ---
+N.º
+AFIRMACIÓN
+V / F
+10
+Una cookie es un pequeño archivo que los sitios web almacenan en el navegador del usuario.
+02 Emparejar conceptos
+Relaciona cada termino de la columna A con su definicion en la columna B
+2,5 puntos
+▸ G R U P O  A  —  C O N C E P T O S  D E  R E D E S
+N.º
+COLUMNA A
+LETRA
+COLUMNA B
+1
+DNS
+A. Red de area local que conecta dispositivos en un espacio reducido
+2
+DHCP
+B. Protocolo orientado a conexión que garantiza la entrega de los datos
+3
+TCP
+C. Protocolo que asigna direcciónes IP de forma automática a los
+dispositivos
+4
+UDP
+D. Protocolo no orientado a conexión, mas rapido pero sin garantia de
+entrega
+5
+LAN
+E. Sistema que traduce nombres de dominio a direcciónes IP
+▸ G R U P O  B  —  A L M AC E N A M I E N T O  Y  M E M O R I A
+N.º
+COLUMNA A
+LETRA
+COLUMNA B
+6
+SSD
+A. Disco duro mecánico tradicional con platos giratorios
+7
+RAM
+B. Memoria volátil donde se cargan los programas en ejecucion
+8
+ROM
+C. Interfaz estándar para conectar perifericos y dispositivos externos
+9
+HDD
+D. Almacenamiento sin partes moviles, mas rapido que el disco tradicional
+10
+USB
+E. Memoria de solo lectura que contiene el firmware del sistema
+03 Detectar el intruso
+Encuentra el elemento que no pertenece a cada categoría
+1,5 puntos
+En cada fila, tacha el elemento que no pertenece a la categoría indicada.
+N.º
+CATEGORÍA
+OPCIONES
+TACHA EL
+INTRUSO
+11
+Protocolos de red
+HTTP   ·   FTP   ·   SMTP   ·   Linux
+12
+Lenguajes de
+programacion
+Python   ·   Java   ·   C++   ·   HTML
+13
+Sistemas operativos
+Windows   ·   Linux   ·   macOS   ·   Apache
+
+--- PÁGINA 3 ---
+N.º
+CATEGORÍA
+OPCIONES
+TACHA EL
+INTRUSO
+14
+Puertos de red estándar
+80   ·   443   ·   21   ·   404
+15
+Navegadores web
+Chrome   ·   Firefox   ·   Safari   ·   Outlook
+04 Completar los huecos
+Rellena los huecos usando las palabras del banco
+1,5 puntos
+Banco de palabras: HTML  ·  CSS  ·  servidor  ·  cliente  ·  HTTP  ·  DNS  ·  URL  ·  navegador  ·  protocolo  ·  IP  ·  router
+ ·  modem
+«Cuando un usuario escribe una (16)
+ en su (17)
+, el ordenador consulta al servidor (18)
+ para obtener la dirección (19)
+ del sitio web. A continuacion, se establece una conexión mediante el
+(20)
+ HTTP con el (21)
+ que aloja la pagina solicitada.»
+HUECO
+16
+17
+18
+19
+20
+21
+Respuesta
+05 Ordenar la secuencia
+Ordena cronológicamente los pasos de cada procedimiento
+2,0 puntos
+A. Ordena los pasos para configurar una red WiFi domestica numerando del 1 al 5.
+PASO
+ORDEN
+(1–5)
+a
+Conectar el router al modem mediante un cable Ethernet
+b
+Acceder al panel de configuración del router desde el navegador
+c
+Configurar el nombre de la red (SSID) y la contrasena WiFi
+d
+Enchufar el router a la corriente electrica y encenderlo
+e
+Verificar la conexión conectando un dispositivo a la red WiFi
+B. Ordena los pasos para instalar un sistema operativo desde cero numerando del 1 al 4.
+PASO
+ORDEN
+(1–4)
+f
+Crear un medio de instalación (USB booteable)
+g
+Configurar el orden de arranque en la BIOS/UEFI
+h
+Seguir el asistente de instalación (idioma, particiones, usuario)
+
+--- PÁGINA 4 ---
+PASO
+ORDEN
+(1–4)
+i
+Insertar el medio de instalación y reiniciar el equipo
+R E S U M E N  D E  P U N T U AC I Ó N
+Sección 1 — Verdadero o falso
+2,5
+Sección 2 — Emparejar conceptos
+2,5
+Sección 3 — Detectar el intruso
+1,5
+Sección 4 — Completar los huecos
+1,5
+Sección 5 — Ordenar la secuencia
+2,0
+CALIFICACION TOTAL
+10,0
+MEDAC · Formación Profesional  |  DAW 1.º — LMD  |  Modelo de examen — Curso 2025/2026
+
+
+================================================================================
+ARCHIVO: PDF. Programación. Tema 16.pdf
+================================================================================
+
+--- PÁGINA 1 ---
+16
+PROGRAMACIÓN
+Colecciones
+
+--- PÁGINA 2 ---
+/ 1. Introducción y contextualización práctica	
+4
+/ 2. Introducción a las colecciones	
+5
+/ 3. Interfaz Collection	
+5
+/ 4. Caso práctico 1: “¿Usar un array o ArrayList?”	
+7
+/ 5. Tipos genéricos	
+7
+5.1. Interfaces genéricas	
+8
+5.2. Métodos genéricos	
+9
+/ 6. Listas: Interfaz List	
+10
+6.1. ArrayList	
+11
+6.2. LinkedList	
+12
+/ 7. Conjuntos: Interfaz Set	
+13
+7.1. HashSet	
+14
+7.2. TreeSet	
+14
+7.3. LinkedHashSet	
+15
+/ 8. Interfaz Map	
+16
+/ 9. Caso práctico 2: “Eliminar elementos de la colección”	
+17
+/ 10. Colas: Interfaz Queue	
+18
+
+--- PÁGINA 3 ---
+/ 11. Iteradores	
+19
+/ 12. Resumen y resolución del caso práctico de la unidad	
+20
+/ 13. Bibliografía	
+21
+ 
+© MEDAC ISBN: 978-84-19885-69-2
+Reservados todos los derechos. Queda rigurosamente prohibida, sin la autorización escrita de los titulares del copyright, 
+bajo las sanciones establecidas en las leyes, la reproducción, transmisión y distribución total o parcial de esta obra por 
+cualquier medio o procedimiento, incluidos la reprografía y el tratamiento informático.
+
+--- PÁGINA 4 ---
+/ 1. Introducción y contextualización práctica
+En este tema hablaremos sobre las colecciones. Es un concepto bastante 
+importante, ya que permitirá realizar programas más complejos de una 
+forma mucho más sencilla.
+En Java existen multitud de colecciones y no sería viable estudiarlas todas 
+en esta unidad, no obstante, vamos a aprender y profundizar sobre las más 
+utilizadas.
+También se definirá el concepto de clases genéricas y la gran utilidad que 
+estas pueden llegar a generar.
+Por último, se verá cómo recorrer cualquier tipo de colección de una forma 
+segura mediante el uso de iteradores.
+A continuación, se presenta un caso práctico a través del cual podremos 
+aproximarnos de forma aplicada a la teoría de este tema.
+Escucha el siguiente audio donde planteamos la contextualización práctica de este tema. Encontrarás su resolución 
+en el apartado ‘Resumen y resolución del caso práctico’.
+Diferenciar los tipos de colecciones.
+Utilizar clases genéricas.
+Reconocer cuándo utilizar los diferentes tipos de colecciones.
+Saber emplear iteradores.
+Audio intro. “¿Qué colección utilizo?”
+https://on.soundcloud.com/
+QrD9KWKSbFdjbXaF6
+Fig.1. Colección de figuras.
+
+--- PÁGINA 5 ---
+5
+TEMA 16. COLECCIONES
+Programación
+/ 2. Introducción a las colecciones
+Cuando hablamos de colecciones en programación, hacemos referencia a un conjunto de elementos que se 
+encuentran almacenados de forma conjunta en una misma estructura de datos.
+Estos elementos van a potenciar la reusabilidad de código, ya que, al poder crear colecciones con una misma 
+estructura, pero con diferentes tipos, podremos aplicar lo que se conoce como métodos genéricos, o, lo que es lo 
+mismo, métodos que van a pertenecer a la colección y que se podrán ejecutar de forma independiente del tipo de 
+dato que contenga dicha colección.
+La única restricción que tienen las colecciones es que los objetos que almacenan en su interior han de ser del mismo 
+tipo o de tipos relacionados.
+Se podría decir, por tanto, que las colecciones son estructuras de datos dinámicas que permiten almacenar y 
+manipular grupos de objetos del mismo tipo proporcionando diferentes formas de almacenar elementos, como 
+listas, conjuntos y mapas.
+Las colecciones están disponibles en muchos otros lenguajes de programación, como C++ o Python. En Java, para 
+poder utilizarlas, necesitamos la clase Collection y el siguiente import:
+Los métodos genéricos que se emplearán son los que se muestran en la siguiente tabla:
+/ 3. Interfaz Collection
+Ya se ha visto que todas las colecciones hacen uso de un conjunto de métodos genéricos. Para su implementación, 
+Java proporciona un conjunto de estructuras que comparten dicho conjunto de métodos, es decir, una interfaz. 
+Dicha interfaz se denomina Collection.
+La interfaz Collection representa una colección de objetos cuyo propósito principal es proporcionar métodos 
+comunes para manipular y trabajar con colecciones de elementos en Java.
+Método
+Descripción
+intsize()
+Devuelve la cantidad de elementos que tiene la colección.
+Void add(Object ob)
+Agrega a la colección el elemento que se pasa por parámetro.
+Void addAll(Collection c)
+Agrega a la colección todos los elementos de la 
+colección que se pasa por parámetro.
+Boolean remove(Object ob)
+Elimina de la colección el elemento que se pasa por parámetro.
+Boolean is Empty()
+Elimina todos los elementos de la colección que se 
+encuentran en la colección que se pasa por parámetro.
+voidclear()
+Elimina todos los elementos de la colección.
+Tabla 1. Métodos comunes de las colecciones.
+importjava.util.Collection;
+
+--- PÁGINA 6 ---
+6
+TEMA 16. COLECCIONES
+Programación
+La siguiente figura muestra los tipos fundamentales de estructuras que implementa la interfaz:
+Como se puede observar en la imagen, la interfaz Collection es una interfaz raíz en la jerarquía de colecciones de 
+Java. Otros tipos de colecciones, como List, Set y Queue, extienden esta interfaz:
+•  Lista (List): Es una colección ordenada que permite elementos duplicados. Sus elementos están indexados y 
+se puede acceder a ellos por su posición. Algunas implementaciones comunes de la interfaz List son ArrayList, 
+LinkedList y Vector.
+•  Conjunto (Set): Es una colección que no permite elementos duplicados. No tienen un orden específico de 
+elementos. Algunas implementaciones comunes de la interfaz Set son HashSet, TreeSet y LinkedHashSet.
+•  Cola (Queue): Es una colección que sigue el principio FIFO (First In, FirstOut). Los elementos se insertan al 
+final y se eliminan del principio. Algunas implementaciones comunes de la interfaz Queue son LinkedList, 
+PriorityQueue, etc.
+•  Mapa (Map): Es una colección de pares clave-valor, donde cada clave está asociada con un único valor. Las 
+claves no pueden ser duplicadas, pero los valores pueden serlo. Algunas implementaciones comunes de la 
+interfaz Map son HashMap, TreeMap, LinkedHashMap, etc.
+El uso de las colecciones no garantiza un orden específico para los elementos. Estas pueden contener elementos 
+duplicados, por lo que una de sus principales características es la definición de métodos para agregar elementos, 
+eliminar elementos, verificar la existencia de elementos, obtener el tamaño de la colección, entre otros.
+Fig.2. Interfaz Collection.
+
+--- PÁGINA 7 ---
+7
+TEMA 16. COLECCIONES
+Programación
+/ 4. Caso práctico 1: “¿Usar un array o ArrayList?”
+Planteamiento: Tanto los arrays como los ArrayList son estructuras de datos importantes, pero se utilizan en 
+diferentes situaciones. Los arrays son adecuados cuando se conoce de antemano el tamaño fijo de los elementos 
+y se necesita un acceso rápido a los mismos. Son más eficientes en términos de memoria y rendimiento, ya que los 
+elementos se almacenan de forma contigua en la memoria. Sin embargo, no pueden cambiar de tamaño una vez que 
+se han creado, lo que puede ser limitante en algunas situaciones. Por otro lado, los ArrayList son una implementación 
+de la interfaz List en Java y ofrecen una mayor flexibilidad en términos de tamaño dinámico. Permiten agregar, 
+eliminar y modificar elementos de manera más sencilla, ya que se encargan automáticamente de redimensionarse 
+según sea necesario.
+Nudo: ¿Es mejor utilizar arrays convencionales o utilizar la clase ArrayList?
+Desenlace:
+La clase ArrayList, como clase que es, ya tiene implementadas una serie de funciones y una estructura interna 
+totalmente probada y que funciona correctamente. Esto va a hacer que un problema complicado de resolver mediante 
+arrays convencionales, si conocemos las funciones de la clase ArrayList, sea mucho más fácil de implementar.
+Entre las acciones que podríamos hacer de una forma mucho más cómoda con ArrayList, podrían estar ordenar el 
+array, recorrerlo, buscar un elemento dentro de él, etc.
+En resumen, se recomienda utilizar arrays cuando se conoce el tamaño fijo de los elementos y se necesita un acceso 
+rápido, mientras que los ArrayList son más adecuados cuando se requiere un tamaño dinámico y una manipulación 
+más flexible de los elementos.
+/ 5. Tipos genéricos
+Ya se ha dicho que las colecciones emplean métodos genéricos, pero ¿a qué se hace referencia exactamente? En Java 
+existe lo que se llaman tipos genéricos o tipos parametrizados. Este tipo de datos tienen gran relevancia y pueden 
+llegar a ser muy útiles, ya que van a permitir crear funcionalidades donde se pueda elegir el tipo de dato con el que 
+se va a operar.
+Concretamente, van a permitir crear plantillas de funcionalidades donde el tipo de dato con el que operen vendrá 
+dado por parámetro, lo que constituirá su mayor ventaja. Trabajan directamente con el tipo que se le pase por 
+parámetro, sin necesidad de hacer castings ni que los tipos sean compatibles entre sí.
+Fig.3. Diferencias entre array y ArrayList.
+
+--- PÁGINA 8 ---
+8
+TEMA 16. COLECCIONES
+Programación
+En el uso de los genéricos, se podrán emplear solamente objetos, es decir, los tipos primitivos (como int, char, 
+double, etc.), no se pueden utilizar directamente como argumentos para parámetros de tipo en clases genéricas. 
+Esto se debe a que Java solo admite tipos de referencia como argumentos de tipo en clases genéricas.
+Sin embargo, para manejar tipos primitivos en clases genéricas, Java proporciona clases envolventes (wrapper 
+classes) que encapsulan los tipos primitivos. Estas clases envolventes son:
+•  Integer para int.
+•  Long para long.
+•  Short para short.
+•  Byte para byte.
+•  Float para float.
+•  Double para double.
+•  Character para char.
+•  Boolean para boolean.
+La figura 4 muestra una clase de tipo genérico:
+En esta clase, MiClase, T es un parámetro de tipo genérico. Podemos usar este parámetro para definir el tipo de 
+datos de los campos, métodos y constructores de la clase. Al crear una instancia de MiClase, proporcionamos el tipo 
+concreto que deseamos utilizar entre los corchetes angulares (<>), también llamados operador diamante.
+5.1. Interfaces genéricas
+Las interfaces genéricas en Java permiten definir interfaces que pueden trabajar con tipos de datos genéricos. 
+Esto proporciona flexibilidad, al diseñar componentes que pueden trabajar con diferentes tipos de datos de manera 
+segura y sin necesidad de realizar conversiones de tipo.
+Fig.4. Clase genérica Integer.
+
+--- PÁGINA 9 ---
+9
+TEMA 16. COLECCIONES
+Programación
+El siguiente código (figura 5) muestra un ejemplo de interfaz genérica:
+En este ejemplo, MiInterfaz es una interfaz genérica que tiene un parámetro de tipo T. La implementación 
+ImplementacionInterfaz especifica que va a trabajar con objetos de tipo Integer. Cuando se llama al método 
+mostrarTipo de la interfaz con un objeto Integer, imprime el nombre de la clase del objeto.
+5.2. Métodos genéricos
+Los métodos genéricos en Java permiten escribir métodos que pueden trabajar con diferentes tipos de datos de 
+manera segura, sin tener que especificar el tipo de datos en el momento de escribir el método. Esto proporciona 
+flexibilidad y reutilización de código, al escribir algoritmos que funcionan con múltiples tipos de datos.
+Fig.5. Interfaz genérica.
+Fig.6. Métodos genéricos.
+
+--- PÁGINA 10 ---
+10
+TEMA 16. COLECCIONES
+Programación
+En el ejemplo de código anterior (figura 6), el método intercambiar es un método genérico que puede trabajar con 
+cualquier tipo de array (T[]). Dentro del método, se utiliza el tipo genérico T para intercambiar los elementos en las 
+posiciones i y j del array.
+Al llamar al método intercambiar, se puede pasar cualquier tipo de array (por ejemplo, un array de enteros Integer[] 
+o un array de cadenas String[]) y el método funcionará correctamente. Java deduce automáticamente el tipo de 
+datos en función del contexto en el que se utiliza el método genérico.
+/ 6. Listas: Interfaz List
+La interfaz List en Java representa una colección ordenada e indexada que permite elementos duplicados.
+Algunos de los métodos comunes proporcionados por la interfaz List incluyen:
+•  add(E elemento): Se utiliza para agregar un elemento al final de la lista tomando como argumento el elemento 
+que se va a agregar y devolviendo ‘true’ si el elemento se agregó correctamente.
+•  remove(Object objeto): Se emplea para eliminar la primera ocurrencia del objeto especificado de la lista 
+tomando como argumento el objeto que se va a eliminar y devolviendo ‘true’ si se eliminó correctamente.
+•  get(intindice): Se usa para obtener el elemento en la posición especificada por el índice tomando como 
+argumento el índice del elemento que se desea obtener y devolviendo el elemento en la posición especificada.
+•  set(intindice, E elemento): Se utiliza para reemplazar el elemento en la posición especificada por el índice 
+con el elemento especificado tomando como argumentos el índice donde se va a realizar la sustitución y el 
+nuevo elemento, y devolviendo el elemento anterior en la posición especificada.
+•  indexOf(Object objeto): Se usa para obtener el índice de la primera ocurrencia del objeto especificado en la 
+lista tomando como argumento el objeto cuyo índice se desea obtener y devolviendo el índice de la primera 
+ocurrencia del objeto, o -1 si el objeto no está presente en la lista.
+•  subList(intfromIndex, inttoIndex): Se emplea para obtener una vista de sublista de la lista original, desde 
+el índice fromIndex (inclusive) hasta el índice toIndex (exclusive) tomando como argumentos los índices de 
+inicio y fin de la sublista y devolviendo una lista que es una vista de la sublista de la lista original.
+Vídeo 1. “Creación y uso de una clase 
+genérica”
+https://bit.ly/2DsFLc2
+
+--- PÁGINA 11 ---
+11
+TEMA 16. COLECCIONES
+Programación
+La siguiente imagen (figura 7) muestra el código empleado para hacer uso de los distintos métodos de la interfaz 
+List:
+6.1. ArrayList
+Es una implementación de la interfaz List que utiliza un array dinámico para almacenar los elementos. Veamos 
+algunas características clave de ArrayList:
+•  Acceso rápido: Los elementos se pueden acceder rápidamente mediante sus índices.
+•  Rendimiento de acceso aleatorio: Ofrece un buen rendimiento para el acceso aleatorio y la recuperación de 
+elementos por índice.
+•  Modificaciones costosas: Las inserciones y eliminaciones en el medio de un ArrayList pueden ser costosas, ya 
+que pueden requerir desplazar los elementos posteriores para hacer espacio para el nuevo elemento o llenar 
+el espacio dejado por el elemento eliminado.
+Fig.7. Ejemplos de uso de los métodos de la interfaz List.
+Las implementaciones de la interfaz List, como ArrayList y LinkedList, 
+proporcionan diferentes características de rendimiento y uso de memoria, 
+lo que las hace adecuadas para diferentes situaciones y requisitos de 
+aplicación.
+Sabías que...
+
+--- PÁGINA 12 ---
+12
+TEMA 16. COLECCIONES
+Programación
+El siguiente código (figura 8) muestra un ejemplo de uso:
+6.2. LinkedList
+Es otra implementación de la interfaz List que utiliza una estructura de lista doblemente enlazada para almacenar 
+los elementos. Algunas características clave de LinkedList son:
+•  Inserciones y eliminaciones eficientes: Ofrece un mejor rendimiento para operaciones de inserción y 
+eliminación en comparación con ArrayList.
+•  Acceso secuencial menos eficiente: El acceso secuencial a los elementos en una LinkedList puede ser menos 
+eficiente que en un ArrayList.
+•  Uso de memoria: Utiliza más memoria que ArrayList debido a la sobrecarga de almacenar referencias 
+adicionales para los enlaces entre los nodos.
+Fig.8. Ejemplo de uso de ArrayList.
+
+--- PÁGINA 13 ---
+13
+TEMA 16. COLECCIONES
+Programación
+El siguiente código (figura 9) muestra un ejemplo de uso:
+/ 7. Conjuntos: Interfaz Set
+La interfaz Set en Java representa una colección que no permite elementos duplicados.
+Las características clave de la interfaz Set son:
+•  Elementos únicos: Los elementos en un conjunto son únicos, lo que significa que no puede haber duplicados 
+en un conjunto.
+•  No hay orden garantizado: Los elementos en un conjunto no tienen un orden específico. La implementación 
+concreta puede almacenar los elementos en cualquier orden y este orden puede cambiar con el tiempo.
+•  Operaciones de conjuntos: La interfaz Set proporciona operaciones comunes de conjuntos, como agregar 
+elementos, eliminar elementos, verificar la existencia de elementos y realizar operaciones de conjuntos como 
+unión, intersección y diferencia.
+•  Implementaciones: Java proporciona varias implementaciones de la interfaz Set, como HashSet, TreeSet y 
+LinkedHashSet, que difieren en sus características y rendimiento.
+Fig.9. Ejemplo de uso de ArrayList.
+Audio 1. “Diferencias entre ArrayList y 
+LinkedList”
+https://on.soundcloud.com/
+zQvwTvq4zgwSd9fg8
+
+--- PÁGINA 14 ---
+14
+TEMA 16. COLECCIONES
+Programación
+7.1. HashSet
+Se trata de una implementación de la interfaz Set que utiliza una tabla hash para almacenar elementos. Algunas 
+características clave de HashSet incluyen:
+•  Rendimiento de búsqueda rápido: Debido a su estructura de tabla hash, ofrece un excelente rendimiento 
+para operaciones de búsqueda (contains, add, remove), con complejidad O(1) en promedio.
+•  No hay orden garantizado: Los elementos no tienen un orden específico. La iteración sobre un HashSet 
+puede producir resultados en un orden diferente al orden en que se insertaron los elementos.
+•  Elementos únicos: Los elementos son únicos. Si intentamos agregar un elemento que ya está presente en el 
+conjunto, la operación de agregar no tendrá efecto.
+•  Implementación eficiente: HashSet es una de las implementaciones de conjuntos más eficientes en Java y se 
+utiliza comúnmente cuando se necesitan elementos únicos sin un orden específico.
+La siguiente imagen (figura 10) muestra un ejemplo de uso:
+7.2. TreeSet
+Se trata de una implementación de la interfaz Set que emplea un árbol binario balanceado para almacenar los 
+elementos. Algunas características clave de TreeSet son:
+•  Orden natural: Los elementos están ordenados según su orden natural. Si estos implementan la interfaz 
+Comparable, se utiliza su orden natural para la clasificación.
+•  Rendimiento de búsqueda eficiente: Debido a su estructura de árbol, TreeSet ofrece un buen rendimiento 
+para operaciones de búsqueda, inserción y eliminación.
+•  Elementos únicos: Al igual que otras implementaciones de conjuntos, los elementos en un TreeSet son únicos.
+•  Implementación de conjunto ordenado: TreeSet es una opción ideal cuando se necesita un conjunto ordenado 
+de elementos según un criterio específico, como orden alfabético o numérico.
+Fig.10. Ejemplo de uso de HashSet.
+
+--- PÁGINA 15 ---
+15
+TEMA 16. COLECCIONES
+Programación
+La siguiente imagen (figura 11) muestra un ejemplo de uso:
+7.3. LinkedHashSet
+Se trata de una implementación de la interfaz Set que combina las características de HashSet y LinkedList. Algunas 
+características clave de LinkedHashSet son:
+•  Orden de inserción: A diferencia de lo que ocurre en HashSet, los elementos se mantienen en el orden en que 
+fueron insertados.
+•  Rendimiento similar a HashSet: En términos de rendimiento, LinkedHashSet es muy similar a HashSet para 
+operaciones de búsqueda, inserción y eliminación.
+•  Elementos únicos: Al igual que otras implementaciones de conjuntos, los elementos, aquí, son únicos.
+•  Implementación de conjunto con orden de inserción: LinkedHashSet es útil cuando se necesita un conjunto 
+que mantenga el orden de inserción de los elementos, aprovechando la eficiencia de las operaciones de 
+HashSet.
+La siguiente imagen (figura 12) muestra un ejemplo de uso:
+Fig.11. Ejemplo de uso de TreeSet.
+Fig.12. Ejemplo de uso de LinkedHashSet.
+
+--- PÁGINA 16 ---
+16
+TEMA 16. COLECCIONES
+Programación
+/ 8. Interfaz Map
+La interfaz Map en Java representa una colección de pares clave-valor, donde cada clave está asociada a un único 
+valor. Algunas características fundamentales de la interfaz Map son:
+•  Pares clave-valor: Los elementos se almacenan como pares clave-valor, donde cada clave está asociada a un 
+único valor. Las claves deben ser únicas en un Map, pero los valores pueden ser duplicados.
+•  Acceso eficiente: Se puede acceder a los elementos eficientemente mediante sus claves permitiendo recuperar 
+el valor asociado con una clave específica.
+•  No hay orden específico: A diferencia de las colecciones ordenadas como List o LinkedHashSet, los Map no 
+mantienen un orden específico de sus elementos. Sin embargo, algunas implementaciones de Map, como 
+LinkedHashMap, pueden mantener el orden de inserción.
+•  Implementaciones: Java proporciona varias implementaciones de la interfaz Map, como HashMap, TreeMap, 
+LinkedHashMap, etc., que difieren en sus características y comportamientos.
+Algunos de los métodos comunes proporcionados por la interfaz Map incluyen put(K clave, V valor), get(Object 
+clave), remove(Object clave), containsKey(Object clave), containsValue(Object valor), keySet(), values(), 
+entrySet(), entre otros.
+La siguiente imagen (figura 13) muestra un ejemplo de uso:
+En este ejemplo, se crea un HashMap llamado mapa para almacenar nombres como claves y edades como valores. 
+Luego se agregan elementos al mapa con el método put(), se accede a un valor específico con el método get(), se 
+verifica la existencia de una clave con el método containsKey() y se elimina un elemento con el método remove().
+El uso de Map es fundamental en muchos programas Java, ya que proporciona una forma eficiente de asociar datos 
+relacionados entre sí mediante claves y valores. Las implementaciones de Map son ampliamente utilizadas en una 
+variedad de aplicaciones, como la gestión de configuraciones, el almacenamiento de datos en caché, la indexación 
+de información, etc.
+Fig.13. Ejemplo de uso de HashMap.
+
+--- PÁGINA 17 ---
+17
+TEMA 16. COLECCIONES
+Programación
+En el siguiente recurso podrás aprender más sobre el apartado anterior.
+/ 9. Caso práctico 2: “Eliminar elementos de la 
+colección”
+Planteamiento: Las colecciones nos permiten almacenar y manipular grupos de objetos de manera eficiente y 
+organizada. Con el uso adecuado de las mismas, podemos mejorar el rendimiento de nuestras aplicaciones y facilitar 
+tareas como la búsqueda, la clasificación y el filtrado de datos. Además, las colecciones ofrecen una amplia gama de 
+métodos y operaciones que simplifican el manejo de datos y nos ahorran tiempo y esfuerzo en la implementación de 
+funcionalidades comunes. Conocer y utilizar correctamente las colecciones nos permite escribir código más limpio, 
+modular y escalable, lo que contribuye a un desarrollo más eficiente y efectivo de nuestras aplicaciones.
+Nudo: Implementa una aplicación que inserte 50 números enteros aleatorios entre 1 y 10, que puedan estar repetidos. 
+A continuación, elimina todos los elementos que valen 3 mostrando la colección antes y después de la eliminación.
+Desenlace:
+La solución que se ha realizado es la planteada en el código de la figura 14.
+En la resolución del ejercicio se podría haber prescindido de la variable ‘eliminado’ y del propio cuerpo del bucle 
+mediante la sentencia while(lista.remove(3)) o emplear el método global removeAll de la siguiente manera: lista.
+removeAll(3);
+Existen diferentes tipos de mapas en Java, cada uno con sus propias 
+características y usos específicos. Algunos de los más comunes son: 
+HashMap, TreeMap, LinkedHashMap, EnumMap y ConcurrentHashMap.
+Sabías que...
+Fig.14. Resolución del caso práctico.
+
+--- PÁGINA 18 ---
+18
+TEMA 16. COLECCIONES
+Programación
+/ 10. Colas: Interfaz Queue
+La interfaz Queue en Java representa una estructura de datos de cola, que sigue el principio FIFO (First-In, First-
+Out), lo que significa que el elemento que se inserta primero es el primero en ser eliminado. Algunas características 
+clave de la interfaz Queue son:
+•  Operaciones de cola: Define operaciones comunes para trabajar con colas, como offer(E elemento) para 
+agregar un elemento al final de la cola, poll() para eliminar y devolver el elemento en la parte delantera de la 
+cola, y peek() para obtener el elemento en la parte delantera de la cola sin eliminarlo.
+•  Iteración: También hereda los métodos de la interfaz Collection, lo que permite iterar sobre los elementos de 
+la cola utilizando iteradores.
+•  No acepta elementos nulos: Dependiendo de la implementación específica, algunas clases que implementan 
+Queue pueden no permitir elementos nulos.
+•  Implementaciones: Java proporciona varias implementaciones de la interfaz Queue, como LinkedList, 
+PriorityQueue y ArrayDeque, cada una con sus propias características y comportamientos.
+•  Colas de prioridad: La interfaz Queue también se usa comúnmente para implementar colas de prioridad, 
+donde los elementos se eliminan de acuerdo con su prioridad, en lugar de seguir un estricto orden FIFO.
+La siguiente imagen (figura 15) muestra un ejemplo de uso:
+En este ejemplo, se crea una cola utilizando la implementación LinkedList. Se agregan elementos a la cola utilizando 
+el método offer(), se recupera y elimina el primer elemento de la cola empleando el método poll(), y se recupera el 
+primer elemento sin eliminarlo usando el método peek(). La salida del programa muestra cómo cambia el contenido 
+de la cola después de cada operación.
+Las colas son útiles en situaciones donde los elementos deben ser procesados en el orden en que llegan, como en la 
+implementación de tareas en un sistema de procesamiento de mensajes, en la gestión de trabajos en un sistema de 
+planificación, o en el procesamiento de eventos en un programa de simulación.
+Fig.15. Ejemplo de uso de Queue.
+Existen varias clases que se pueden utilizar para implementar una cola 
+(Queue). Algunas de las comunes son: LinkedList y PriorityQueue.
+Sabías que...
+
+--- PÁGINA 19 ---
+19
+TEMA 16. COLECCIONES
+Programación
+/ 11. Iteradores
+En Java, los iteradores se utilizan para recorrer y acceder a los elementos de una colección de manera secuencial. 
+Proporcionan un medio para acceder a los elementos de una colección sin exponer la estructura interna de la misma.
+Los iteradores nos van a aportar tres métodos:
+•  next(): Devuelve el valor del elemento en el que está el iterador.
+•  hasNext(): Indica si hay un elemento siguiente en el orden de iteración.
+•  remove(): Eliminará el elemento que tenga el iterador de la colección.
+Los iteradores se pueden usar de forma transparente al usuario mediante el bucle ‘for-each’. Este tipo de bucle recorre 
+una colección utilizando iteradores, pero sin que el programador tenga que definirlos. Su sintaxis es la siguiente:
+Donde:
+•  ‘tipo’ es el tipo de dato que contiene la colección.
+•  ‘nombrevariable’ es el nombre de la variable iteradora.
+•  ‘Colecction’ es la colección que vamos a recorrer.
+La siguiente figura muestra un ejemplo de uso de los iteradores:
+En este ejemplo:
+•  Se crea una lista de cadenas llamada ‘lista’ y se agregan algunos elementos a ella.
+•  Se obtiene un iterador para la lista utilizando el método ‘iterator()’ de la interfaz List.
+for( tipo nombrevariable : Colecction )
+Fig.16. Ejemplo de uso de los iteradores.
+
+--- PÁGINA 20 ---
+20
+TEMA 16. COLECCIONES
+Programación
+•  Se opera sobre la lista utilizando un bucle ‘while’. En cada iteración, verificamos si hay más elementos 
+disponibles utilizando el método ‘hasNext()’ del iterador y, si es así, obtenemos el siguiente elemento 
+utilizando el método ‘next()’.
+•  Se trata de un elemento común en Java para recorrer colecciones como listas, conjuntos y mapas, ya que 
+proporciona un enfoque limpio y seguro para acceder a los elementos de una colección sin preocuparse por 
+los detalles de la implementación subyacente.
+/ 12. Resumen y resolución del caso práctico de la unidad
+A lo largo de este tema hemos visto qué son las colecciones, las cuales nos permiten almacenar, dentro de un mismo 
+contenedor, muchos elementos del mismo tipo, y los datos genéricos, que nos permiten crear tanto clases como 
+métodos sin especificar los datos, para más tarde poder usarlos con los tipos de datos que necesitemos.
+Hemos profundizado en las colecciones más importantes, que son las listas, los mapas y los conjuntos, cada uno con 
+una serie de propiedades que los hace únicos y capaces de resolver problemas totalmente diferentes.
+También hemos aprendido el concepto de iterador y que gracias a él podemos recorrer cualquier tipo de colección, 
+sea cual sea el tipo de dato del que esté formada, de una forma eficiente y segura. Esto es así porque los iteradores 
+implementan métodos para no sobrepasar los límites de las colecciones.
+Vídeo 2. “Ejemplo de uso de iteradores”
+https://bit.ly/2ByjTem
+ArrayList
+LinkedList
+HashSet
+LinkedHashSet
+List
+Set
+Map
+Queue
+Iteradores
+Interfaz collection
+Genéricos
+COLECCIONES
+Fig.17. Esquema resumen del tema.
+
+--- PÁGINA 21 ---
+21
+TEMA 16. COLECCIONES
+Programación
+Resolución del caso práctico de la unidad
+Una de las ventajas de las colecciones es su gran número de elementos. Estos nos pueden sacar de un aprieto si 
+sabemos cómo utilizarlos, pero claro, esto puede ser un arma de doble filo, ya que, al haber tantas opciones para 
+elegir y cada una de ellas tener tantos métodos diferentes, puede que no sepamos por cuál decidirnos, terminando 
+así utilizando la más básica, los arrays convencionales.
+Una muy buena práctica sería anotar, en una lista, los distintos tipos de colecciones disponibles junto a su utilidad, 
+para poder consultar dicha lista y decidir de una forma más fácil, ya que podríamos comparar cada nuevo caso que 
+se nos presente con los ejemplos de ese listado y así establecer un símil que nos ayude a decidirnos.
+Un ejemplo de esto podría ser que necesitáramos obtener una cantidad de números no repetidos, para lo cual 
+podríamos utilizar un HashSet, ya que por definición este no deja tener números duplicados; de este modo, 
+evitaríamos utilizar un array y tener que gestionar la no repetición de elementos.
+Las listas, las podríamos emplear para almacenar datos que acepten números repetidos, como, por ejemplo, las 
+notas de una clase. Los mapas los podremos usar cuando necesitemos acceder rápidamente a un dato ligado a una 
+clave, como, por ejemplo, los datos de una persona, siendo el DNI su clave.
+/ 13. Bibliografía
+Amor, R. V. (2020, 6 de marzo). Introducción a Colecciones en Java - Adictos al trabajo. Adictos Al Trabajo. Recuperado de: 
+https://adictosaltrabajo.com/2015/09/25/introduccion-a-colecciones-en-java/
+Bloch, J. (2018). Effective Java (3.a ed.). Addison-Wesley.
+Caro, C. M., Ramos, A. N. y Barceló, A. V. (2002). Introducción a la programación con orientación a objetos. Prentice Hall.
+Flujos de datos (s. f.). Recuperado de: http://www.sc.ehu.es/sbweb/fisica/cursoJava/fundamentos/archivos/flujos.htm
+Knuth, D. E. (1997). The Art of Computer Programming (Vol. 1: Fundamental Algorithms) (3.a ed.). Addison-Wesley.
+Manuel, P. G. J. (2022). Entornos de desarrollo. Ediciones Paraninfo, S.A.
+Ojeda, F. C. (2001). Introducción a la programación. Anaya Multimedia.
+Schildt, H. (2018). Java: The complete reference (11.a ed.). McGraw-Hill Education.
+
+
+================================================================================
+ARCHIVO: PDF. Programación. Tema 17.pdf
+================================================================================
+
+--- PÁGINA 1 ---
+17
+PROGRAMACIÓN
+Interfaces gráficas de usuario
+
+--- PÁGINA 2 ---
+/ 1. Introducción y contextualización práctica	
+4
+/ 2. Crear un proyecto con interfaz gráfica	
+5
+/ 3. Elementos gráficos básicos	
+6
+3.1. Botones: JButton	
+6
+3.2. Elección múltiple: JCheckBox	
+7
+3.3. Botón de radio: JRadioButton y ButtonGroup	
+7
+3.4. Lista de valores: JComboBox	
+7
+/ 4. Tablas	
+8
+/ 5. Layouts	
+9
+5.1. Flowlayout y GridLayout	
+10
+/ 6. Ventanas de información	
+10
+/ 7. Caso práctico 1: “Problemas de adaptación a la ventana”	
+11
+/ 8. Ventanas de peligro y error	
+12
+/ 9. Ventana personalizada y preguntas	
+14
+/ 10. Ventanas para apertura y cierre de ficheros	
+15
+/ 11. Caso práctico 2: “Abuso de los menús”	
+16
+/ 12. Menús	
+17
+
+--- PÁGINA 3 ---
+/ 13. Creación y comunicación entre ventanas	
+18
+/ 14. Resumen y resolución del caso práctico de la unidad	
+19
+/ 15. Bibliografía	
+20
+ 
+© MEDAC ISBN: 978-84-19885-69-2
+Reservados todos los derechos. Queda rigurosamente prohibida, sin la autorización escrita de los titulares del copyright, 
+bajo las sanciones establecidas en las leyes, la reproducción, transmisión y distribución total o parcial de esta obra por 
+cualquier medio o procedimiento, incluidos la reprografía y el tratamiento informático.
+
+--- PÁGINA 4 ---
+/ 1. Introducción y contextualización práctica
+En esta unidad vamos a ver cómo podemos crear un proyecto en NetBeans 
+con interfaz gráfica. Para ello, vamos a identificar los elementos más 
+básicos con los que podremos hacer la gran mayoría de las interfaces que 
+necesitemos. Además, veremos cómo podemos utilizarlos, hacer que se 
+adapten a las interfaces y darles una funcionalidad concreta, por ejemplo, 
+que al pulsar un botón haga algo.
+A continuación se tratará el uso de ventanas de diálogo que ya están implementadas y para las cuales no será necesario 
+realizar su diseño de cero, por ejemplo, para la selección de ficheros. Además de las ventanas ya implementadas, se 
+verá cómo crear varias ventanas en una misma aplicación y hacer que conecten entre ellas añadiendo menús.
+A continuación, se presenta un caso práctico a través del cual podremos aproximarnos de forma aplicada a la teoría 
+de este tema.
+Escucha el siguiente audio donde planteamos la contextualización práctica de este tema. Encontrarás su resolución 
+en el apartado ‘Resumen y resolución del caso práctico’.
+Elaborar programas con interfaz gráfica.
+Conocer los diferentes elementos de la interfaz gráfica.
+Gestionar interfaces gráficas.
+Realizar programas con más de una ventana gráfica.
+Conocer los diferentes elementos de la interfaz gráfica.
+Trabajar con eventos.
+Audio Intro. “Uso de la interfaz gráfica 
+avanzado”
+http://bit.ly/3ogic8z
+Fig.1. Interfaz gráfica.
+
+--- PÁGINA 5 ---
+5
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+/ 2. Crear un proyecto con interfaz gráfica
+Hasta el momento, nuestros programas siempre han funcionado de la misma forma, pidiendo información al 
+usuario para que la introduzca por teclado, procesando dicha información y mostrando por pantalla el resultado del 
+procesamiento.
+Ahora vamos a ver cómo podemos hacer que nuestros programas tengan una interfaz gráfica, donde podremos 
+colocar elementos para que el usuario interactúe con ellos, tales como botones, cajas de texto, etiquetas, tablas, 
+etc. A partir de este momento, nuestros programas dejarán de usar la consola para pasar a tener una interfaz gráfica 
+totalmente funcional.
+Para la creación de las interfaces gráficas en Java, vamos a utilizar la biblioteca SWING, la cual nos va a proveer de 
+todo lo necesario para poder crear ventanas totalmente funcionales de una forma rápida y sencilla. Esta biblioteca 
+ya viene integrada en la propia JDK de Java, así que no tendremos que instalar nada para poder utilizarla.
+Para crear un proyecto con interfaz gráfica seguiremos los siguientes pasos:
+1. Pulsamos en nuevo proyecto y seleccionamos ‘Java application’.
+2. Ponemos el nombre de nuestro proyecto, elegimos dónde queremos que se guarde y, donde pone ‘Createmain 
+class’, lo tenemos que deseleccionar. De esta forma no creará la clase principal y tendremos un proyecto vacío.
+3. Una vez hecho esto, en el paquete principal (que estará vacío), pulsamos con el botón derecho y elegimos 
+Nuevo y ‘JFrame form’. Esto es una ventana de interfaz gráfica.
+4. Le ponemos el nombre a nuestra ventana. Lo que vamos a crear es una clase que hereda de javax.swing.
+Jframe, por lo que el nombre de las ventanas seguirá la nomenclatura de las clases.
+5. Ahora pulsamos en ejecutar el proyecto y nos aparecerá un diálogo diciendo que no hay clase principal, con la 
+ventana que acabamos de crear (figura), pulsamos en aceptar y ya tendremos configurado el proyecto para 
+que esta sea la clase que se ejecute en primer lugar, es decir, que tenga interfaz gráfica por defecto.
+Fig.2. Proyecto vacío con interfaz gráfica.
+Cuando queramos escribir código que se ejecute en nuestra aplicación 
+con interfaz gráfica, deberemos hacerlo en el constructor, justo debajo 
+de la función initComponents(),
+Sabías que...
+
+--- PÁGINA 6 ---
+6
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+/ 3. Elementos gráficos básicos
+Vamos a empezar a ver los elementos gráficos más básicos que podemos utilizar en nuestros proyectos:
+•  JLabel: Etiqueta empleada para mostrar un texto cualquiera en nuestras ventanas.
+•  JTextField: Caja de texto, donde vamos a poder escribir/introducir un texto cualquiera en nuestras ventanas.
+•  JTextArea: Otro tipo de caja de texto, donde vamos a poder escribir/introducir un texto cualquiera en 
+nuestras ventanas, pero, a diferencia del JTextField, este puede tener varias líneas escritas.
+Todos los elementos los vamos a poder encontrar en la paleta de componentes, y para poder ponerlos en nuestra 
+ventana bastará con seleccionarlos y arrastrarlos. Inmediatamente después de arrastrarlos, se colocarán donde los 
+hayamos soltado.
+Con estos elementos podremos hacer dos operaciones: cambiarles el texto y obtener el texto que tienen.
+Las funciones para cambiar y obtener el texto son:
+•  getText(): Esta función devuelve el texto que hay en el JLabel, JTextField o JTextArea.
+•  setText(String texto): Esta función modifica el texto del JLabel, JTextField o JTextArea, modificándolo por el 
+que le pasamos como parámetro.
+3.1. Botones: JButton
+Los JButton son botones que podremos poner en nuestras ventanas gráficas para poder interactuar con ellos. La 
+idea es bastante simple, tenemos un botón que al pulsarlo ejecutará una acción.
+Los botones, al igual que todos los elementos, se encuentran en la paleta de componentes, y para poder ponerlos en 
+nuestra ventana basta con seleccionarlos y arrastrarlos donde queramos.
+Para cambiar y obtener el texto del botón, tenemos los métodos getTexty setText, al igual que con los JLabel, 
+JTextField y JTextArea.
+Para hacer que un botón ejecute una acción al pulsarlo, tendremos que sobrecargar el evento actionPerformed, 
+como se muestra en la imagen, lo cual conseguiremos haciendo doble clic sobre el botón deseado, abriéndose la 
+ventana de código con una nueva función creada, la cual se ejecutará cuando se pulse el botón.
+Cada botón tendrá un evento actionPerformed diferente, siendo estos independientes unos de otros.
+Fig.3. Action del botón.
+Vídeo 1. “Dando funcionalidad a un 
+JButton”
+https://bit.ly/3pJzrPQ
+
+--- PÁGINA 7 ---
+7
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+3.2. Elección múltiple: JCheckBox
+Los JCheckBox son cuadros de elección múltiple con los que podremos elegir varias opciones de una posible 
+pregunta. Estos elementos se usan principalmente en registros de usuarios.
+Con los checkbox podremos cambiar y obtener el texto como hemos hecho con los elementos previos mediante el 
+uso de los métodos getText y setText, al igual que con los JLabel, JTextField y JTextArea, y, además:
+•  Seleccionarlo/deseleccionarlo.
+•  Saber si está seleccionado o no.
+Para el uso de estas operaciones contamos con los siguientes métodos:
+•  isSelected(): Esta función devuelve verdadero o falso según el checkbox esté seleccionado o no.
+•  setSelected(boolean valor): Esta función cambia el estado del checkbox ha seleccionado o no seleccionado.
+3.3. Botón de radio: JRadioButton y ButtonGroup
+Los JRadioButton son los típicos círculos de única elección que nos podemos encontrar en cualquier programa o 
+web de registro. Con los radio button podremos realizar las mismas operaciones que con los checkbox y, por tanto, 
+los métodos serán los mismos.
+Para hacer que solo se pueda seleccionar un único radio button, tendremos que utilizar los ButtonGroup. Una vez 
+tengamos un grupo creado, podremos introducir en él los radio button con la propiedad buttongroup, haciendo que 
+de ese grupo solo pueda haber uno activo.
+3.4. Lista de valores: JComboBox
+Los JComboBox son listas desplegables en la que se puede elegir un único valor. Las operaciones que se pueden 
+realizar son:
+•  Agregar un elemento a la lista.
+•  Obtener el elemento que está seleccionado en la lista.
+Para introducir valores en la lista del JComboBox, iremos a la pantalla de propiedades y seleccionamos la propiedad 
+Model, que hace referencia a los datos que se incluyen en la lista. Estos valores, se introducirán separados por Intro.
+Fig.4. ButtonGroup.
+
+--- PÁGINA 8 ---
+8
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+Para agregar un elemento, utilizaremos el método addItem, al que le pasaremos un string con la línea que queremos 
+agregar. Para saber qué elemento se ha seleccionado, se deberá usar el evento actionPerfomed (se ejecutará al 
+seleccionar) junto al método getSelectedItem().toString() para obtener el elemento seleccionado.
+/ 4. Tablas
+Los JTable son un componente más de la interfaz gráfica de usuario (GUI) que permite mostrar datos en forma de 
+tabla de manera ordenada. Las acciones que podremos realizar son:
+•  Insertar filas.
+•  Eliminar filas.
+Para la manipulación de elementos, tendremos que utilizar su modelo de la siguiente forma:
+Una vez lo tengamos, podremos:
+•  Insertar una fila: Usando el método addRow del modelo, al que le tendremos que pasar un array de string 
+con los elementos que queremos que muestre. Estos deberán ir en el mismo orden de las columnas a mostrar.
+•  Agregar una columna: Para esto utilizaremos el método addColum del modelo, al que le pasaremos un string 
+con el nombre de la nueva columna.
+•  Eliminar una fila: Usando el método removeRow del modelo, al cual le pasaremos el índice de la fila que 
+queremos eliminar.
+•  Saber qué fila hay seleccionada: Emplearemos el método getSelectedRow o getSelectedRows si hay más de 
+una, los cuales están en la tabla. El primero devolverá un entero con la fila seleccionada y el segundo, un array 
+de enteros con las filas seleccionadas.
+•  Saber qué columna hay seleccionada: Para esto utilizaremos el método getSelectedColumn o 
+getSelectedColumns si hay más de una, los cuales están en la tabla. El primero devolverá un entero con la 
+columna seleccionada y el segundo, un array de enteros con las columnas seleccionadas.
+Como primera letra del nombre del elemento pondremos un identificativo 
+de su tipo, por ejemplo, para los JButton, una b, e inmediatamente 
+después, la acción que realiza dicho elemento.
+Sabías que...
+DefaultTableModel modelo = (DefaultTableModel) jtable.getModel();
+
+--- PÁGINA 9 ---
+9
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+A continuación se muestra una imagen (figura 5) con el código empleado para la creación de tablas.
+/ 5. Layouts
+Ya hemos visto que tenemos muchos elementos para poder agregar a las ventanas. Cuando los vamos agregando, 
+estos se colocan en el mismo sitio al cual los hemos arrastrado, pero ¿qué ocurre cuando cambiamos el tamaño de 
+la ventana?
+Cuando hagamos esto, los elementos se van a quedar en el mismo sitio donde estaban, no adaptándose al nuevo 
+tamaño de la ventana. Para solucionarlo, tenemos los layouts, que van a hacer que esta tarea se automatice.
+Existen diferentes tipos de layouts, y cada uno va a colocar los elementos de una forma diferente, ayudándonos a 
+crear ventanas con los elementos organizados de diferentes formas.
+Antes de nada, tendremos que ver un nuevo elemento, los JPanel. Estos permitirán poner un panel dentro de la 
+pantalla para agregarle elementos dentro, exactamente de la misma forma que hemos estado haciendo hasta 
+ahora. Podremos colocar tantos como queramos en nuestras ventanas.
+Fig.5. Creación de tablas.
+Vídeo 2. “Introducir datos en un JTable”
+https://bit.ly/38cYvJg
+
+--- PÁGINA 10 ---
+10
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+Para cambiar un layout, en el panel del árbol de elementos, pulsaremos, con el botón derecho, sobre un panel y 
+elegiremos la opción de cambiar layout, aparecerán todos los disponibles.
+El primer layout que vamos a ver es el BorderLayout. Este gestiona los elementos en cinco posiciones diferentes: 
+norte, sur, derecha, izquierda y centro.
+En cada posición podremos poner un único elemento, pero si queremos poner más de uno, podremos colocar un 
+panel y agregar ahí todos los elementos que queramos, pudiendo cambiar el layout de ese panel también, haciendo 
+un anidamiento de layouts.
+5.1. Flowlayout y GridLayout
+Otro de los layouts que más vamos a utilizar es el FlowLayout. Con este, todos los elementos que agreguemos 
+estarán siempre centrados según el tamaño de la ventana que tengamos. En caso de que no quepan todos los 
+elementos, se pondrán unos debajo de los otros para ir adaptándose.
+El GridLayout nos va a permitir maquetar los elementos como si fueran una tabla. Cuando agregamos un GridLayout 
+a un panel, podremos elegir el número de filas y columnas que queramos que tenga. Para ello seleccionamos el 
+layout y, en la ventana de propiedades, podremos elegirlo con las propiedades rows y columns.
+/ 6. Ventanas de información
+Hasta el momento, todos los mensajes de errores, notificaciones y demás los hemos estado mostrando por consola, 
+cosa que, para quien está desarrollando el programa, no es inconveniente, pero para el usuario de la aplicación, no 
+es efectiva, ya que en ese momento la consola no se verá.
+Este problema se puede solucionar con las ventanas de diálogo predefinidas. Se trata de ventanas que pueden 
+aparecer en cualquier punto de nuestro programa y muestran un mensaje de error, una notificación o cualquier otra 
+cosa que sea una tarea muy sencilla de realizar.
+Audio 1. “Recomendación sobre layouts”
+http://bit.ly/2Xa6qAu
+Un ejemplo muy sencillo para entender este layout es pensar en una 
+calculadora. La distribución de sus botones tiene la misma disposición 
+que uno de estos layouts.
+Sabías que...
+Fig.6. FlowLayout y GridLayout.
+
+--- PÁGINA 11 ---
+11
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+La primera ventana de diálogo predefinida que vamos a ver es la ventana de información. Mediante esta podremos 
+notificar un mensaje al usuario.
+Para crear esta ventana escribiremos el siguiente código:
+Como se puede observar, se emplea la clase JOptionPane, la cual tendremos que importar. El funcionamiento es muy 
+sencillo, utilizamos el método showMessage, al que le pasamos dos parámetros:
+•  ‘this’: Es la ventana padre de la que dependerá la ventana de información. Será siempre este valor.
+•  ‘mensaje’: Es el mensaje que queremos mostrar.
+El resultado de ejecutar ese código es el mostrado en la figura 7:
+Este tipo de ventanas se conocen como modales, esto quiere decir que hasta que no cerremos el mensaje, no 
+podremos interactuar con nuestro programa. Otra manera de crear ventanas modales puede ser utilizando la clase 
+JDialog. La siguiente figura muestra un ejemplo básico de cómo crear una ventana modal en Java:
+/ 7. Caso práctico 1: “Problemas de adaptación a la 
+ventana”
+Planteamiento: Los layouts son de gran importancia para organizar y controlar la disposición de los componentes 
+en una interfaz gráfica. Permiten establecer la apariencia y el comportamiento de los elementos, influyendo en la 
+experiencia del usuario. Su empleo facilita la creación de interfaces intuitivas y visualmente atractivas, mejorando la 
+usabilidad y la interacción con la aplicación.
+String mensaje = "Mensaje de información";
+ JOptionPane.showMessageDialog(this, mensaje);
+Fig.7. Diálogo de información.
+Fig.8. Creación de ventana modal.
+
+--- PÁGINA 12 ---
+12
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+Nudo: Una vez creada la aplicación y las ventanas, se ha ejecutado el programa y, al maximizar la primera ventana, 
+los elementos se han quedado exactamente en el mismo sitio, dejando una ventana prácticamente vacía. ¿Qué ha 
+pasado?, si se han creado las ventanas correctamente, ¿por qué crees que ha ocurrido esto?
+Desenlace: Lo más normal, cuando se está aprendiendo a crear interfaces gráficas, es que se descuide uno de los 
+pasos más importantes.
+Más allá de colocar todos los elementos necesarios en su lugar correspondiente, es frecuente olvidar que las ventanas 
+pueden (y seguro que lo harán) cambiar de tamaño. Cuando una ventana cambia de tamaño, bien sea para ser más 
+pequeña o más grande, los elementos de la misma se han de adaptar, si no, quedará una ventana con los elementos 
+cortados o con gran cantidad de espacio vacío.
+Para solucionar esto, disponemos de los layouts. Si usamos el layout apropiado, cuando cambiemos el tamaño de 
+nuestras ventanas observaremos que los elementos de las mismas se adaptarán automáticamente a ellas, sin tener 
+que hacer nada al respecto.
+/ 8. Ventanas de peligro y error
+Algo muy útil a la hora de utilizar las ventanas de diálogo predefinidas es la posibilidad de mostrar mensajes de 
+peligro, es decir, advertencias para el usuario. Mediante la ventana de peligro podremos hacer esto de una forma 
+muy sencilla.
+Para crear esta ventana escribiremos el siguiente código:
+Fig.9. Diseño de interfaces con layouts.
+String mensaje = "Mensaje de peligro";
+String titulo = "Peligro"; 
+JOptionPane.showMessageDialog(this, mensaje, 
+titulo, JOptionPane.WARNING_MESSAGE);
+
+--- PÁGINA 13 ---
+13
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+La siguiente imagen (figura 10) muestra el resultado de ejecutar ese código:
+Al método showMessage() se le pasan los siguientes parámetros:
+•  ‘this’: Es la ventana padre de la que dependerá la ventana de información.
+•  ‘mensaje’: Mensaje que queremos mostrar.
+•  ‘titulo’: Título que queremos que tenga la ventana que vamos a mostrar.
+•  JOptionPane.WARNING_MESSAGE: Con esto indicamos que es una ventana del tipo peligro y mostrará el 
+icono que le corresponde.
+La siguiente ventana predefinida que vamos a ver es la ventana de error. Mediante esta, podremos informar de los 
+errores ocurridos en el programa al usuario. Este tipo de ventana la podremos utilizar, por ejemplo, dentro de los 
+bloques catch para informar de las excepciones.
+Para crear esta ventana, escribiremos el siguiente código:
+La siguiente imagen (figura 11) muestra el resultado de ejecutar ese código:
+El método showMessage() tendrá los mismos valores exceptuando el tipo, que, en este caso, en lugar de peligro 
+indica un error y por tanto cambia a JOptionPane.ERROR_MESSAGE.
+Fig.10.  Diálogo de peligro.
+String mensaje = "Mensaje de peligro";
+String titulo = "Peligro"; JOptionPane.
+showMessageDialog(this, mensaje, titulo, 
+JOptionPane.WARNING_MESSAGE);
+Fig.11. Diálogo de error.
+
+--- PÁGINA 14 ---
+14
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+/ 9. Ventana personalizada y preguntas
+Ya hemos visto que existen ventanas de diálogo con formas predefinidas, pero podemos crear nuestras propias 
+ventanas de diálogo de forma personalizada. Para ello podremos tener el siguiente código:
+La siguiente imagen (figura 12) muestra el resultado de ejecutar ese código:
+En el código se crea un objeto de la clase ImageIcon a partir de la ruta del icono que queremos mostrar y luego 
+utilizamos el método showMessage, al que le pasamos los cuatro parámetros vistos hasta ahora más el icono que se 
+muestra en la ventana.
+La personalización de las ventanas va más allá de simplemente cambiarles el icono. Podemos crear una ventana en la 
+que aparezca una pregunta y el usuario pueda elegir una respuesta, obtenerla y actuar en consecuencia.
+Para ello podremos tener el siguiente código:
+// Creamos el icono para mostrar 
+Stringr_icono = "imagenes/emoticono_sonrisa.png";
+ImageIconicono = new ImageIcon(getClass().getResource(r_icono));
+// Título personalizado, icono personalizado JOptionPane.
+showMessageDialog(this, "Mensaje de texto normal.","Título", 
+JOptionPane.INFORMATION_MESSAGE, icono);
+Fig.12. Diálogo personalizado.
+// Texto de las opciones para responder 
+Object[] opciones = {"Si", "No"};
+int respuesta = JOptionPane.showOptionDialog(this,
+"¿Desea guardar los cambios realizados?", "Pregunta", JOptionPane.
+YES_NO_CANCEL_OPTION,JOptionPane.QUESTION_MESSAGE,
+null, opciones, opciones[0]);
+System.out.println("Has respondido " + respuesta);
+
+--- PÁGINA 15 ---
+15
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+La siguiente imagen (figura 13) muestra el resultado de ejecutar ese código:
+En el código, primero creamos un array con las posibles respuestas a mostrar y luego utilizamos el método 
+showOptionDialog, al que le pasamos los parámetros visto hasta ahora más:
+•  JOptionPane.YES_NO_CANCEL_OPTION: Con el que indicamos que es una ventana del tipo pregunta.
+•  ‘opciones’: Serán las opciones a mostrar.
+•  ‘opciones[0]’: Será la opción que aparecerá señalada.
+/ 10. Ventanas para apertura y cierre de ficheros
+Seguramente todos hemos utilizado multitud de programas que permiten realizar la opción de abrir un fichero. Para 
+eso, muestran una ventana que nos permitirá navegar por el sistema de ficheros de nuestro ordenador, pudiendo 
+seleccionar el fichero que queramos abrir.
+Este tipo de ventanas son otro ejemplo de ventana que ya está hecha y lista para que la llamemos cuando sea 
+necesario.
+Para ello necesitamos implementar el código que se muestra en la siguiente imagen (figura 14).
+Además de poder crear una ventana de selección de fichero, otra que podemos crear es la ventana que aparece 
+en las opciones de guardar, como en cualquier programa. Esta ventana nos permitirá seleccionar un fichero para 
+guardar un contenido que tengamos en nuestro programa.
+Fig.13. Diálogo personalizado de pregunta.
+Fig.14. Código de selección de fichero.
+
+--- PÁGINA 16 ---
+16
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+Para ello escribiremos el código mostrado en la siguiente imagen (figura 15):
+Podemos ver que el código es muy parecido al de la ventana de abrir. A este tipo de ventanas también podremos 
+agregarle tantos filtros de ficheros como deseemos.
+El resultado de la ejecución de este código es el mostrado a continuación, en la figura 16.
+/ 11. Caso práctico 2: “Abuso de los menús”
+Planteamiento: Los menús de interfaces gráficas se utilizan para proporcionar opciones y funcionalidades adicionales 
+a los usuarios de una aplicación considerándose en diferentes situaciones, como:
+•  Cuando se desea organizar las opciones de una aplicación: Los menús permiten agrupar las diferentes 
+funcionalidades de una aplicación en categorías lógicas, lo que facilita la navegación y el acceso a las diferentes 
+opciones.
+•  Cuando se desea proporcionar una interfaz intuitiva y fácil de usar: Los menús de interfaces gráficas en Java 
+permiten crear una interfaz amigable para los usuarios, ya que les proporcionan una forma estructurada de 
+acceder a las diferentes funcionalidades de la aplicación.
+•  Cuando se desea mejorar la experiencia del usuario: Los menús facilitan la interacción con la aplicación 
+al proporcionar botones, campos de texto y otros componentes visuales que permiten al usuario realizar 
+acciones específicas de manera más sencilla.
+Nudo: A primera vista se podría decir que se trata de una herramienta que solo aporta beneficios al sistema que lo 
+implementa, sin embargo, no todas las aplicaciones que usamos la tienen. ¿Qué piensas al respecto? ¿Crees que hay 
+que usar los menús para cualquier funcionalidad que tengamos en nuestra aplicación? ¿O, por el contrario, hay que 
+plantearse su uso?
+Fig.15. Código guardar.
+Fig.16. Ventana para guardar un fichero.
+
+--- PÁGINA 17 ---
+17
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+Desenlace: Es cierto que los menús son algo muy sencillo de utilizar y que nos pueden sacar de más de un apuro cuando 
+no sepamos dónde poner una opción. En los programas, efectivamente, se siguen utilizando, pero poco a poco están 
+desapareciendo en ciertos entornos, como en los programas que utilizan una pantalla táctil, ahí un menú puede ser 
+algo muy poco útil. En estos casos, es mejor usar botones y estudiar detenidamente qué funcionalidades deberemos 
+poner. Algunas situaciones más podrían ser cuando la aplicación es simple y no requiere muchas opciones, cuando 
+la interfaz gráfica es demasiado compleja, cuando se busca una interfaz más moderna y visualmente atractiva o 
+cuando se necesita una interfaz más interactiva y dinámica:
+/ 12. Menús
+Mediante el uso de menús podremos agregar a los programas el típico menú y los submenús que aparecen en todas 
+las aplicaciones y darles funcionalidad como si de un botón se tratase.
+Los menús van a permitir que podamos agrupar funcionalidades y organizarlas de una forma sencilla y rápida de 
+encontrar para el usuario.
+Los menús se encuentran en la paleta de elementos de la biblioteca SWING en la categoría ‘Swing Menus’. Para crear 
+menús en Java tendremos las siguientes clases:
+•  JMenuBar: Representa el menú completo de la aplicación.
+•  JMenu: Representa un menú concreto.
+•  JMenuItem: Representa un ítem de un menú, al que le podremos dar funcionalidad.
+•  JCheckBoxMenuItem: Es un ítem de menú que actúa como una casilla de verificación (checkbox).
+•  JRadioButtonMenuItem: Es un ítem de menú que actúa como un botón de radio (radio button).
+•  Separator:Representa un separador entre menús.
+Dentro de un menú podremos crear menús dentro de otros menús, es decir, anidar unos menús dentro de otros, 
+además de los elementos básicos como checkbox, radio button y separadores.
+Fig.17. Menús.
+
+--- PÁGINA 18 ---
+18
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+Veamos cómo se llevaría a cabo la agregación de elementos:
+•  Para agregar un menú a nuestro menú de la aplicación: Seleccionamos el elemento Menu y lo arrastraremos 
+hasta el menú de la aplicación.
+•  Para agregar un ítem a un menú: Seleccionaremos el tipo de ítem que queremos agregar, MenuItem, 
+MenuItemCheckBox o MenuItem Radio Button, y lo arrastraremos dentro del menú donde queremos que 
+aparezca. Una vez agregado, aparecerá dentro del árbol de componentes del programa y podremos cambiarle 
+el texto a mostrar.
+•  Para agregar un separador entre los elementos de un menú: Elegimos Separador en la paleta de menús y lo 
+arrastramos hacia donde queramos que se coloque.
+A los menús, podremos darle una funcionalidad que ejecutarán cuando se pulse sobre ellos, para esto haremos doble 
+clic encima del menú al que queramos darle funcionalidad y se le agregará el evento actionPerformed, en el que 
+escribiremos el código que se ejecutará al pulsar sobre el menú.
+/ 13. Creación y comunicación entre ventanas
+Cualquier programa no constará de única ventana, sino que tendrá varias de ellas, lo que hará necesaria una 
+navegación entre ventanas, haciendo que se llamen entre ellas.
+Para crear una ventana nueva en nuestro programa, deberemos crear un JFrame nuevo. Una vez hecho, veremos 
+que tenemos la configuración de elementos a la que estamos acostumbrados y podremos crear una interfaz con 
+todos los elementos ya vistos y sus layouts. Una vez creada la ventana nueva, al ejecutar el programa, veremos que 
+la que se ejecuta es la primera que se creó, ya que es la ventana principal, pero, ¿cómo podremos hacer para que 
+aparezca nuestra nueva ventana?
+Para poder lanzar la nueva ventana tendremos que crear un objeto de ella y llamar a los siguientes métodos:
+Fig.18. Diferentes menús.
+// Creamos un objeto de la ventana
+NuevaVentana ventana = new NuevaVentana();
+// Hacemos que se muestre la ventana ventana.
+setSize(200, 200);
+//Modificamos el tamaño de la ventana
+ventana.setVisible(true);
+
+--- PÁGINA 19 ---
+19
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+Al trabajar con varias pantallas en un programa será necesario hacer que haya comunicación entre ellas. Esto implica 
+hacer que una pantalla pase información a la siguiente.
+Un ejemplo claro de esto ocurre cuando nos registramos en un programa que consta de varias pantallas de registro 
+y al introducir un dato y pulsar siguiente, dependiendo de ese dato, aparecen unos resultados u otros en la nueva 
+pantalla. Esto es posible ya que la primera pantalla donde introducimos el dato le pasó dicha información a la siguiente 
+pantalla, pudiendo esta mostrar la información correspondiente al dato introducido anteriormente.
+Para poder realizar esto necesitaremos seguir los siguientes pasos:
+•  En la ventana nueva necesitaremos crear una variable de clase con el tipo de dato que le vamos a pasar.
+•  En la misma ventana crearemos un constructor con parámetros al que le pasaremos el dato que necesitemos. 
+En este constructor deberemos llamar al método initComponentes para que la ventana gráfica se cree 
+correctamente y, por último, escribiremos el código correspondiente a la acción.
+•  En la ventana principal, la que va a llamar a la nueva, se creará el objeto de la nueva ventana empleando el 
+constructor con parámetros que acabamos de crear. Por último, se llamará al método setVisible de forma 
+normal.
+Una vez hecho esto, cuando llamemos a la nueva ventana, le estaremos pasando la información pertinente y se 
+mostrará un resultado dependiendo de ello.
+/ 14. Resumen y resolución del caso práctico de la unidad
+A lo largo de este tema hemos conocido cómo podemos crear un proyecto en NetBeans que tenga interfaz gráfica. 
+Hemos visto también muchos de los elementos, aunque no todos, que podremos utilizar, como los JTextField, los 
+JLabel, los JButton y los JTable. Hemos observado sus características de desarrollo, como hacer que un botón tenga 
+una funcionalidad al pulsarlo; saber, cuando utilizamos una lista de elementos, cuál está seleccionado, o cómo hacer 
+para que los radio button estén agrupados.
+Hemos aprendido que todos estos elementos se pueden maquetar mediante los layouts, y que hay diferentes layouts 
+que maquetarán de forma distinta los elementos, según lo necesitemos.
+A continuación se ha visto que existen varios tipos de ventanas ya diseñadas y listas para usarse, ventanas de diálogo 
+predefinidas empleadas para mostrar mensajes al usuario, y también hemos conocido la personalización de ventanas 
+que permiten hacer preguntas y obtener las respuestas.
+Por último, se ha visto cómo integrar menús con sus respectivos submenús en nuestros programas de una forma 
+muy sencilla y rápida, pudiendo hacer que dispongan de funcionalidad al seleccionarlos. Y hemos abordado también 
+la creación de ventanas, cómo llamarlas y hacerles enviar información.
+Vídeo 3. “Comunicación entre ventanas”
+https://bit.ly/3ohAPsO
+
+--- PÁGINA 20 ---
+20
+TEMA 17. INTERFACES GRÁFICAS DE USUARIO
+Programación
+A continuación podrás ver el esquema resumen del tema.
+Resolución del caso práctico de la unidad
+Cuando empezamos con el diseño de interfaces, lo habitual es tener una única ventana en las aplicaciones, ya que se 
+están dando los primeros pasos y los programas no deberían ser muy complicados.
+Al ir avanzando en el estudio, ya notamos que con una única ventana estaríamos muy limitados en el desarrollo, ya 
+que casi cualquier programa con miras a cubrir una necesidad real, por simple y sencillo que sea, va a necesitar de 
+varias ventanas que, incluso, se comuniquen entre ellas.
+Para poder crear más de una ventana, tal y como hemos visto en la unidad, basta con crear un nuevo JFrame; al igual 
+que hemos hecho al crear el proyecto, creamos un objeto de la ventana y hacemos que se muestre la ventana. Una 
+vez hecho esto, tendremos disponible una nueva ventana en nuestro proyecto.
+/ 15. Bibliografía
+Bhargava, A. Y. (2019). Algoritmos: Una guía ilustrada para programadores y curiosos. Madrid: Ediciones Anaya Multimedia 
+(Grupo Anaya).
+Bloch, J. (2018). Effective Java (3.a ed.). Addison-Wesley.
+Caro, C. M., Ramos, A. N. y Barceló, A. V. (2002). Introducción a la programación con orientación a objetos. Prentice Hall.
+Knuth, D. E. (1997). The Art of Computer Programming (Vol. 1: Fundamental Algorithms) (3.a ed.). Addison-Wesley.
+Manuel, P. G. J. (2022). Entornos de desarrollo. Ediciones Paraninfo, S.A.
+Ojeda, F. C. (2001). Introducción a la programación. Anaya Multimedia.
+Schildt, H. (2018). Java: The complete reference (11.a ed.). McGraw-Hill Education.
+Etiquetas
+Texto
+Botones
+Elección múltiple
+Tablas
+Layouts
+Peligro
+Error
+Personalizada
+Ficheros
+Comunicación
+Elementos
+Ventanas
+Menús
+INTERFACES GRÁFICAS
+Fig.19. Esquema resumen del tema.
+
+
+================================================================================
+ARCHIVO: PDF. Programación. Tema 18.pdf
+================================================================================
+
+--- PÁGINA 1 ---
+18
+PROGRAMACIÓN
+Bases de datos relacionales
+
+--- PÁGINA 2 ---
+/ 1. Introducción y contextualización práctica	
+4
+/ 2. Introducción a las bases de datos	
+5
+/ 3. Sistemas gestores de bases de datos (SGBD)	
+6
+3.1. Software más populares	
+6
+/ 4. Caso práctico 1: “¿Qué tipo de base de datos usar?”	
+7
+/ 5. API JDBC	
+7
+5.1. Driver	
+8
+5.2. Conexión	
+10
+5.3. Gestión de excepciones	
+11
+/ 6. Ejecución de sentencias	
+12
+6.1. Consulta de datos: SELECT	
+12
+6.2. Borrado de datos: DELETE	
+13
+6.3. Inserción de datos: INSERT	
+14
+6.4. Actualización de datos: UPDATE	
+15
+/ 7. Caso práctico 2: “Optimización del acceso a la base de datos”	
+15
+
+--- PÁGINA 3 ---
+/ 8. ResultSet	
+16
+8.1. Tipos de ResulSet	
+17
+/ 9. Resumen y resolución del caso práctico de la unidad	
+18
+/ 10. Bibliografía	
+19
+ 
+© MEDAC ISBN: 978-84-19885-69-2
+Reservados todos los derechos. Queda rigurosamente prohibida, sin la autorización escrita de los titulares del copyright, 
+bajo las sanciones establecidas en las leyes, la reproducción, transmisión y distribución total o parcial de esta obra por 
+cualquier medio o procedimiento, incluidos la reprografía y el tratamiento informático.
+
+--- PÁGINA 4 ---
+/ 1. Introducción y contextualización práctica
+En esta unidad vamos a recordar el concepto de base de datos y qué es una base de datos relacional.
+Vamos a ver cómo podemos configurar un proyecto de NetBeans para poder tener acceso a una base de datos 
+relacional y qué bibliotecas tenemos que usar para ello.
+También vamos a conocer cómo se realizan las operaciones básicas de inserción, selección, borrado y actualización 
+de datos mediante consultas SQL y la manera de acceder a ellos.
+Por último, vamos a ver qué excepciones deberemos manejar a la hora de acceder a una base de datos relacional.
+A continuación, se presenta un caso práctico a través del cual podremos aproximarnos de forma aplicada a la teoría 
+de este tema.
+Escucha el siguiente audio donde planteamos la contextualización práctica de este tema. Encontrarás su resolución 
+en el apartado ‘Resumen y resolución del caso práctico’.
+Conocer los diferentes modelos de bases de datos.
+Instalar un gestor de bases de datos relacionales.
+Configurar el driver JDBC para poder acceder a cualquier SGBD.
+Crear la conexión entre un programa y el SGBD.
+Ejecutar sentencias de un SGBD en una aplicación que funciona como cliente y 
+mostrar el resultado.
+Audio intro. “Eficiencia en el acceso a 
+datos”
+http://bit.ly/2K2DXK4
+Fig.1. Arquitectura de una aplicación con BD.
+
+--- PÁGINA 5 ---
+5
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+/ 2. Introducción a las bases de datos
+Las bases de datos nos proveen de un sistema eficiente para el tratamiento de grandes cantidades de información. 
+Estas nacieron para mejorar todas las carencias del almacenamiento de información en ficheros. Recordemos de 
+unidades anteriores que los ficheros, cuando se trata de poca información, pueden ser muy útiles, pero cuando 
+contienen grandes cantidades de información, añadiendo su acceso secuencial, no dan una respuesta óptima.
+Hay muchos tipos de bases de datos, pero nosotros nos vamos a centrar en las relacionales, que son las que cumplen 
+con el modelo de datos relacional.
+Dentro de las bases de datos relacionales, podemos distinguir las siguientes características comunes:
+•  Los datos se almacenan en tablas, que consisten en filas y columnas. Cada fila representa una entidad única, 
+y cada columna, un atributo de esa entidad.
+•  Las tablas se pueden relacionar entre sí mediante claves primarias y claves externas. Las claves primarias 
+son atributos únicos que identifican de manera única cada fila en una tabla, mientras que las claves externas 
+establecen relaciones entre las tablas.
+•  Las bases de datos relacionales mantienen la integridad referencial, lo que significa que las relaciones entre 
+las tablas están controladas y se garantiza que los datos sean consistentes y precisos.
+•  Las bases de datos relacionales suelen seguir reglas de normalización para evitar la redundancia y mantener 
+la consistencia de los datos. La normalización consiste en dividir las tablas en estructuras más pequeñas y más 
+eficientes.
+•  SQL es el lenguaje estándar utilizado para interactuar con las bases de datos relacionales. Permite realizar 
+consultas, insertar, actualizar y eliminar datos, así como definir y modificar la estructura de la base de datos.
+•  Las bases de datos relacionales son generalmente escalables tanto vertical como horizontalmente, lo que 
+significa que pueden manejar un crecimiento en la cantidad de datos y en la carga de trabajo mediante la 
+adición de recursos o la distribución de datos en múltiples servidores.
+Las bases de datos relacionales tienen sus raíces en la década de 1970, 
+gracias al trabajo pionero de Edgar F. Codd, que publicó un artículo en el 
+que describía un modelo de base de datos basado en las matemáticas de 
+la teoría de conjuntos y la lógica de predicados.
+Sabías que...
+Fig.2. Modelo Entidad-Relación BD.
+
+--- PÁGINA 6 ---
+6
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+/ 3. Sistemas gestores de bases de datos (SGBD)
+Constituyen una herramienta fundamental en la tecnología de la información por distintas razones. Entre estas, se 
+incluye que los SGDB:
+•  Proporcionan un medio eficiente y estructurado para almacenar grandes cantidades de datos de manera 
+organizada.
+•  Permiten controlar el acceso a los datos mediante la implementación de mecanismos de autenticación y 
+autorización.
+•  Incluyen mecanismos para garantizar la integridad de los datos, como la aplicación de restricciones de clave 
+primaria y foránea, así como reglas de validación de datos.
+•  Permiten que múltiples usuarios accedan y actualicen la base de datos de forma concurrente, mientras 
+mantienen la integridad de los datos.
+•  Están diseñados para manejar grandes volúmenes de datos y cargas de trabajo variables.
+•  Ofrecen funcionalidades para realizar copias de seguridad periódicas y recuperación de los datos.
+3.1. Software más populares
+Los software más populares para el diseño y la gestión de bases de datos son los siguientes:
+•  MySQL: Es un sistema de gestión de bases de datos relacional de código abierto. Conocido por su velocidad 
+y fiabilidad, es mantenido por Oracle Corporation.
+•  Microsoft SQL Server: Desarrollado por Microsoft, es un sistema de gestión de bases de datos relacional que 
+se ejecuta principalmente en entornos Windows.
+•  Oracle Database: Es un sistema de gestión de bases de datos relacional desarrollado por Oracle. Es conocido 
+por su escalabilidad, seguridad y capacidad para gestionar grandes volúmenes de datos.
+•  PostgreSQL: Se trata de un sistema de gestión de bases de datos relacional de código abierto y de propósito 
+general. Es conocido por su robustez, conformidad con los estándares y amplio conjunto de características 
+avanzadas.
+•  SQLite: Es un motor de base de datos relacional ligero que no requiere 
+un servidor separado y se integra directamente en la aplicación. Es 
+ideal para aplicaciones embebidas, dispositivos móviles y proyectos 
+de desarrollo rápido.
+•  MongoDB: Aunque no es un sistema relacional, es ampliamente 
+utilizado, especialmente en aplicaciones web y móviles. Almacena 
+datos en formato JSON y es conocido por su escalabilidad y flexibilidad 
+en esquemas de datos.
+Fig.3. Sistemas gestores de bases de datos.
+Audio 1. “¿Qué gestor de bases de datos 
+elegir?”
+http://bit.ly/3nzqIOS
+
+--- PÁGINA 7 ---
+7
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+/ 4. Caso práctico 1: “¿Qué tipo de base de datos usar?”
+Planteamiento: Existen muchos tipos de bases de datos, cada una diseñada para satisfacer diferentes necesidades y 
+casos de uso, por lo que la elección de uno depende de las necesidades específicas del proyecto y las características 
+de los datos que se necesita almacenar y gestionar.
+Nudo:
+En el caso de tener que realizar una aplicación y teniendo en cuenta la gran cantidad de tipos de bases de datos que 
+existen, ¿qué tipo será mejor a la hora de usarlo en un programa?
+Desenlace: Esta pregunta siempre va a estar presente a la hora de realizar un proyecto real. En todo proyecto que se 
+precie, habrá de por medio una base de datos, ya que, con toda probabilidad, el almacenamiento de información, y 
+no precisamente poca, estará presente.
+Normalmente, lo que se use va a ser una base de datos relacional, ya que este tipo de bases de datos cubre las 
+necesidades normales de la gran mayoría de programas del mercado, pero si existen otros tipos de bases de datos es 
+por alguna razón. Por ejemplo, las no relacionales basadas en XML o en JSON se usan mucho en sistemas web, donde 
+una base de datos relacional no puede presentar la solución óptima.
+/ 5. API JDBC
+La API JDBC (Java Database Connectivity) es una interfaz de programación de aplicaciones estándar de 
+Java que permite a los desarrolladores interactuar con bases de datos relacionales utilizando el lenguaje de 
+programación Java.
+Esta biblioteca está incluida dentro del paquete java.sql e incluye un conjunto de clases e interfaces que permiten 
+a los programadores ejecutar consultas SQL, recuperar y manipular datos, y administrar conexiones con la base de 
+datos desde sus aplicaciones Java.
+Fig.4. Tipos de bases de datos.
+Fig.5. Java JDBC.
+
+--- PÁGINA 8 ---
+8
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+Las principales funcionalidades son:
+•  Establecimiento de conexiones: La API JDBC permite a los desarrolladores establecer conexiones con una 
+base de datos utilizando diversos métodos de conexión, como conexiones JDBC estándar, conexiones de 
+origen de datos (DataSource) y conexiones de grupo (Connection Pooling).
+•  Ejecución de consultas SQL: Los desarrolladores pueden ejecutar consultas SQL utilizando objetos de 
+tipo Statement o PreparedStatement. Estos objetos permiten ejecutar consultas de selección, inserción, 
+actualización y eliminación de datos en la base de datos.
+•  Recuperación y manipulación de datos: La API JDBC proporciona métodos para recuperar y manipular datos 
+devueltos por consultas SQL. Los resultados de las consultas se pueden procesar utilizando objetos de tipo 
+ResultSet, que permiten iterar a través de las filas devueltas y acceder a los valores de las columnas.
+•  Control de transacciones: La API JDBC ofrece soporte para la gestión de transacciones en bases de datos 
+relacionales. Los desarrolladores pueden controlar el inicio, la finalización y el rollback de transacciones 
+utilizando objetos de tipo Connection.
+5.1. Driver
+Ya se ha visto que existen distintos SGBD y que cada uno de ellos tiene su propia API y sus propios protocolos 
+de llamadas responsables de la comunicación entre el código Java y la base de datos: MySQL, PotsgreSQL, 
+MongoDB, etc.
+La API de JDBC no conoce los detalles propios de cada SGBD, por tanto, la pregunta es obvia: ¿Cómo es posible la 
+comunicación entre los protocolos de la API JDBC y la base de datos?
+API JDBC
+Driver
+Driver Manager
+Connection
+Statement / 
+PrearedStatement
+ResultSet
+Fig.6. Principales clases JDBC API.
+La capacidad de JDBC para manejar conexiones, ejecutar consultas 
+y procesar resultados de manera eficiente ha hecho que sea una 
+herramienta esencial para el desarrollo de aplicaciones empresariales y 
+de bases de datos en Java.
+Sabías que...
+
+--- PÁGINA 9 ---
+9
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+Existe una clase de la API JDBC denominada Driver, que es específica para cada SGBD, de manera que por cada 
+fabricante de un SGBD (figura 7), existe un driver específico:
+De esta manera, el driver permite a la aplicación Java, a través de la API, emplear los servicios de cualquier SGBD sin 
+necesidad de conocer los detalles de implementación.
+Driver preinstalado
+Existen algunos drivers que vienen preinstalados, como es el caso de PostgreSQL o MySQL. Pulsamos con el 
+botón derecho a la izquierda de NetBeans, donde pone Libraries o Bibliotecas, y seleccionamos Agregar librería, 
+seleccionamos nuestro conector como muestra la siguiente imagen (figura 8):
+Añadir un driver
+En caso de que el driver del SGBD que queremos emplear no apareciese, debemos descargarlo de la web oficial del 
+fabricante y descargar el fichero ‘.jar’.
+A continuación, tendremos que importarlo como biblioteca en cada uno de nuestros proyectos que lo necesite. Para 
+ello pulsamos con el botón derecho a la izquierda de NetBeans, donde pone Libraries o Bibliotecas, y seleccionamos 
+Agregar archivo JAR, seleccionamos nuestro conector y listo.
+El conector que acabamos de descargar nos provee de las siguientes clases para la manipulación de información:
+•  Connection: Clase que nos permitirá instanciar objetos donde se almacenará nuestra conexión.
+•  Statement: Clase que nos permitirá instanciar objetos que utilizaremos para realizar las consultas SQL.
+•  ResultSet: Clase que nos permitirá instanciar objetos que nos devolverán los resultados de las consultas SQL.
+Fig.7. Driver Manager SGBD.
+Fig.8. Drivers disponibles en Netbeans.
+
+--- PÁGINA 10 ---
+10
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+5.2. Conexión
+Una vez añadido el SGBD y su driver específico, es necesario crear una conexión entre la aplicación y el SGBD. 
+Esta conexión se encarga de comunicar ambas partes permitiendo, por tanto, que las sentencias SQL, en forma de 
+Statement o PreparedStatement, viajen en dirección a la BD, y el resultado de la sentencia SQL, ResultSet, lo haga 
+en sentido contrario, como muestra la figura 9:
+La conexión, ya vimos en la figura 7, que la creábamos a través del DriverManager, por tanto, el primer paso será 
+crear una conexión a través de él. En este caso, el DriverManager tiene el siguiente método estático:
+Los parámetros que aparecen son los siguientes:
+Url indica la base de datos a la que se quiere acceder. En el caso de ser para MySQL, tendrá el siguiente formato:
+Donde:
+•  ‘Servidor’ indica la dirección IP del servidor donde está instalada la BD, que, en caso de ser en la máquina con 
+la que se trabaja, será localhost.
+•  ‘Base de datos’ indica el nombre de la BD.
+•  Los dos parámetros restantes son una cadena con el nombre de usuario y su contraseña.
+Para desconectar de la base de datos, simplemente llamaremos al método close() del objeto de la clase Connection 
+como muestra el código de la siguiente imagen (figura 10):
+Fig.9. Conexión con el SGBD.
+“jdbc:mysql://<servidor>/<base de datos>”
+Connection getConnection(String url, String usuario, String password);
+Fig.10. Conexión con MedacBD.
+
+--- PÁGINA 11 ---
+11
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+5.3. Gestión de excepciones
+Las operaciones con bases de datos son muy propensas a fallar y por ello vamos a tener que utilizar la gestión de 
+excepciones prácticamente con todas las operaciones que hemos visto.
+Son varios los motivos por los que podemos tener una excepción en el tratamiento de bases de datos, entre los que 
+destacan los siguientes casos:
+•  No se ha conectado a la base de datos.
+•  Los datos de conexión son incorrectos, bien porque la base de datos no existe o porque el usuario o la 
+contraseña son incorrectos.
+•  La instrucción SQL que se quiere lanzar a la base de datos tiene fallos sintácticos.
+•  La base de datos se ha corrompido.
+•  No se tienen permisos para realizar alguna de las operaciones.
+El tratamiento de excepciones se realizará mediante un bloque try-catch. En el caso de las bases de datos, al igual 
+que pasaba con los ficheros, sería conveniente cerrar las conexiones en el bloque finally.
+El método getConnection() de la clase Connection puede provocar dos tipos de excepciones:
+•  SQLException: Excepción de nivel superior en JDBC que indica un error relacionado con la base de datos. 
+Puede ser causada por una variedad de problemas, como conexiones perdidas, errores de sintaxis SQL, 
+violaciones de restricciones de integridad, problemas de acceso concurrente, etc.
+•  SQLTimeoutException: Subclase de SQLException que se lanza cuando una operación de base de datos no se 
+completa dentro del tiempo de espera especificado. Esta excepción generalmente ocurre cuando una consulta 
+SQL o una operación de actualización de base de datos tarda más tiempo del permitido en completarse.
+El código de la siguiente imagen (figura 11) muestra el tratamiento de excepciones.
+Fig.11. Tratamiento de excepciones en conexión a BD.
+
+--- PÁGINA 12 ---
+12
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+/ 6. Ejecución de sentencias
+En el momento en el que queramos realizar una sentencia SQL, se deberá crear un objeto de la clase Statement 
+mediante la siguiente sentencia:
+6.1. Consulta de datos: SELECT
+En SQL, para consultar datos de una tabla, se utiliza el comando SELECT, al cual le pasaremos las columnas que 
+queremos y una serie de restricciones a las mismas mediante las instrucciones WHERE, GROUP BY, ORDER BY, etc. 
+Por ejemplo:
+En nuestro caso vamos a usar la misma sentencia SELECT, solo que tendremos que almacenarla en un objeto de tipo 
+String (sql).
+Aquí, al igual que ocurre con las demás sentencias, hay que tener un extremo cuidado con el uso de las comillas 
+simples que preceden a los valores del tipo cadena y recordar que, cuando no se trate de una cadena, sino de un 
+número tanto entero como real, llevará dichas comillas simples.
+Para ejecutar las sentencias SELECT, creamos la sentencia mediante Statement:
+A continuación se ejecuta la consulta mediante el método executeQuery(String sql), al cual le pasaremos como un 
+String la consulta SELECT que deseamos ejecutar. Este método devolverá un objeto de tipo ResultSet, que contendrá 
+el resultado de la ejecución de la consulta:
+Este método es susceptible de lanzar una excepción SQLException, por lo que tendremos que tratarla con un bloque 
+try-catch.
+Statement sentencia = connection.createStatement();
+Statement sentencia = connection.createStatement();
+ResultSet rset = sentencia.executeQuery(sql_select);
+SELECT * FROM persona WHERE edad >= 18
+
+--- PÁGINA 13 ---
+13
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+El código de la siguiente imagen (figura 12) muestra la sentencia SELECT y el tratamiento de excepciones.
+6.2. Borrado de datos: DELETE
+En SQL, para borrar datos de una tabla, se utiliza el comando DELETE, al cual le pasaremos el nombre de la tabla de 
+la que queremos eliminar los datos y una serie de restricciones con la instrucción WHERE. Por ejemplo:
+En nuestro caso, vamos a usar la misma sentencia DELETE, solo que tendremos que almacenarla en un objeto del 
+tipo String.
+Es importante que las sentencias DELETE lleven su WHERE correspondiente, ya que, de no ser así, borrarán todos 
+los datos de la tabla que se les diga.
+Fig.12. Sentencia SELECT.
+Vídeo 1. “Ejecución de una consulta 
+SELECT”
+https://bit.ly/2XB27yl
+DELETE FROM persona WHERE edad >= ‘18’
+
+--- PÁGINA 14 ---
+14
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+Aquí hay que tener un extremo cuidado con el uso de las comillas simples que preceden a los valores del tipo cadena 
+y recordar que cuando no se trate de una cadena, sino de un número tanto entero como real, llevará dichas comillas 
+simples.
+También se puede emplear las comillas dobles mediante el uso de la secuencia ‘escape’. En el ejemplo previo la 
+sentencia se podría escribir de cualquiera de las dos maneras:
+Las comillas en rojo marcan las empleadas en la cadena JAVA y el resto, las empleadas por la sentencia SQL.
+Para ejecutar las sentencias DELETE vamos a seguir el siguiente código:
+El primer paso es crear un objeto de la clase Statement, el cual va a obtener la base de datos para poder realizar una 
+acción sobre ella. Ahora, una vez hecho esto, sobre el objeto creado, utilizaremos el método executeUpdate, al cual 
+le pasaremos como un String la consulta DELETE que deseamos ejecutar.
+Este método devolverá un entero, que representará el número de filas afectadas por la sentencia ejecutada, es decir, 
+la cantidad de filas que han sido eliminadas con la consulta.
+Este método lanzará una excepción SQLException, por lo que tendremos que tratarla con un bloque try-catch, como 
+se muestra en el código de la siguiente imagen (figura 13).
+6.3. Inserción de datos: INSERT
+En SQL, para insertar datos en una tabla, se utiliza el comando INSERT, al cual le pasaremos el nombre de la tabla, 
+los nombres de las columnas y los valores a insertar. Vamos a realizar un ejemplo:
+String consulta = “DELETE FROM persona WHERE edad >= ‘18’”
+String consulta = “DELETE FROM persona WHERE edad >= \”18\””
+Statement stmt = connection.createStatement(); 
+int filas_afectadas = stmt.executeUpdate(consulta_delete);
+Fig.13. Sentencia Delete.
+INSERT INTO Alumno (DNI, nombre, apellidos) VALUES (‘147A', ‘Pepe’, ‘López’)
+
+--- PÁGINA 15 ---
+15
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+En nuestro caso, vamos a usar la misma sentencia INSERT, solo que tendremos que almacenarla en un objeto del 
+tipo String.
+Aquí, al igual que ocurre con las demás sentencias, hay que tener un extremo cuidado con el uso de las comillas 
+simples que preceden a los valores del tipo cadena y recordar que, cuando no se trate de una cadena, sino de un 
+número tanto entero como real, llevará dichas comillas simples.
+Para ejecutar las sentencias INSERT vamos a seguir el siguiente código:
+El primer paso es crear un objeto de la clase Statement, el cual va a obtener la base de datos para poder realizar 
+una acción sobre ella. Una vez hecho esto, sobre el objeto creado, utilizaremos el método executeUpdate, al cual 
+le pasaremos como un String la consulta INSERT que deseamos ejecutar. Este método devolverá un entero, que 
+representará el número de filas afectadas por la sentencia ejecutada, en este caso siempre va a ser una, ya que 
+insertamos una fila nueva.
+Este método lanzará una excepción SQLException, por lo que tendremos que tratarla con un bloque try-catch.
+6.4. Actualización de datos: UPDATE
+En SQL, para actualizar datos de una tabla, se utiliza el comando UPDATE, al que le pasaremos el nombre de la tabla, 
+los datos a modificar y una serie de restricciones con la instrucción WHERE. Por ejemplo:
+Esta sentencia se emplea de manera análoga a como se usan las sentencias INSERT y DELETE.
+El código de la siguiente imagen (figura 14) muestra la sentencia UPDATE:
+/ 7. Caso práctico 2: “Optimización del acceso a la base 
+de datos”
+Planteamiento: Organizar el acceso a la base de datos implica varias capas y patrones de diseño para asegurar que 
+el código sea mantenible, reutilizable y fácil de probar.
+Statement stmt = connection.createStatement(); 
+int filas_afectadas = stmt.executeUpdate(consulta_insert);
+UPDATE persona SET edad = ‘20’ WHERE nombre LIKE F%
+Fig.14. Sentencia UPDATE.
+
+--- PÁGINA 16 ---
+16
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+Nudo:
+A la hora de realizar consultas a la base de datos, existe mucho código que se repite a lo largo del programa cada vez 
+que se realiza la consulta. ¿Crees que se está realizando de la manera correcta repitiendo el código en cada consulta?
+Desenlace: Ya se ha visto en repetidas ocasiones a lo largo de la asignatura que una de las grandes ventajas de la 
+programación dirigida a objetos es la reutilización de código. A la hora de conectar a la base de datos esto no va 
+a ser diferente, y deberemos repetir lo mínimo el código que escribamos, para así poder hacer los programas más 
+estructurados.
+En el caso del acceso a las bases de datos, esto se puede realizar de una forma bastante fácil creando una clase para 
+tal efecto. Es decir, podremos crear una clase que nos gestione todo lo que tenga que ver con el acceso a la base de 
+datos, con ella podremos conectarnos, desconectarnos, realizar consultas, inserciones, etc.
+/ 8. ResultSet
+La clase ResultSet en Java es una interfaz que proporciona métodos para iterar sobre un conjunto de resultados 
+obtenidos de una consulta SQL. Es una parte fundamental de JDBC (Java Database Connectivity) y se utiliza para 
+procesar y manipular los datos devueltos (con una sentencia get por cada tipo de datos) por una consulta SELECT.
+Imaginemos que realizamos la siguiente consulta a la base de datos:
+Se trata de una consulta a la base de datos de Alumnos en la que se pide el número, nombre y nota media de los 
+alumnos que hayan nacido en la fecha posterior al 21 de diciembre de 1990, obteniendo los resultados mostrados 
+en la tabla.
+Fig.15. Tipos de bases de datos.
+String sql = SELECT num, nombre, media FROM Alumnos WHERE fnac > ‘1990-12-21’;
+num
+nombre
+media
+1
+Jorge Rodríguez
+9,3
+2
+Francisco José García
+7,6
+3
+Francisco Jiménez
+8,9
+Tabla 1. Listado de alumnos resultante.
+
+--- PÁGINA 17 ---
+17
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+En un primer momento, el cursor no apuntará a ninguna fila y se situará justo antes de la primera fila, como se 
+muestra en la siguiente tabla 2:
+Por lo tanto, para poder avanzar y realizar una primera lectura, es necesario colocar el cursor en la primera fila. Para 
+ello se emplea el método boolean next(). Este método se encarga de mover el cursor a la siguiente fila indicando 
+‘false’ si termina de recorrer la tabla o ‘true’ en caso contrario.
+La estructura empleada para recorrer la tabla de resultados sería:
+Una vez que pase por el bucle y realice una primera lectura, el cursor se pondrá en la Fila 1 (tabla 3) y podrá extraer 
+los datos que necesite.
+8.1. Tipos de ResulSet
+Hasta ahora, los objetos ResultSet son de solo lectura y el cursor solo avanza hacia delante. Sin embargo, existen 
+varios tipos de ResultSet para manejar diferentes situaciones y requisitos.
+Para ello, es necesario crear otro tipo de Statement mediante un método sobrecargado de la clase Connection:
+num
+nombre
+media
+1
+Jorge Rodríguez
+9,3
+2
+Francisco José García
+7,6
+3
+Francisco Jiménez
+8,9
+Tabla 2. Cursor inicial.
+num
+nombre
+media
+1
+Jorge Rodríguez
+9,3
+2
+Francisco José García
+7,6
+3
+Francisco Jiménez
+8,9
+Tabla 3. Cursor tras hacer una lectura.
+ResultSet rs= sentencia.executeQuery(sql);
+while(rs.next()){
+	
+…//Extraer datos de la fila activa
+}
+createStatement(int tipo ResultSet, int concurrencia);
+
+--- PÁGINA 18 ---
+18
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+El tipo ResultSet puede ser de tres tipos:
+•  TYPE_FORWARD_ONLY: Solo permite el movimiento hacia delante a través de los resultados, de manera 
+secuencial, sin la posibilidad de retroceder. Es el tipo de ResultSet predeterminado cuando se crea un 
+Statement y el más eficiente en términos de recursos, ya que no necesita mantener un búfer grande en 
+memoria.
+•  TYPE_SCROLL_INSENSITIVE: Permite moverse hacia delante y hacia atrás a través de los resultados, y 
+también posicionarse en cualquier fila específica. Los cambios realizados en la base de datos no se reflejan en 
+el ResultSet, es decir, es insensible a los cambios externos. Es menos eficiente en términos de recursos que el 
+tipo TYPE_FORWARD_ONLY.
+•  TYPE_SCROLL_SENSITIVE: Es similar al tipo TYPE_SCROLL_INSENSITIVE. Permite moverse hacia delante y 
+hacia atrás a través de los resultados y posicionarse en cualquier fila específica. A diferencia del tipo TYPE_
+SCROLL_INSENSITIVE, este tipo de ResultSet es sensible a los cambios externos en la base de datos, lo que 
+significa que los cambios realizados por otras conexiones se reflejan en el ResultSet. Es menos común y puede 
+ser menos eficiente en términos de rendimiento que los otros tipos de ResultSet.
+Además de estos tipos, JDBC también proporciona opciones de concurrencia para ResultSet:
+•  CONCUR_READ_ONLY: Los datos que contiene el ResultSet son de solo lectura.
+•  CONCUR_UPDATABLE: Los datos que contiene el ResultSet permiten actualizaciones.
+/ 9. Resumen y resolución del caso práctico de la unidad
+A lo largo de este tema se ha dado un pequeño repaso a lo que son las bases de datos y las ventajas que nos proveen. 
+En concreto, nos hemos centrado en las bases de datos relacionales, donde el acceso a la información se puede 
+realizar de una forma muy sencilla mediante la biblioteca que permite acceder a ella.
+También se ha visto cómo podemos recuperar información de la base de datos, así como insertarla, borrarla y 
+modificarla, para poder cubrir todo el abanico de necesidades básicas, teniendo en cuenta la gestión eficiente de las 
+excepciones que se pueden producir en el acceso a una base de datos.
+Fig.16. ResultSet TYPE_FORWARD_ONLY.
+Fig.17. ResultSet TYPE_ SCROLL_INSENSITIVE.
+Fig.18. ResultSet TYPE_SCROLL_SENSITIVE.
+Es importante seleccionar el tipo de ResultSet adecuado según las 
+necesidades específicas de tu aplicación, considerando aspectos como 
+el rendimiento, la sensibilidad a los cambios externos y los recursos 
+disponibles.
+Sabías que...
+
+--- PÁGINA 19 ---
+19
+TEMA 18. BASES DE DATOS RELACIONALES
+Programación
+A continuación podrás ver el esquema resumen del tema.
+Resolución del caso práctico de la unidad
+Cualquier programa que se considere profesional deberá poder dar un acceso eficiente a la información.
+En este caso práctico, se debe poder acceder a una información que puede ser bastante grande, ¿cuántos animales 
+pueden pasar por una clínica veterinaria si esta es lo suficientemente grande? La respuesta es ‘muchos’, y solo con 
+eso ya se deberá tratar un volumen considerable de información.
+Ya se ha visto, en unidades pasadas, que se pueden emplear ficheros para el almacenamiento de información, pero 
+estos son muy lentos, además de secuenciales. La solución a todos estos problemas está en el uso de una base de 
+datos, ya que estas están totalmente optimizadas para almacenar mucha información y acceder de forma rápida 
+a ella.
+/ 10. Bibliografía
+Bhargava, A. Y. (2019). Algoritmos: Una guía ilustrada para programadores y curiosos. Madrid: Ediciones Anaya Multimedia 
+(Grupo Anaya).
+Bloch, J. (2018). Effective Java (3.a ed.). Addison-Wesley.
+Caro, C. M., Ramos, A. N. y Barceló, A. V. (2002). Introducción a la programación con orientación a objetos. Prentice Hall.
+Knuth, D. E. (1997). The Art of Computer Programming (Vol. 1: Fundamental Algorithms) (3.a ed.). Addison-Wesley.
+Ojeda, F. C. (2001). Introducción a la programación. Anaya Multimedia.
+Schildt, H. (2018). Java: The complete reference (11.a ed.). McGraw-Hill Education.
+TYPE_FORWARD_ONLY
+TYPE_SCROLL-INSENSITIVE
+TYPE_SCROLL_SENSITIVE
+Driver
+Driver Manager
+Connection
+Statement
+ResultSet
+SELECT
+INSERT
+DELET
+UPDATE
+Características
+Software
+API JDBC
+Sentencias
+BASE DE DATOS RELACIONAL
+Fig.19. Esquema resumen del tema.

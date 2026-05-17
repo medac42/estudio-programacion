@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cap III · La Forja de Interfaces</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080810;--s:#111120;--s2:#181830;--acc:#34d399;--green:#34d399;--yellow:#fbbf24;--text:#e8e8f0;--muted:#7a7a9a;--border:rgba(255,255,255,.06)}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7}a{color:var(--acc)}
+.w{max-width:760px;margin:0 auto;padding:24px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.88rem;margin-bottom:16px;text-decoration:none}.back:hover{color:var(--text)}
+.hero{text-align:center;padding:32px 0 28px}.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;background:linear-gradient(135deg,var(--acc),#6ee7b7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.hero p{color:var(--muted);margin-top:6px}
+.narr{background:linear-gradient(135deg,rgba(52,211,153,.06),rgba(52,211,153,.02));border-left:3px solid var(--acc);padding:16px 20px;border-radius:0 12px 12px 0;margin:20px 0;font-style:italic;color:#b0b0d0}
+.skill{background:var(--s);border:1px solid var(--border);border-radius:16px;margin:20px 0;overflow:hidden}
+.skill-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none}.skill-head:hover{background:rgba(52,211,153,.05)}
+.skill-icon{font-size:1.6rem}.skill-name{font-weight:700;flex:1}.skill-tag{font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:10px;text-transform:uppercase;letter-spacing:1px;background:rgba(52,211,153,.12);color:var(--acc);border:1px solid rgba(52,211,153,.2)}
+.skill-toggle{color:var(--muted);font-size:1.1rem;transition:transform .3s}.skill.open .skill-toggle{transform:rotate(180deg)}
+.skill-body{display:none;padding:20px}.skill.open .skill-body{display:block}.skill-body p{margin-bottom:12px;color:#c0c0d8}.skill-body strong{color:var(--text)}.skill-body em{color:var(--acc)}
+.code{font-family:'JetBrains Mono',monospace;background:#0a0e18;border:1px solid var(--border);border-radius:10px;padding:14px;font-size:.82rem;color:#c9d1d9;margin:12px 0;line-height:1.7;overflow-x:auto}
+.kw{color:#ff7b72}.cls{color:#79c0ff}.str{color:#a5d6ff}.cmt{color:#8b949e}
+.analogy{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.15);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:.9rem}.analogy::before{content:'💡 '}.analogy strong{color:var(--yellow)}
+.key-point{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.15);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:.9rem}.key-point::before{content:'✅ '}.key-point strong{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:12px 0}th{background:var(--s2);color:var(--acc);text-align:left;padding:10px 14px;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:1px}td{padding:10px 14px;border-bottom:1px solid var(--border);color:#c0c0d8}
+.nav-bottom{display:flex;justify-content:space-between;padding:32px 0}.nav-btn{background:var(--s);border:1px solid var(--border);padding:12px 24px;border-radius:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:.9rem;transition:all .2s}.nav-btn:hover{border-color:var(--acc);color:var(--acc)}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--acc);z-index:100;transition:width .2s}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="w">
+<a href="historia.html" class="back">← Capítulos</a>
+<div class="hero"><h1>🖥️ Capítulo III: La Forja de Interfaces</h1><p>Programación T17 · Swing · JButton, JTable, Layouts, JOptionPane</p></div>
+<div class="narr">Hasta ahora tus programas vivían en la oscura consola. Ha llegado el momento de forjar ventanas gráficas con la biblioteca SWING. Desde botones hasta tablas, construirás interfaces que los usuarios podrán ver y tocar...</div>
+
+<div class="skill open" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🪟</span><span class="skill-name">Crear un proyecto con interfaz gráfica</span><span class="skill-tag">Inicio</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p>Usamos la biblioteca <strong>SWING</strong> (incluida en la JDK). En NetBeans: Nuevo → <em>JFrame Form</em>.</p>
+<p>El código de inicialización va en el <strong>constructor</strong>, justo después de <code>initComponents()</code>:</p>
+<div class="code"><span class="kw">public</span> MiVentana() {<br>    initComponents(); <span class="cmt">// SIEMPRE primero</span><br>    <span class="cmt">// Tu código aquí debajo</span><br>}</div>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🏷️</span><span class="skill-name">Elementos básicos: JLabel, JTextField, JTextArea</span><span class="skill-tag">Componentes</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<table><tr><th>Componente</th><th>¿Qué es?</th></tr>
+<tr><td><strong>JLabel</strong></td><td>Etiqueta de texto (solo lectura)</td></tr>
+<tr><td><strong>JTextField</strong></td><td>Caja de texto (1 línea)</td></tr>
+<tr><td><strong>JTextArea</strong></td><td>Caja de texto (múltiples líneas)</td></tr>
+</table>
+<p>Todos comparten: <code>getText()</code> (obtener texto) y <code>setText("...")</code> (cambiar texto).</p>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🔘</span><span class="skill-name">Botones, CheckBox, RadioButton, ComboBox</span><span class="skill-tag">Interacción</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<table><tr><th>Componente</th><th>Uso</th><th>Métodos clave</th></tr>
+<tr><td><strong>JButton</strong></td><td>Botón que ejecuta acción</td><td>Doble clic → <code>actionPerformed()</code></td></tr>
+<tr><td><strong>JCheckBox</strong></td><td>Selección MÚLTIPLE</td><td><code>isSelected()</code>, <code>setSelected(bool)</code></td></tr>
+<tr><td><strong>JRadioButton</strong></td><td>Selección ÚNICA (con ButtonGroup)</td><td><code>isSelected()</code></td></tr>
+<tr><td><strong>JComboBox</strong></td><td>Lista desplegable</td><td><code>addItem()</code>, <code>getSelectedItem()</code></td></tr>
+</table>
+<div class="key-point"><strong>Para que solo 1 RadioButton esté activo:</strong> Agrúpalos en un <code>ButtonGroup</code>.</div>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">📊</span><span class="skill-name">JTable: Tablas de datos</span><span class="skill-tag">Tabla</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p>Para manipular un JTable, necesitas su <strong>modelo</strong>:</p>
+<div class="code"><span class="cls">DefaultTableModel</span> modelo = (<span class="cls">DefaultTableModel</span>) jTable1.getModel();</div>
+<table><tr><th>Acción</th><th>Código</th></tr>
+<tr><td>Insertar fila</td><td><code>modelo.addRow(new String[]{"A","B"})</code></td></tr>
+<tr><td>Eliminar fila</td><td><code>modelo.removeRow(indice)</code></td></tr>
+<tr><td>Añadir columna</td><td><code>modelo.addColumn("Nombre")</code></td></tr>
+<tr><td>Fila seleccionada</td><td><code>jTable1.getSelectedRow()</code></td></tr>
+</table>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">📐</span><span class="skill-name">Layouts: BorderLayout, FlowLayout, GridLayout</span><span class="skill-tag">Layouts</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p>Sin layouts, al redimensionar la ventana los elementos no se adaptan.</p>
+<table><tr><th>Layout</th><th>Comportamiento</th></tr>
+<tr><td><strong>BorderLayout</strong></td><td>5 zonas: Norte, Sur, Este, Oeste, Centro</td></tr>
+<tr><td><strong>FlowLayout</strong></td><td>Elementos centrados, bajan de línea si no caben</td></tr>
+<tr><td><strong>GridLayout</strong></td><td>Rejilla de filas × columnas (como calculadora)</td></tr>
+</table>
+<div class="analogy"><strong>Analogía:</strong> BorderLayout = mapa con N/S/E/O/Centro. FlowLayout = palabras en un párrafo. GridLayout = casillas de un tablero de ajedrez.</div>
+<p>Los <strong>JPanel</strong> permiten anidar layouts: un panel dentro de otro con distinto layout.</p>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">💬</span><span class="skill-name">Ventanas de diálogo: JOptionPane</span><span class="skill-tag">Diálogos</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p>Ventanas <strong>modales</strong> predefinidas (bloquean la app hasta cerrarlas):</p>
+<div class="code"><span class="cmt">// INFORMACIÓN</span><br><span class="cls">JOptionPane</span>.showMessageDialog(<span class="kw">this</span>, <span class="str">"Mensaje"</span>);<br><br><span class="cmt">// ADVERTENCIA ⚠️</span><br><span class="cls">JOptionPane</span>.showMessageDialog(<span class="kw">this</span>, msg, titulo,<br>    <span class="cls">JOptionPane</span>.WARNING_MESSAGE);<br><br><span class="cmt">// ERROR ❌</span><br><span class="cls">JOptionPane</span>.showMessageDialog(<span class="kw">this</span>, msg, titulo,<br>    <span class="cls">JOptionPane</span>.ERROR_MESSAGE);<br><br><span class="cmt">// PREGUNTA SÍ/NO</span><br><span class="kw">int</span> resp = <span class="cls">JOptionPane</span>.showOptionDialog(...);</div>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🔗</span><span class="skill-name">Crear y comunicar ventanas</span><span class="skill-tag">Avanzado</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p>Para abrir una segunda ventana:</p>
+<div class="code"><span class="cls">NuevaVentana</span> v = <span class="kw">new</span> <span class="cls">NuevaVentana</span>();<br>v.setSize(<span class="str">400</span>, <span class="str">300</span>);<br>v.setVisible(<span class="kw">true</span>);</div>
+<p>Para <strong>pasar datos</strong> entre ventanas: crea un constructor con parámetros en la ventana destino.</p>
+<p>Los <strong>menús</strong> (JMenuBar → JMenu → JMenuItem) agregan barras de menú como en Word/Chrome.</p>
+</div></div>
+
+<div class="nav-bottom">
+<a href="historia_cap2.html" class="nav-btn">← Cap II: Colecciones</a>
+<a href="historia_cap4.html" class="nav-btn">Cap IV: BD →</a>
+</div>
+</div>
+<script>window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('prog').style.width=(window.scrollY/h*100)+'%';});</script>
+</body>
+</html>

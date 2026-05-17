@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Aventura Java · La Búsqueda del Main()</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f172a; --panel: #1e293b; --border: #334155;
+  --text: #f8fafc; --muted: #94a3b8;
+  --primary: #8b5cf6; --success: #10b981; --error: #ef4444;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 20px; overflow: hidden;
+}
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background: radial-gradient(circle at center, rgba(139,92,246,0.1) 0%, transparent 70%);
+  pointer-events: none; z-index: -1;
+}
+
+.game-container {
+  width: 100%; max-width: 800px; background: var(--panel);
+  border: 4px solid var(--border); border-radius: 16px;
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  height: 85vh;
+}
+
+/* SCENE AREA */
+.scene {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; padding: 20px; background: #020617; overflow: hidden;
+}
+.scene-bg {
+  position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.3;
+}
+.character-emoji {
+  font-size: 6rem; z-index: 10; animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+.status-bar {
+  position: absolute; top: 15px; left: 15px; right: 15px;
+  display: flex; justify-content: space-between; z-index: 10;
+  font-family: 'Press Start 2P', monospace; font-size: 0.6rem; color: var(--muted);
+}
+.health { color: var(--success); }
+
+/* DIALOGUE AREA */
+.dialogue-box {
+  background: #1e293b; border-top: 4px solid var(--border); padding: 20px;
+  min-height: 250px; display: flex; flex-direction: column; gap: 15px; z-index: 10;
+}
+.speaker-name {
+  font-family: 'Press Start 2P', monospace; font-size: 0.7rem; color: var(--primary);
+  text-transform: uppercase; margin-bottom: 5px;
+}
+.message {
+  font-size: 1.1rem; line-height: 1.6; flex: 1;
+}
+.message span.highlight { color: var(--primary); font-weight: bold; }
+.message span.code { font-family: monospace; background: #0f172a; padding: 2px 6px; border-radius: 4px; color: #38bdf8; }
+
+/* CHOICES */
+.choices {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.choice-btn {
+  background: #0f172a; border: 2px solid var(--border); border-radius: 8px;
+  color: var(--text); padding: 12px 16px; font-family: 'Outfit', sans-serif;
+  font-size: 1rem; font-weight: 600; cursor: pointer; text-align: left;
+  transition: all 0.2s;
+}
+.choice-btn:hover {
+  background: #1e293b; border-color: var(--primary); transform: translateX(5px);
+}
+.choice-btn.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--success); }
+.choice-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--error); }
+
+.back-home {
+  position: absolute; top: 20px; left: 20px; color: var(--muted); text-decoration: none;
+  font-weight: 600; font-size: 0.9rem;
+}
+.back-home:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-home">← Salir de la aventura</a>
+
+<div class="game-container">
+  <div class="scene">
+    <div class="scene-bg" id="sceneBg"></div>
+    <div class="status-bar">
+      <span>HP: <span class="health">████████</span></span>
+      <span>Nivel: <span id="levelDisplay">1</span></span>
+    </div>
+    <div class="character-emoji" id="charEmoji">🧙‍♂️</div>
+  </div>
+  
+  <div class="dialogue-box">
+    <div class="speaker-name" id="speakerName">Gran Mago Gosling</div>
+    <div class="message" id="messageText">
+      ¡Despierta, joven Padawan del Código! El malvado dragón NullPointerException ha robado el método <span class="code">public static void main()</span>. Sin él, nuestro mundo no puede ejecutarse.
+    </div>
+    <div class="choices" id="choicesContainer">
+      <button class="choice-btn" onclick="nextNode(1)">¡Estoy listo para la aventura!</button>
+      <button class="choice-btn" onclick="nextNode(2)">Déjame dormir, prefiero hacer un PDF.</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// STORY NODES
+const story = {
+  // INTRO
+  0: {
+    speaker: 'Gran Mago Gosling', emoji: '🧙‍♂️',
+    text: '¡Despierta, joven dev! El malvado dragón NullPointerException ha robado el método <span class="code">public static void main()</span>. Sin él, nuestro mundo no puede ejecutarse.',
+    choices: [
+      { text: '¡Estoy listo para la aventura!', next: 10 },
+      { text: 'Déjame dormir, prefiero leer un PDF aburrido.', next: 1 }
+    ]
+  },
+  1: {
+    speaker: 'Gran Mago Gosling', emoji: '🤦‍♂️',
+    text: '¡Los PDFs no te salvarán en el examen práctico! ¡Levántate!',
+    choices: [ { text: 'Vale, vale... ¡vamos!', next: 10 } ]
+  },
+
+  // === COLECCIONES ===
+  10: {
+    speaker: 'Guardián del Laberinto', emoji: '🗿',
+    text: 'Para salir del Valle del Compilador, debes guardar los nombres de los 5 artefactos sagrados. <b>No pueden haber artefactos con el mismo nombre (sin duplicados)</b> y el orden no me importa. ¿Qué colección usas?',
+    choices: [
+      { text: 'Un ArrayList, ¡siempre uso ArrayList para todo!', next: 11 },
+      { text: 'Un HashSet, porque los Set no permiten duplicados.', next: 12 },
+      { text: 'Un HashMap, me gustan los diccionarios.', next: 13 }
+    ]
+  },
+  11: {
+    speaker: 'Guardián del Laberinto', emoji: '💥',
+    text: '¡ERROR! <span class="highlight">ArrayList permite duplicados</span>. Alguien metió dos "Espadas Mágicas" en la lista y el laberinto colapsó. Piensa bien.',
+    choices: [ { text: 'Intentar de nuevo', next: 10 } ]
+  },
+  13: {
+    speaker: 'Guardián del Laberinto', emoji: '🤔',
+    text: 'Map requiere Clave y Valor. Aquí solo tenemos nombres sueltos. Es matar moscas a cañonazos. Usa otra cosa.',
+    choices: [ { text: 'Intentar de nuevo', next: 10 } ]
+  },
+  12: {
+    speaker: 'Guardián del Laberinto', emoji: '✅',
+    text: '¡Correcto! <span class="highlight">Un Set rechaza duplicados automáticamente</span>. Si intentas hacer <code>set.add("Espada")</code> dos veces, la segunda se ignora. ¡Avanza!',
+    choices: [ { text: 'Adentrarse en el Bosque Swing', next: 20 } ]
+  },
+
+  // === SWING ===
+  20: {
+    speaker: 'Duende de las Interfaces', emoji: '🎨',
+    text: '¡Alto ahí! Para cruzar el río, debes construir un puente gráfico usando Swing. Necesito que agrupes estos 3 <span class="code">JRadioButton</span> para que <b>solo se pueda seleccionar uno a la vez</b>.',
+    choices: [
+      { text: 'Los meto todos en un JPanel.', next: 21 },
+      { text: 'Los agrupo usando un ButtonGroup.', next: 22 },
+      { text: 'Les pongo el mismo texto a todos.', next: 23 }
+    ]
+  },
+  21: {
+    speaker: 'Duende de las Interfaces', emoji: '🤦',
+    text: 'Un JPanel los organiza visualmente, pero <span class="highlight">no afecta a su comportamiento</span>. ¡Se pueden marcar los 3 a la vez y el puente se rompe!',
+    choices: [ { text: 'Intentar de nuevo', next: 20 } ]
+  },
+  23: {
+    speaker: 'Duende de las Interfaces', emoji: '🤡',
+    text: 'Eso solo confunde al usuario, pero siguen siendo independientes en la lógica. ¡Piénsalo mejor!',
+    choices: [ { text: 'Intentar de nuevo', next: 20 } ]
+  },
+  22: {
+    speaker: 'Duende de las Interfaces', emoji: '🌉',
+    text: '¡Exacto! <span class="highlight">El ButtonGroup sincroniza los JRadioButton</span> internamente para que al marcar uno, se desmarquen los demás automáticamente. ¡El puente es estable!',
+    choices: [ { text: 'Cruzar el puente', next: 30 } ]
+  },
+
+  // === SWING LAYOUTS ===
+  30: {
+    speaker: 'Duende de las Interfaces', emoji: '📐',
+    text: 'Un último reto visual: Quiero que la ventana principal tenga una barra arriba, un pie abajo, menús a los lados y el contenido principal en el centro. ¿Qué Layout usas?',
+    choices: [
+      { text: 'FlowLayout, porque fluye.', next: 31 },
+      { text: 'GridLayout, todo en cuadrícula.', next: 32 },
+      { text: 'BorderLayout, me da las 5 zonas (Norte, Sur, Centro...).', next: 33 }
+    ]
+  },
+  31: {
+    speaker: 'Duende de las Interfaces', emoji: '❌',
+    text: 'FlowLayout los pondría todos seguidos de izquierda a derecha. Sería un desastre.',
+    choices: [ { text: 'Volver a pensar', next: 30 } ]
+  },
+  32: {
+    speaker: 'Duende de las Interfaces', emoji: '❌',
+    text: 'GridLayout hace que todos los botones midan EXACTAMENTE lo mismo. El pie mediría igual que el centro. Muy feo.',
+    choices: [ { text: 'Volver a pensar', next: 30 } ]
+  },
+  33: {
+    speaker: 'Duende de las Interfaces', emoji: '✨',
+    text: '¡Perfección! <span class="highlight">BorderLayout es ideal para ventanas principales</span> porque te da Norte, Sur, Este, Oeste y un Centro que se expande. ¡Continúa tu viaje!',
+    choices: [ { text: 'Entrar a la Caverna de Datos', next: 40 } ]
+  },
+
+  // === JDBC ===
+  40: {
+    speaker: 'Oráculo de la Base de Datos', emoji: '🗄️',
+    text: 'Has llegado a la Cripta JDBC. El Dragón está detrás de esta puerta blindada. Necesitas una llave para abrir la conexión a MySQL. ¿Qué clase de la API JDBC fabrica la conexión inicial?',
+    choices: [
+      { text: 'ConnectionFactory.connect()', next: 41 },
+      { text: 'DriverManager.getConnection()', next: 42 },
+      { text: 'new Database()', next: 43 }
+    ]
+  },
+  41: {
+    speaker: 'Oráculo de la Base de Datos', emoji: '💀',
+    text: 'Te lo inventaste. Esa clase no existe en el paquete java.sql básico.',
+    choices: [ { text: 'Intentar de nuevo', next: 40 } ]
+  },
+  43: {
+    speaker: 'Oráculo de la Base de Datos', emoji: '💀',
+    text: 'Demasiado fácil para ser verdad. JDBC es más burocrático que eso.',
+    choices: [ { text: 'Intentar de nuevo', next: 40 } ]
+  },
+  42: {
+    speaker: 'Oráculo de la Base de Datos', emoji: '🔑',
+    text: '¡Sí! <span class="highlight">DriverManager</span> es la clase que recibe la URL, el usuario y la contraseña, y te devuelve un objeto <span class="code">Connection</span>. La puerta se abre...',
+    choices: [ { text: '¡Entrar a la guarida del Dragón!', next: 50 } ]
+  },
+
+  // === BOSS FIGHT ===
+  50: {
+    speaker: 'Dragón NullPointerException', emoji: '🐉',
+    text: '¡ROAAAR! ¡Te atreves a entrar en mi bloque try-catch! Tengo todos los datos robados en mi tabla "prisioneros". ¡Intenta leerlos si puedes!',
+    choices: [
+      { text: 'Uso stmt.executeUpdate("SELECT * FROM prisioneros")', next: 51 },
+      { text: 'Uso stmt.executeQuery("SELECT * FROM prisioneros")', next: 52 },
+      { text: 'Uso stmt.runSQL("SELECT * FROM prisioneros")', next: 53 }
+    ]
+  },
+  51: {
+    speaker: 'Dragón NullPointerException', emoji: '🔥',
+    text: '¡JAJAJA! <span class="highlight">executeUpdate()</span> se usa para INSERT, UPDATE o DELETE. ¡Falla miserablemente al intentar leer (SELECT)! ¡Te quemo!',
+    choices: [ { text: 'Reaparecer', next: 50 } ]
+  },
+  53: {
+    speaker: 'Dragón NullPointerException', emoji: '🔥',
+    text: 'Ese método no existe en la interfaz Statement. ¡Compiler Error! ¡Mueres!',
+    choices: [ { text: 'Reaparecer', next: 50 } ]
+  },
+  52: {
+    speaker: 'Dragón NullPointerException', emoji: '😱',
+    text: '¡NOOO! ¡Has usado <span class="highlight">executeQuery()</span> correctamente! ¡Me devuelve un ResultSet con los datos! Pero espera... ¿cómo avanzas a la primera fila para leerlos?',
+    choices: [
+      { text: 'rs.readFirst()', next: 54 },
+      { text: 'rs.next()', next: 55 },
+      { text: 'El ResultSet ya está en la fila 1', next: 56 }
+    ]
+  },
+  54: {
+    speaker: 'Dragón NullPointerException', emoji: '😈',
+    text: 'Inventando métodos otra vez. ¡El dragón te devora!',
+    choices: [ { text: 'Reintentar golpe final', next: 52 } ]
+  },
+  56: {
+    speaker: 'Dragón NullPointerException', emoji: '😈',
+    text: '¡Error de novato! El cursor empieza ANTES de la primera fila. Si intentas leer ahora, ¡explotará!',
+    choices: [ { text: 'Reintentar golpe final', next: 52 } ]
+  },
+  55: {
+    speaker: 'Dragón NullPointerException', emoji: '☠️',
+    text: '¡ARGHH! Sí... <span class="highlight">rs.next()</span> avanza el cursor y devuelve true si hay datos. ¡Me has derrotado! *El dragón se desvanece y deja caer el método main()*',
+    choices: [ { text: 'Recoger el main() y restaurar el sistema', next: 60 } ]
+  },
+
+  // ENDING
+  60: {
+    speaker: 'Gran Mago Gosling', emoji: '🏆',
+    text: '¡Lo lograste! Has demostrado dominar los Set, las interfaces Swing y las sentencias JDBC. El reino está a salvo. <span class="code">System.out.println("¡Victoria!");</span>',
+    choices: [
+      { text: 'Volver a jugar', next: 0 },
+      { text: 'Volver al Menú Principal', url: 'index.html' }
+    ]
+  }
+};
+
+let currentNode = 0;
+
+function renderNode(nodeId) {
+  const node = story[nodeId];
+  document.getElementById('speakerName').innerText = node.speaker;
+  document.getElementById('charEmoji').innerText = node.emoji;
+  document.getElementById('messageText').innerHTML = node.text;
+
+  // Levels logic roughly based on node ID
+  if(nodeId >= 10) document.getElementById('levelDisplay').innerText = "2 (Colecciones)";
+  if(nodeId >= 20) document.getElementById('levelDisplay').innerText = "3 (Swing GUI)";
+  if(nodeId >= 40) document.getElementById('levelDisplay').innerText = "4 (JDBC)";
+  if(nodeId >= 50) document.getElementById('levelDisplay').innerText = "BOSS FIGHT";
+
+  const choicesContainer = document.getElementById('choicesContainer');
+  choicesContainer.innerHTML = '';
+
+  node.choices.forEach(choice => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerText = choice.text;
+    
+    btn.onclick = () => {
+      if(choice.url) {
+        window.location.href = choice.url;
+      } else {
+        // Very basic feedback logic based on emoji response of next node
+        const nextEmoji = story[choice.next].emoji;
+        if(nextEmoji === '💥' || nextEmoji === '❌' || nextEmoji === '🤦' || nextEmoji === '🤡' || nextEmoji === '🔥' || nextEmoji === '💀' || nextEmoji === '😈') {
+          btn.classList.add('wrong');
+        } else if (nextEmoji === '✅' || nextEmoji === '✨' || nextEmoji === '🌉' || nextEmoji === '🔑' || nextEmoji === '😱' || nextEmoji === '☠️') {
+          btn.classList.add('correct');
+        }
+        
+        setTimeout(() => {
+          nextNode(choice.next);
+        }, 300);
+      }
+    };
+    choicesContainer.appendChild(btn);
+  });
+}
+
+function nextNode(id) {
+  currentNode = id;
+  renderNode(currentNode);
+}
+
+// Start game
+renderNode(0);
+</script>
+
+</body>
+</html>

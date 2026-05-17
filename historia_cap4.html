@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cap IV · La Cripta de los Datos</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080810;--s:#111120;--s2:#181830;--acc:#fbbf24;--green:#34d399;--yellow:#fbbf24;--text:#e8e8f0;--muted:#7a7a9a;--border:rgba(255,255,255,.06)}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7}a{color:var(--acc)}
+.w{max-width:760px;margin:0 auto;padding:24px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.88rem;margin-bottom:16px;text-decoration:none}.back:hover{color:var(--text)}
+.hero{text-align:center;padding:32px 0 28px}.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;background:linear-gradient(135deg,var(--acc),#fde68a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.hero p{color:var(--muted);margin-top:6px}
+.narr{background:linear-gradient(135deg,rgba(251,191,36,.06),rgba(251,191,36,.02));border-left:3px solid var(--acc);padding:16px 20px;border-radius:0 12px 12px 0;margin:20px 0;font-style:italic;color:#b0b0d0}
+.skill{background:var(--s);border:1px solid var(--border);border-radius:16px;margin:20px 0;overflow:hidden}
+.skill-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none}.skill-head:hover{background:rgba(251,191,36,.05)}
+.skill-icon{font-size:1.6rem}.skill-name{font-weight:700;flex:1}.skill-tag{font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:10px;text-transform:uppercase;letter-spacing:1px;background:rgba(251,191,36,.12);color:var(--acc);border:1px solid rgba(251,191,36,.2)}
+.skill-toggle{color:var(--muted);font-size:1.1rem;transition:transform .3s}.skill.open .skill-toggle{transform:rotate(180deg)}
+.skill-body{display:none;padding:20px}.skill.open .skill-body{display:block}.skill-body p{margin-bottom:12px;color:#c0c0d8}.skill-body strong{color:var(--text)}.skill-body em{color:var(--acc)}
+.code{font-family:'JetBrains Mono',monospace;background:#0a0e18;border:1px solid var(--border);border-radius:10px;padding:14px;font-size:.82rem;color:#c9d1d9;margin:12px 0;line-height:1.7;overflow-x:auto}
+.kw{color:#ff7b72}.cls{color:#79c0ff}.str{color:#a5d6ff}.cmt{color:#8b949e}.num{color:#d2a8ff}
+.analogy{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.15);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:.9rem}.analogy::before{content:'💡 '}.analogy strong{color:var(--yellow)}
+.key-point{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.15);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:.9rem}.key-point::before{content:'✅ '}.key-point strong{color:var(--green)}
+.warn{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.15);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:.9rem}.warn::before{content:'⚠️ '}.warn strong{color:#f87171}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:12px 0}th{background:var(--s2);color:var(--acc);text-align:left;padding:10px 14px;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:1px}td{padding:10px 14px;border-bottom:1px solid var(--border);color:#c0c0d8}
+.nav-bottom{display:flex;justify-content:space-between;padding:32px 0}.nav-btn{background:var(--s);border:1px solid var(--border);padding:12px 24px;border-radius:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:.9rem;transition:all .2s}.nav-btn:hover{border-color:var(--acc);color:var(--acc)}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--acc);z-index:100;transition:width .2s}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="w">
+<a href="historia.html" class="back">← Capítulos</a>
+<div class="hero"><h1>🗄️ Capítulo IV: La Cripta de los Datos</h1><p>Programación T18 · Bases de Datos Relacionales · JDBC · SQL</p></div>
+<div class="narr">Toda aplicación profesional necesita almacenar datos de forma eficiente. Los ficheros son lentos y limitados. Las bases de datos son el tesoro final: rápidas, organizadas y escalables. Aquí aprenderás a conectar Java con el mundo SQL...</div>
+
+<div class="skill open" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🏛️</span><span class="skill-name">Bases de datos relacionales</span><span class="skill-tag">Fundamento</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p>Almacenan datos en <strong>tablas</strong> (filas y columnas). Se relacionan mediante <strong>claves primarias</strong> y <strong>claves externas</strong>.</p>
+<p><strong>SGBD populares:</strong> MySQL, PostgreSQL, Oracle, SQL Server, SQLite, MongoDB (no relacional).</p>
+<p>Usan <strong>SQL</strong> (Structured Query Language) para consultar, insertar, actualizar y eliminar datos.</p>
+<div class="analogy"><strong>Analogía:</strong> Una base de datos es como una hoja Excel gigante con superpoderes: puede buscar entre millones de filas en milisegundos y proteger la integridad de los datos.</div>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🔌</span><span class="skill-name">API JDBC: Conectar Java con la BD</span><span class="skill-tag">JDBC</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p><strong>JDBC</strong> (Java Database Connectivity) está en el paquete <code>java.sql</code>. Clases principales:</p>
+<table><tr><th>Clase</th><th>Función</th></tr>
+<tr><td><strong>DriverManager</strong></td><td>Crea la conexión (fábrica)</td></tr>
+<tr><td><strong>Connection</strong></td><td>Representa la conexión abierta con la BD</td></tr>
+<tr><td><strong>Statement</strong></td><td>Ejecuta sentencias SQL</td></tr>
+<tr><td><strong>ResultSet</strong></td><td>Contiene los resultados de un SELECT</td></tr>
+</table>
+<p><strong>Flujo completo:</strong> DriverManager → Connection → Statement → ResultSet</p>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🔗</span><span class="skill-name">Conexión y desconexión</span><span class="skill-tag">Connection</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<div class="code"><span class="cmt">// CONECTAR</span><br><span class="cls">Connection</span> con = <span class="cls">DriverManager</span>.getConnection(<br>    <span class="str">"jdbc:mysql://localhost/miBD"</span>, <span class="cmt">// URL</span><br>    <span class="str">"usuario"</span>,                      <span class="cmt">// user</span><br>    <span class="str">"contraseña"</span>                     <span class="cmt">// pass</span><br>);<br><br><span class="cmt">// DESCONECTAR (en el finally)</span><br>con.close();</div>
+<p>La URL MySQL sigue el formato: <code>"jdbc:mysql://servidor/baseDeDatos"</code></p>
+<div class="warn"><strong>Siempre cierra la conexión</strong> con <code>close()</code> en el bloque <code>finally</code> para evitar fugas de recursos.</div>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🔍</span><span class="skill-name">SELECT — Consultar datos</span><span class="skill-tag">SQL</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<div class="code"><span class="cls">Statement</span> stmt = con.createStatement();<br><span class="cls">ResultSet</span> rs = stmt.<strong>executeQuery</strong>(<span class="str">"SELECT * FROM persona WHERE edad >= 18"</span>);<br><br><span class="kw">while</span>(rs.next()) {<br>    <span class="cls">String</span> nombre = rs.getString(<span class="str">"nombre"</span>);<br>    <span class="kw">int</span> edad = rs.getInt(<span class="str">"edad"</span>);<br>}</div>
+<div class="key-point"><strong>executeQuery()</strong> se usa SOLO para SELECT. Devuelve un ResultSet.</div>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">➕</span><span class="skill-name">INSERT, DELETE, UPDATE</span><span class="skill-tag">SQL</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<div class="code"><span class="cmt">// INSERT — Insertar</span><br><span class="kw">int</span> filas = stmt.<strong>executeUpdate</strong>(<br>    <span class="str">"INSERT INTO Alumno (DNI,nombre) VALUES ('12A','Ana')"</span>);<br><br><span class="cmt">// DELETE — Borrar ⚠️ SIEMPRE con WHERE</span><br><span class="kw">int</span> filas = stmt.<strong>executeUpdate</strong>(<br>    <span class="str">"DELETE FROM persona WHERE edad >= 18"</span>);<br><br><span class="cmt">// UPDATE — Actualizar</span><br><span class="kw">int</span> filas = stmt.<strong>executeUpdate</strong>(<br>    <span class="str">"UPDATE persona SET edad=20 WHERE nombre LIKE 'F%'"</span>);</div>
+<div class="key-point"><strong>executeUpdate()</strong> se usa para INSERT/UPDATE/DELETE. Devuelve <code>int</code> (filas afectadas).</div>
+<div class="warn"><strong>DELETE sin WHERE borra TODO.</strong> Siempre pon la condición WHERE.</div>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">📄</span><span class="skill-name">ResultSet: Recorrer resultados</span><span class="skill-tag">ResultSet</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p>El cursor del ResultSet empieza <strong>ANTES</strong> de la primera fila. Hay que llamar a <code>next()</code> para avanzar.</p>
+<p><strong>Tipos de ResultSet:</strong></p>
+<table><tr><th>Tipo</th><th>Dirección</th><th>Sensible a cambios</th></tr>
+<tr><td><strong>TYPE_FORWARD_ONLY</strong></td><td>Solo adelante →</td><td>No</td></tr>
+<tr><td><strong>TYPE_SCROLL_INSENSITIVE</strong></td><td>Adelante ↔ Atrás</td><td>No (ignora cambios externos)</td></tr>
+<tr><td><strong>TYPE_SCROLL_SENSITIVE</strong></td><td>Adelante ↔ Atrás</td><td>Sí (refleja cambios)</td></tr>
+</table>
+<p>Concurrencia: <code>CONCUR_READ_ONLY</code> (solo lectura) vs <code>CONCUR_UPDATABLE</code> (permite editar).</p>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🛡️</span><span class="skill-name">Excepciones JDBC</span><span class="skill-tag">Errores</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<div class="code"><span class="kw">try</span> {<br>    <span class="cls">Connection</span> con = <span class="cls">DriverManager</span>.getConnection(url, usr, pwd);<br>    <span class="cmt">// operaciones SQL...</span><br>} <span class="kw">catch</span>(<span class="cls">SQLException</span> e) {<br>    e.printStackTrace(); <span class="cmt">// error de BD</span><br>} <span class="kw">finally</span> {<br>    con.close(); <span class="cmt">// SIEMPRE cerrar</span><br>}</div>
+<p><strong>SQLException</strong>: Error general de BD. <strong>SQLTimeoutException</strong>: La operación tardó demasiado.</p>
+<p>Causas: BD no existe, credenciales incorrectas, SQL mal escrito, sin permisos, BD corrompida.</p>
+</div></div>
+
+<div class="nav-bottom">
+<a href="historia_cap3.html" class="nav-btn">← Cap III: Interfaces</a>
+<a href="historia_cap5.html" class="nav-btn">Cap V: Refactoring →</a>
+</div>
+</div>
+<script>window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('prog').style.width=(window.scrollY/h*100)+'%';});</script>
+</body>
+</html>

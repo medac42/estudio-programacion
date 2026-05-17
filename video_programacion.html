@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinemática Interactiva: Masterclass Programación</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050508; --text: #fff;
+    --acc-col1: #10b981; /* green */
+    --acc-col2: #34d399; /* light green */
+    --acc-gui1: #ec4899; /* pink */
+    --acc-gui2: #f472b6; /* light pink */
+    --acc-db1: #f97316;  /* orange */
+    --acc-db2: #fb923c;  /* light orange */
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text); font-family: 'Outfit', sans-serif;
+    overflow: hidden; height: 100vh; display: flex; justify-content: center; align-items: center;
+    user-select: none;
+  }
+  
+  .video-container {
+    position: relative; width: 100vw; height: 100vh; background: #000; overflow: hidden; perspective: 1000px;
+  }
+
+  /* START SCREEN */
+  #start-screen {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    z-index: 100; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); transition: opacity 1s;
+  }
+  .play-btn {
+    background: transparent; border: 2px solid #fff; color: #fff; padding: 20px 50px;
+    font-size: 2rem; font-weight: 900; font-family: 'Outfit', sans-serif; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 5px; border-radius: 50px; transition: all 0.3s;
+  }
+  .play-btn:hover { background: #fff; color: #000; transform: scale(1.05); }
+
+  /* SCENES */
+  .scene {
+    position: absolute; inset: 0; opacity: 0; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    transition: opacity 0.8s ease-in-out, transform 1.5s ease-out; transform: scale(1.05); pointer-events: none;
+  }
+  .scene.active { opacity: 1; transform: scale(1); pointer-events: auto; }
+
+  /* QUIZ OVERLAY */
+  .quiz-overlay {
+    position: absolute; inset: 0; opacity: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    background: rgba(0,0,0,0.9); backdrop-filter: blur(5px); z-index: 80;
+    transition: opacity 0.5s;
+  }
+  .quiz-overlay.active { opacity: 1; pointer-events: auto; }
+  .quiz-box {
+    background: #111; border: 2px solid var(--acc-col1); border-radius: 15px; padding: 40px;
+    max-width: 600px; width: 90%; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+    transform: translateY(50px); transition: transform 0.5s;
+  }
+  .quiz-overlay.active .quiz-box { transform: translateY(0); }
+  .quiz-title { font-size: 1.5rem; font-weight: 900; color: currentColor; margin-bottom: 20px; }
+  .quiz-q { font-size: 1.2rem; margin-bottom: 30px; line-height: 1.5; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-btn {
+    background: #222; border: 1px solid #444; color: #fff; padding: 15px; border-radius: 8px;
+    font-size: 1rem; cursor: pointer; transition: all 0.2s; font-family: 'Outfit', sans-serif;
+  }
+  .quiz-btn:hover { background: #333; border-color: currentColor; }
+  .quiz-btn.wrong { background: #500; border-color: #f00; animation: shake 0.4s; }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+  /* TEXT STYLES */
+  .title {
+    font-size: clamp(3rem, 5vw, 5rem); font-weight: 900; letter-spacing: 5px; text-transform: uppercase;
+    margin-bottom: 20px; filter: drop-shadow(0 0 15px currentColor);
+  }
+  .subtitle { font-size: clamp(1.2rem, 2vw, 1.8rem); font-weight: 300; color: #cbd5e1; max-width: 900px; line-height: 1.6; }
+
+  /* CODE BLOCKS & ELEMENTS */
+  .code-block {
+    font-family: 'JetBrains Mono', monospace; font-size: clamp(1rem, 1.5vw, 1.3rem); text-align: left;
+    background: rgba(15,23,42,0.8); padding: 25px; border-left: 5px solid currentColor;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5); border-radius: 10px; opacity: 0; transform: translateY(30px); transition: all 1s;
+    margin-top: 30px;
+  }
+  .scene.active .code-block { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
+
+  .kw { color: #f43f5e; } .cls { color: #38bdf8; } .str { color: #a3e635; } .cmt { color: #94a3b8; } .num { color: #c084fc; }
+
+  /* INFO GRID */
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px; 
+    opacity: 0; transition: opacity 1s; width: 80%; max-width: 1000px;
+  }
+  .scene.active .info-grid { opacity: 1; transition-delay: 0.3s; }
+  .info-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; text-align: left;
+  }
+  .info-card h3 { color: currentColor; margin-bottom: 10px; font-size: 1.3rem; }
+  .info-card p { font-size: 1rem; color: #94a3b8; line-height: 1.4; }
+
+  /* PARTICLES */
+  .particles { position: absolute; inset: 0; z-index: -1; }
+  .particle { position: absolute; background: #fff; border-radius: 50%; opacity: 0.3; animation: drift linear infinite; }
+  @keyframes drift {
+    from { transform: translateY(100vh) rotate(0deg); }
+    to { transform: translateY(-100px) rotate(360deg); }
+  }
+
+  /* CONTINUE INDICATOR */
+  .continue-hint {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    font-size: 1.2rem; font-weight: 600; letter-spacing: 3px; color: rgba(255,255,255,0.5);
+    animation: pulse 2s infinite; cursor: pointer; z-index: 50; padding: 15px 30px;
+    border: 2px solid transparent; border-radius: 30px; transition: all 0.3s; display: none;
+  }
+  .continue-hint:hover { border-color: #fff; color: #fff; background: rgba(255,255,255,0.1); }
+  @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+  .progress-dots {
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 8px; z-index: 50;
+  }
+  .p-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); transition: all 0.3s; }
+  .p-dot.active { background: #fff; box-shadow: 0 0 10px #fff; transform: scale(1.3); }
+
+  .back-btn {
+    position: absolute; top: 20px; left: 20px; z-index: 200; color: #fff; text-decoration: none;
+    font-family: monospace; opacity: 0.5; transition: opacity 0.3s; padding: 10px; border: 1px solid transparent;
+  }
+  .back-btn:hover { opacity: 1; border-color: #fff; border-radius: 5px; }
+
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-btn">← SALIR</a>
+
+<div class="video-container" id="video">
+  <div class="particles" id="particles"></div>
+  <div class="continue-hint" id="hint" onclick="requestNext()">AVANZAR Y RESPONDER ➔</div>
+  <div class="progress-dots" id="dots"></div>
+
+  <div id="start-screen" onclick="event.stopPropagation(); startVideo()">
+    <h1 style="font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 20px; letter-spacing: 5px; text-align:center;">CINE: PROGRAMACIÓN</h1>
+    <p style="color:#aaa; margin-bottom: 40px; font-family: monospace; text-align:center;">T16 (Colecciones), T17 (Swing), T18 (JDBC)</p>
+    <button class="play-btn">▶ INICIAR</button>
+  </div>
+
+  <!-- SCENE 0: INTRO -->
+  <div class="scene" id="scene-0">
+    <div class="title">La Trilogía Java</div>
+    <div class="subtitle">Estructuras Dinámicas. Interfaces Gráficas. Bases de Datos.<br>El camino completo del desarrollador.</div>
+  </div>
+
+  <!-- T16: List & Queue -->
+  <div class="scene" id="scene-1" style="color: var(--acc-col1);">
+    <div class="title">T16 · Listas y Colas</div>
+    <div class="subtitle" style="color: #fff;">Los Arrays tenían límites. Llegaron las colecciones dinámicas.<br>El orden importa y los duplicados están permitidos.</div>
+    <div class="info-grid">
+      <div class="info-card"><h3>ArrayList vs LinkedList</h3><p>ArrayList es un array interno (rápido para buscar). LinkedList es una cadena de nodos (rápido para insertar en medio).</p></div>
+      <div class="info-card"><h3>Queue (Colas)</h3><p>Estructura FIFO (First In, First Out). <code>offer()</code> para entrar a la cola, <code>poll()</code> para salir de ella.</p></div>
+    </div>
+  </div>
+
+  <!-- T16: Set & Map -->
+  <div class="scene" id="scene-2" style="color: var(--acc-col1);">
+    <div class="title">T16 · Set y Map</div>
+    <div class="subtitle" style="color: #fff;">Cuando la exclusividad y la búsqueda rápida son la prioridad.</div>
+    <div class="code-block">
+      <span class="cmt">// SET: ¡No admite duplicados!</span><br>
+      <span class="cls">Set</span>&lt;<span class="cls">String</span>&gt; unicos = <span class="kw">new</span> <span class="cls">HashSet</span>&lt;&gt;();<br>
+      unicos.add(<span class="str">"Goku"</span>); unicos.add(<span class="str">"Goku"</span>); <span class="cmt">// Ignorado</span><br><br>
+      <span class="cmt">// MAP: Diccionario Clave -> Valor</span><br>
+      <span class="cls">Map</span>&lt;<span class="cls">String</span>, <span class="cls">Integer</span>&gt; edades = <span class="kw">new</span> <span class="cls">HashMap</span>&lt;&gt;();<br>
+      edades.put(<span class="str">"Ana"</span>, <span class="num">25</span>); <span class="cmt">// put(), no add()</span>
+    </div>
+  </div>
+
+  <!-- T16: Iterators -->
+  <div class="scene" id="scene-3" style="color: var(--acc-col2);">
+    <div class="title">T16 · Iteradores y Errores</div>
+    <div class="subtitle" style="color: #fff;">Recorrer colecciones tiene reglas estrictas.<br>Nunca borres elementos usando un bucle for-each normal.</div>
+    <div class="info-grid">
+      <div class="info-card" style="border-color: #ef4444;"><h3>El Peligro</h3><p>Usar <code>lista.remove()</code> en un for-each lanza una <b style="color:#ef4444">ConcurrentModificationException</b>.</p></div>
+      <div class="info-card"><h3>La Solución (Iterator)</h3><p>Usa <code>Iterator&lt;T&gt; it = lista.iterator();</code> y borra usando <code>it.remove()</code> de forma segura.</p></div>
+    </div>
+  </div>
+
+  <!-- T17: JFrame & Components -->
+  <div class="scene" id="scene-4" style="color: var(--acc-gui1);">
+    <div class="title">T17 · Forjando Ventanas</div>
+    <div class="subtitle" style="color: #fff;">Swing nos permite crear Interfaces Gráficas de Usuario (GUI).<br>El lienzo principal siempre será el JFrame.</div>
+    <div class="info-grid">
+      <div class="info-card"><h3>Componentes 'J'</h3><p><b>JLabel</b> (Textos), <b>JTextField</b> (Input), <b>JButton</b> (Clicables).</p></div>
+      <div class="info-card"><h3>ButtonGroup</h3><p>Vital para que los <b>JRadioButton</b> actúen en grupo (al marcar uno, se desmarcan los otros).</p></div>
+    </div>
+  </div>
+
+  <!-- T17: Layouts -->
+  <div class="scene" id="scene-5" style="color: var(--acc-gui2);">
+    <div class="title">T17 · El Orden (Layouts)</div>
+    <div class="subtitle" style="color: #fff;">Sin un Layout Manager, los componentes colapsan.</div>
+    <div class="code-block">
+      <span class="cmt">// BORDER LAYOUT (El mapa)</span><br>
+      ventana.add(btn, <span class="cls">BorderLayout</span>.NORTH); <span class="cmt">// Arriba</span><br><br>
+      <span class="cmt">// GRID LAYOUT (La cuadrícula perfecta)</span><br>
+      ventana.setLayout(<span class="kw">new</span> <span class="cls">GridLayout</span>(<span class="num">3</span>, <span class="num">3</span>)); <span class="cmt">// 3x3</span><br><br>
+      <span class="cmt">// FLOW LAYOUT</span><br>
+      <span class="cmt">// Alinea uno tras otro. Si no caben, bajan de línea.</span>
+    </div>
+  </div>
+
+  <!-- T17: JTable -->
+  <div class="scene" id="scene-6" style="color: var(--acc-gui1);">
+    <div class="title">T17 · JTable y Eventos</div>
+    <div class="subtitle" style="color: #fff;">Las tablas no guardan datos, solo los muestran.<br>El cerebro de una JTable es el DefaultTableModel.</div>
+    <div class="code-block">
+      <span class="cmt">// Añadir fila a una tabla modificando su MODELO</span><br>
+      <span class="cls">DefaultTableModel</span> modelo = (<span class="cls">DefaultTableModel</span>) miTabla.getModel();<br>
+      modelo.addRow(<span class="kw">new</span> <span class="cls">Object</span>[]{<span class="str">"Juan"</span>, <span class="num">25</span>});<br><br>
+      <span class="cmt">// EVENTOS (ActionListener)</span><br>
+      btn.addActionListener(e -> { <span class="cmt">/* código */</span> });
+    </div>
+  </div>
+
+  <!-- T18: JDBC Connection -->
+  <div class="scene" id="scene-7" style="color: var(--acc-db1);">
+    <div class="title">T18 · La Conexión (JDBC)</div>
+    <div class="subtitle" style="color: #fff;">La API JDBC (java.sql) crea un puente hacia la persistencia.</div>
+    <div class="info-grid">
+      <div class="info-card"><h3>DriverManager & Connection</h3><p>DriverManager fabrica la <code>Connection</code>. La conexión <b>DEBE</b> cerrarse siempre en el bloque <code>finally</code>.</p></div>
+      <div class="info-card"><h3>SQLException</h3><p>Todas las operaciones JDBC exigen estar en un <code>try-catch</code> por si falla la BD.</p></div>
+    </div>
+  </div>
+
+  <!-- T18: SELECT -->
+  <div class="scene" id="scene-8" style="color: var(--acc-db2);">
+    <div class="title">T18 · Consultar (SELECT)</div>
+    <div class="subtitle" style="color: #fff;">Para leer datos usamos executeQuery(), que devuelve un ResultSet.</div>
+    <div class="code-block">
+      <span class="cls">Statement</span> stmt = con.createStatement();<br>
+      <span class="cls">ResultSet</span> rs = stmt.executeQuery(<span class="str">"SELECT id, nombre FROM users"</span>);<br><br>
+      <span class="cmt">// rs.next() avanza 1 fila. Devuelve true si hay datos.</span><br>
+      <span class="kw">while</span>(rs.next()) {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="cls">String</span> n = rs.getString(<span class="str">"nombre"</span>);<br>
+      }
+    </div>
+  </div>
+
+  <!-- T18: DML -->
+  <div class="scene" id="scene-9" style="color: var(--acc-db1);">
+    <div class="title">T18 · Modificar (DML)</div>
+    <div class="subtitle" style="color: #fff;">Para INSERT, UPDATE o DELETE usamos executeUpdate().</div>
+    <div class="code-block">
+      <span class="cmt">// executeUpdate() devuelve el nº de filas afectadas (int)</span><br>
+      <span class="kw">int</span> filas = stmt.executeUpdate(<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"UPDATE users SET activo = true WHERE id = 1"</span><br>
+      );<br><br>
+      <span class="cmt">// ¡CUIDADO! Un DELETE sin WHERE borrará TODA la tabla.</span>
+    </div>
+  </div>
+
+  <!-- SCENE 10: OUTRO -->
+  <div class="scene" id="scene-10">
+    <div class="title" style="background: linear-gradient(90deg, #10b981, #ec4899, #f97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">SISTEMA COMPLETADO</div>
+    <div class="subtitle">Has repasado los pilares de la programación en Java.</div>
+    <div style="margin-top: 50px;">
+      <a href="index.html" style="color: #fff; border: 2px solid #fff; padding: 15px 30px; text-decoration: none; font-weight: bold; border-radius: 30px; display: inline-block;">VOLVER AL MENÚ PRINCIPAL</a>
+    </div>
+  </div>
+
+  <!-- QUIZ OVERLAY -->
+  <div class="quiz-overlay" id="quizOverlay">
+    <div class="quiz-box">
+      <div class="quiz-title" id="qTitle">Pregunta de Repaso</div>
+      <div class="quiz-q" id="qText">¿Pregunta?</div>
+      <div class="quiz-options" id="qOptions"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Partículas
+const pContainer = document.getElementById('particles');
+const colors = ['#10b981', '#34d399', '#ec4899', '#f472b6', '#f97316', '#fb923c'];
+for(let i=0; i<60; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 4 + 1;
+  p.style.width = size + 'px'; p.style.height = size + 'px';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+  p.style.animationDelay = (Math.random() * -20) + 's';
+  p.style.boxShadow = `0 0 10px ${colors[Math.floor(Math.random() * colors.length)]}`;
+  pContainer.appendChild(p);
+}
+
+const scenes = document.querySelectorAll('.scene');
+let currentScene = -1;
+let isStarted = false;
+
+// Puntos de progreso
+const dotsContainer = document.getElementById('dots');
+for(let i=0; i<scenes.length; i++) {
+  const dot = document.createElement('div'); dot.className = 'p-dot'; dotsContainer.appendChild(dot);
+}
+const dots = document.querySelectorAll('.p-dot');
+
+const sceneColors = ['none', 'rgba(16, 185, 129, 0.15)', 'rgba(16, 185, 129, 0.15)', 'rgba(52, 211, 153, 0.15)', 'rgba(236, 72, 153, 0.15)', 'rgba(244, 114, 182, 0.15)', 'rgba(236, 72, 153, 0.15)', 'rgba(249, 115, 22, 0.15)', 'rgba(251, 146, 60, 0.15)', 'rgba(249, 115, 22, 0.15)', 'none'];
+
+const quizzes = {
+  0: { t: "Pilar Básico", q: "¿Cuál de estos temas NO vamos a ver ahora mismo?", o: [{t:"Colecciones", c:false}, {t:"Swing", c:false}, {t:"Redes", c:true}] },
+  1: { t: "T16: Listas", q: "Si necesitas que tu colección sea muy rápida para buscar datos (usando índices), pero no te importa que sea lenta al insertar en medio, usas:", o: [{t:"LinkedList", c:false}, {t:"ArrayList", c:true}, {t:"Queue", c:false}] },
+  2: { t: "T16: Set y Map", q: "Si quieres guardar una lista de DNIs y asegurarte de que NINGUNO esté repetido, usas:", o: [{t:"HashSet", c:true}, {t:"ArrayList", c:false}, {t:"HashMap", c:false}] },
+  3: { t: "T16: Iteradores", q: "¿Qué excepción lanza Java si intentas hacer 'lista.remove()' dentro de un bucle for-each normal?", o: [{t:"NullPointerException", c:false}, {t:"ConcurrentModificationException", c:true}, {t:"SQLException", c:false}] },
+  4: { t: "T17: Componentes", q: "¿Qué clase debemos usar para agrupar varios JRadioButton y conseguir que solo uno esté marcado a la vez?", o: [{t:"JPanel", c:false}, {t:"ButtonGroup", c:true}, {t:"JRadioGroup", c:false}] },
+  5: { t: "T17: Layouts", q: "Para colocar componentes en posiciones cardinales exactas (Norte, Sur, Centro, Este, Oeste) usamos:", o: [{t:"FlowLayout", c:false}, {t:"GridLayout", c:false}, {t:"BorderLayout", c:true}] },
+  6: { t: "T17: Tablas", q: "¿A qué objeto le debes pedir permiso para añadir una nueva fila de datos (addRow) a una tabla Swing?", o: [{t:"Al DefaultTableModel", c:true}, {t:"A la JTable directamente", c:false}, {t:"Al JPanel", c:false}] },
+  7: { t: "T18: Conexión", q: "¿En qué bloque de código debes hacer siempre el 'close()' de la conexión para garantizar que se ejecute?", o: [{t:"En el bloque try", c:false}, {t:"En el bloque catch", c:false}, {t:"En el bloque finally", c:true}] },
+  8: { t: "T18: ResultSet", q: "¿Qué método devuelve true si hay una siguiente fila en los resultados de la base de datos y avanza a ella?", o: [{t:"rs.hasNext()", c:false}, {t:"rs.next()", c:true}, {t:"rs.read()", c:false}] },
+  9: { t: "T18: Modificaciones", q: "¿Qué método de Statement debes usar para ejecutar un UPDATE, INSERT o DELETE?", o: [{t:"executeQuery()", c:false}, {t:"executeUpdate()", c:true}, {t:"executeSQL()", c:false}] }
+};
+
+function startVideo() {
+  if(isStarted) return;
+  isStarted = true;
+  document.getElementById('start-screen').style.opacity = '0';
+  document.getElementById('hint').style.display = 'block';
+  setTimeout(() => { document.getElementById('start-screen').style.display = 'none'; showScene(0); }, 1000);
+}
+
+function requestNext() {
+  if(!isStarted) return;
+  // If there is a quiz for the CURRENT scene, show it before advancing.
+  if(quizzes[currentScene] && currentScene < scenes.length - 1) {
+    showQuiz(currentScene);
+  } else if (currentScene < scenes.length - 1) {
+    showScene(currentScene + 1);
+  }
+}
+
+function showScene(index) {
+  if(currentScene >= 0) {
+    scenes[currentScene].classList.remove('active');
+    dots[currentScene].classList.remove('active');
+  }
+  currentScene = index;
+  scenes[currentScene].classList.add('active');
+  dots[currentScene].classList.add('active');
+  document.getElementById('video').style.boxShadow = `inset 0 0 200px ${sceneColors[index]}`;
+  
+  if(index === scenes.length - 1) {
+    document.getElementById('hint').style.display = 'none';
+    document.getElementById('dots').style.display = 'none';
+  }
+}
+
+function showQuiz(index) {
+  const q = quizzes[index];
+  document.getElementById('qTitle').innerText = q.t;
+  document.getElementById('qTitle').style.color = sceneColors[index] !== 'none' ? sceneColors[index].replace('0.15', '1') : '#fff';
+  document.getElementById('quizOverlay').querySelector('.quiz-box').style.borderColor = sceneColors[index] !== 'none' ? sceneColors[index].replace('0.15', '1') : '#fff';
+  document.getElementById('qText').innerText = q.q;
+  
+  const optionsDiv = document.getElementById('qOptions');
+  optionsDiv.innerHTML = '';
+  
+  // Shuffle options
+  const shuffled = [...q.o].sort(() => Math.random() - 0.5);
+  
+  shuffled.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-btn';
+    btn.innerText = opt.t;
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      if(opt.c) {
+        btn.style.background = '#050'; btn.style.borderColor = '#0f0';
+        setTimeout(() => {
+          document.getElementById('quizOverlay').classList.remove('active');
+          showScene(currentScene + 1);
+        }, 500);
+      } else {
+        btn.classList.remove('wrong');
+        void btn.offsetWidth; // trigger reflow
+        btn.classList.add('wrong');
+      }
+    };
+    optionsDiv.appendChild(btn);
+  });
+  
+  document.getElementById('quizOverlay').classList.add('active');
+}
+
+// Soporte de teclado
+window.addEventListener('keydown', (e) => {
+  if(e.key === 'ArrowRight' || e.key === ' ') {
+    if(!document.getElementById('quizOverlay').classList.contains('active')) {
+      requestNext();
+    }
+  }
+});
+</script>
+
+</body>
+</html>

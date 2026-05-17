@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Java Dojo · Masterclass</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #09090b; --bg-panel: #18181b; --bg-hover: #27272a;
+  --primary: #10b981; --primary-glow: rgba(16, 185, 129, 0.4);
+  --accent1: #8b5cf6; --accent2: #f59e0b; --accent3: #3b82f6;
+  --text: #e4e4e7; --muted: #a1a1aa; --border: #3f3f46;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text);
+  min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
+}
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(16,185,129,0.1), transparent 70%);
+  pointer-events: none; z-index: -1;
+}
+.header { text-align: center; padding: 40px 20px 20px; }
+.header h1 {
+  font-family: 'JetBrains Mono', monospace; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800;
+  color: var(--primary); text-shadow: 0 0 20px var(--primary-glow); margin-bottom: 10px;
+}
+.header p { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+.back {
+  position: absolute; top: 20px; left: 20px; color: var(--muted); text-decoration: none;
+  font-size: 0.9rem; transition: color 0.2s; display: flex; align-items: center; gap: 5px;
+}
+.back:hover { color: var(--primary); }
+
+.container {
+  display: flex; flex-direction: column; gap: 20px; max-width: 1200px; margin: 0 auto; padding: 20px; width: 100%;
+}
+@media(min-width: 900px) {
+  .container { flex-direction: row; height: calc(100vh - 180px); }
+}
+
+/* SIDEBAR */
+.sidebar {
+  flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; padding-right: 10px;
+}
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+.module {
+  background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+}
+.mod-header {
+  padding: 15px 20px; font-weight: 800; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;
+  border-bottom: 1px solid var(--border);
+}
+.mod-1 .mod-header { color: var(--accent1); border-bottom-color: rgba(139, 92, 246, 0.3); }
+.mod-2 .mod-header { color: var(--accent2); border-bottom-color: rgba(245, 158, 11, 0.3); }
+.mod-3 .mod-header { color: var(--accent3); border-bottom-color: rgba(59, 130, 246, 0.3); }
+
+.concept-btn {
+  width: 100%; text-align: left; background: transparent; border: none; padding: 12px 20px;
+  color: var(--text); font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; border-left: 3px solid transparent;
+}
+.concept-btn:hover { background: var(--bg-hover); }
+.concept-btn.active { background: rgba(16, 185, 129, 0.1); border-left-color: var(--primary); color: var(--primary); }
+
+/* TERMINAL VIEW */
+.terminal {
+  flex: 2; background: #000; border: 1px solid var(--border); border-radius: 12px;
+  display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+.term-header {
+  background: #18181b; padding: 10px 15px; display: flex; gap: 8px; border-bottom: 1px solid var(--border);
+}
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot.r { background: #ef4444; } .dot.y { background: #f59e0b; } .dot.g { background: #10b981; }
+.term-title {
+  margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted);
+}
+.term-body {
+  padding: 24px; overflow-y: auto; font-family: 'Outfit', sans-serif; line-height: 1.6; height: 100%;
+}
+.term-body::-webkit-scrollbar { width: 8px; }
+.term-body::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 10px; }
+
+/* CONTENT STYLES */
+.t-title { font-size: 1.8rem; font-weight: 800; color: var(--primary); margin-bottom: 10px; }
+.t-desc { font-size: 1.05rem; color: #d4d4d8; margin-bottom: 20px; }
+.t-code {
+  font-family: 'JetBrains Mono', monospace; background: #111111; border: 1px solid #27272a;
+  border-radius: 8px; padding: 16px; margin-bottom: 20px; font-size: 0.9rem; overflow-x: auto;
+}
+.t-analogy {
+  background: rgba(245, 158, 11, 0.1); border-left: 4px solid var(--accent2); padding: 15px;
+  border-radius: 0 8px 8px 0; margin-bottom: 20px; font-size: 0.95rem;
+}
+.t-analogy::before { content: '💡 Analogía: '; font-weight: 800; color: var(--accent2); }
+.t-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.9rem; }
+.t-table th { background: #18181b; color: var(--primary); padding: 10px; text-align: left; }
+.t-table td { padding: 10px; border-bottom: 1px solid #27272a; }
+.kw { color: #f43f5e; } .cls { color: #38bdf8; } .str { color: #a3e635; } .cmt { color: #71717a; } .num { color: #c084fc; }
+.t-warn {
+  background: rgba(239, 68, 68, 0.1); border-left: 4px solid #ef4444; padding: 15px; border-radius: 0 8px 8px 0;
+}
+.t-warn::before { content: '⚠️ ¡Cuidado!: '; font-weight: 800; color: #ef4444; }
+
+.empty-state {
+  height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--muted); font-family: 'JetBrains Mono', monospace; text-align: center;
+}
+.empty-state span { font-size: 3rem; margin-bottom: 15px; color: var(--border); }
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back">← Volver al Hub</a>
+
+<div class="header">
+  <h1>&gt; JAVA_DOJO.exe</h1>
+  <p>Domina los 3 pilares de la programación: Colecciones (T16), Interfaces Swing (T17) y Bases de Datos JDBC (T18).</p>
+</div>
+
+<div class="container">
+  
+  <div class="sidebar">
+    <!-- MODULO 1 -->
+    <div class="module mod-1">
+      <div class="mod-header">📦 T16 · Colecciones</div>
+      <button class="concept-btn" onclick="loadContent('col-intro', this)">¿Qué son y por qué usarlas?</button>
+      <button class="concept-btn" onclick="loadContent('col-list', this)">List: ArrayList vs LinkedList</button>
+      <button class="concept-btn" onclick="loadContent('col-set', this)">Set: Conjuntos Únicos</button>
+      <button class="concept-btn" onclick="loadContent('col-map', this)">Map: Diccionarios Clave-Valor</button>
+      <button class="concept-btn" onclick="loadContent('col-queue', this)">Queue: Colas FIFO</button>
+      <button class="concept-btn" onclick="loadContent('col-iter', this)">Iteradores y Genéricos</button>
+    </div>
+
+    <!-- MODULO 2 -->
+    <div class="module mod-2">
+      <div class="mod-header">🖥️ T17 · SWING GUI</div>
+      <button class="concept-btn" onclick="loadContent('sw-intro', this)">Crear Ventanas (JFrame)</button>
+      <button class="concept-btn" onclick="loadContent('sw-comp', this)">Botones, Textos y Checks</button>
+      <button class="concept-btn" onclick="loadContent('sw-layout', this)">Layouts: Ordenando el caos</button>
+      <button class="concept-btn" onclick="loadContent('sw-table', this)">JTable: Tablas de datos</button>
+      <button class="concept-btn" onclick="loadContent('sw-dialog', this)">JOptionPane (Alertas)</button>
+    </div>
+
+    <!-- MODULO 3 -->
+    <div class="module mod-3">
+      <div class="mod-header">🗄️ T18 · JDBC & SQL</div>
+      <button class="concept-btn" onclick="loadContent('bd-intro', this)">API JDBC: La Conexión</button>
+      <button class="concept-btn" onclick="loadContent('bd-select', this)">SELECT y ResultSet</button>
+      <button class="concept-btn" onclick="loadContent('bd-dml', this)">INSERT, UPDATE, DELETE</button>
+      <button class="concept-btn" onclick="loadContent('bd-ex', this)">Excepciones y Cierre</button>
+    </div>
+  </div>
+
+  <div class="terminal">
+    <div class="term-header">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <div class="term-title">java_dojo_terminal ~ bash</div>
+    </div>
+    <div class="term-body" id="display">
+      <div class="empty-state">
+        <span>☕</span>
+        <p>Iniciando JVM...</p>
+        <p>Selecciona un concepto en el menú lateral para compilar el conocimiento.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const data = {
+  // === COLECCIONES ===
+  'col-intro': {
+    t: 'Colecciones: Arrays con Superpoderes',
+    d: 'Son estructuras dinámicas que permiten almacenar y manipular grupos de objetos. A diferencia de los arrays normales `String[]`, las colecciones pueden crecer y encogerse automáticamente.',
+    c: `<span class="kw">import</span> java.util.Collection;\n\n<span class="cmt">// Métodos mágicos que todas comparten:</span>\ncoleccion.add(objeto);    <span class="cmt">// Añadir</span>\ncoleccion.remove(objeto); <span class="cmt">// Quitar</span>\ncoleccion.size();         <span class="cmt">// ¿Cuántos hay?</span>\ncoleccion.isEmpty();      <span class="cmt">// ¿Está vacía?</span>\ncoleccion.clear();        <span class="cmt">// ¡Fuego! Borrar todo</span>`,
+    a: 'Un Array normal es como una caja de huevos de cartón: caben 12 y punto. Una Colección es como una bolsa mágica: metes cosas y se hace más grande, sacas cosas y se encoge.',
+    w: 'Las colecciones NO admiten tipos primitivos (int, double). Tienes que usar sus "clases envoltorio" (Integer, Double).'
+  },
+  'col-list': {
+    t: 'List: Orden y Duplicados Permitidos',
+    d: 'Una lista mantiene el orden en el que metes los elementos y permite tener cosas repetidas. Accedes a ellos por su número de índice (0, 1, 2...).',
+    c: `<span class="cls">List</span>&lt;<span class="cls">String</span>&gt; lista = <span class="kw">new</span> <span class="cls">ArrayList</span>&lt;&gt;();\nlista.add(<span class="str">"Goku"</span>);\nlista.add(<span class="str">"Vegeta"</span>);\nlista.add(<span class="str">"Goku"</span>); <span class="cmt">// Goku repetido, ¡no hay problema!</span>\n\n<span class="cls">String</span> guerrero = lista.get(<span class="num">1</span>); <span class="cmt">// Devuelve "Vegeta"</span>`,
+    tbl: `<tr><th>ArrayList</th><th>LinkedList</th></tr>
+          <tr><td>Array dinámico por dentro.</td><td>Nodos enlazados por dentro.</td></tr>
+          <tr><td>Acceso MUY RÁPIDO con <code>get(i)</code>.</td><td>Acceso LENTO (tiene que recorrer).</td></tr>
+          <tr><td>Lento al insertar en medio.</td><td>MUY RÁPIDO al insertar en medio.</td></tr>`,
+    a: 'ArrayList es un estante de libros numerados (sabes dónde está el libro 5). LinkedList es una cadena de personas dándose la mano (para llegar al 5, tienes que pasar por el 1, 2, 3 y 4).'
+  },
+  'col-set': {
+    t: 'Set: El Club de los Exclusivos',
+    d: 'Un Set es una colección que prohíbe terminantemente los elementos duplicados. Si intentas meter algo que ya está, simplemente te ignora.',
+    c: `<span class="cls">Set</span>&lt;<span class="cls">Integer</span>&gt; numeros = <span class="kw">new</span> <span class="cls">HashSet</span>&lt;&gt;();\nnumeros.add(<span class="num">10</span>);\nnumeros.add(<span class="num">20</span>);\nnumeros.add(<span class="num">10</span>); <span class="cmt">// Lo ignora, ya existe</span>\n\nSystem.out.println(numeros.size()); <span class="cmt">// Imprime 2</span>`,
+    tbl: `<tr><th>Clase</th><th>¿Mantiene Orden?</th></tr>
+          <tr><td><strong>HashSet</strong></td><td>Caos total (Más rápido)</td></tr>
+          <tr><td><strong>TreeSet</strong></td><td>Orden alfabético/numérico automático</td></tr>
+          <tr><td><strong>LinkedHashSet</strong></td><td>Mantiene el orden en que los fuiste metiendo</td></tr>`,
+    a: 'Es como la lista de invitados VIP de una discoteca. Si "Paco" ya está en la lista y apuntas a "Paco" de nuevo, el portero solo deja entrar a un Paco.'
+  },
+  'col-map': {
+    t: 'Map: El Diccionario Clave-Valor',
+    d: 'Guarda elementos en parejas: una Clave (única) que apunta a un Valor (que puede repetirse). No hereda de Collection, va por su cuenta.',
+    c: `<span class="cls">Map</span>&lt;<span class="cls">String</span>, <span class="cls">Integer</span>&gt; edades = <span class="kw">new</span> <span class="cls">HashMap</span>&lt;&gt;();\nedades.put(<span class="str">"Ana"</span>, <span class="num">25</span>);   <span class="cmt">// put() en lugar de add()</span>\nedades.put(<span class="str">"Luis"</span>, <span class="num">30</span>);\nedades.put(<span class="str">"Ana"</span>, <span class="num">26</span>);   <span class="cmt">// SOBREESCRIBE a Ana con 26</span>\n\n<span class="kw">int</span> edadAna = edades.get(<span class="str">"Ana"</span>); <span class="cmt">// Devuelve 26</span>`,
+    a: 'Literalmente un diccionario. La palabra (Clave) no puede repetirse, pero la definición (Valor) sí. Si buscas "Perro", te da su definición al instante.'
+  },
+  'col-queue': {
+    t: 'Queue: Haz la Cola',
+    d: 'Estructura FIFO (First-In, First-Out). El primero en entrar es el primero en salir.',
+    c: `<span class="cls">Queue</span>&lt;<span class="cls">String</span>&gt; fila = <span class="kw">new</span> <span class="cls">LinkedList</span>&lt;&gt;();\nfila.offer(<span class="str">"Cliente 1"</span>); <span class="cmt">// Se pone a la cola</span>\nfila.offer(<span class="str">"Cliente 2"</span>);\n\n<span class="cls">String</span> atendido = fila.poll(); <span class="cmt">// Saca a "Cliente 1" y lo BORRA de la cola</span>\n<span class="cls">String</span> mira = fila.peek();     <span class="cmt">// Mira a "Cliente 2" pero NO lo borra</span>`,
+    a: 'La cola del supermercado. Llegas (offer), te atienden y te vas (poll). Si el cajero solo mira quién sigue sin atenderlo, eso es peek.'
+  },
+  'col-iter': {
+    t: 'Genéricos & Iteradores',
+    d: 'Los Genéricos (`<T>`) evitan que metas gatos en una caja de perros. Los Iteradores te permiten recorrer la colección de forma segura.',
+    c: `<span class="cmt">// GENÉRICOS (El operador diamante <>)</span>\n<span class="cls">List</span>&lt;<span class="cls">String</span>&gt; textos = <span class="kw">new</span> <span class="cls">ArrayList</span>&lt;&gt;();\n\n<span class="cmt">// ITERADOR: Recorrer a la vieja escuela</span>\n<span class="cls">Iterator</span>&lt;<span class="cls">String</span>&gt; it = textos.iterator();\n<span class="kw">while</span>(it.hasNext()) {\n    <span class="cls">String</span> actual = it.next();\n    <span class="kw">if</span>(actual.equals(<span class="str">"Malo"</span>)) it.remove(); <span class="cmt">// Borrado seguro</span>\n}\n\n<span class="cmt">// BUCLE FOR-EACH (Lo que se usa hoy en día)</span>\n<span class="kw">for</span>(<span class="cls">String</span> t : textos) {\n    System.out.println(t);\n}`,
+    w: 'Nunca uses `textos.remove()` dentro de un bucle `for-each`, ¡explotará con una ConcurrentModificationException! Si necesitas borrar mientras recorres, usa el Iterator.'
+  },
+
+  // === SWING ===
+  'sw-intro': {
+    t: 'JFrame: El Lienzo de tu App',
+    d: 'Swing es la biblioteca clásica de Java para hacer ventanas. La ventana principal se llama `JFrame`.',
+    c: `<span class="kw">public class</span> MiVentana <span class="kw">extends</span> <span class="cls">JFrame</span> {\n    <span class="kw">public</span> MiVentana() {\n        initComponents(); <span class="cmt">// MAGIA de NetBeans</span>\n        \n        <span class="cmt">// Código tuyo DESPUÉS de initComponents:</span>\n        <span class="kw">this</span>.setTitle(<span class="str">"Mi Primera App"</span>);\n        <span class="kw">this</span>.setLocationRelativeTo(<span class="kw">null</span>); <span class="cmt">// Centra la ventana en pantalla</span>\n    }\n}`,
+    a: 'El JFrame es el cuadro vacío. initComponents() es el pintor automático de NetBeans que dibuja todos los botones que arrastraste. Tú solo debes codificar lo que pasa cuando se interactúa con ellos.'
+  },
+  'sw-comp': {
+    t: 'Componentes Básicos',
+    d: 'Los legos con los que construyes la interfaz. Todos empiezan con "J".',
+    tbl: `<tr><th>Componente</th><th>¿Para qué sirve?</th><th>Método Útil</th></tr>
+          <tr><td><strong>JLabel</strong></td><td>Texto estático (etiqueta)</td><td><code>setText("Hola")</code></td></tr>
+          <tr><td><strong>JTextField</strong></td><td>Caja para escribir (1 línea)</td><td><code>getText()</code></td></tr>
+          <tr><td><strong>JButton</strong></td><td>Botón clicable</td><td><code>addActionListener()</code></td></tr>
+          <tr><td><strong>JCheckBox</strong></td><td>Casilla de marcado (múltiple)</td><td><code>isSelected()</code></td></tr>
+          <tr><td><strong>JRadioButton</strong></td><td>Opciones redondas (única)</td><td>Se usa con <code>ButtonGroup</code></td></tr>`,
+    w: 'Para que los JRadioButton funcionen como opciones únicas (si marcas uno se desmarca el otro), DEBES meterlos todos dentro de un objeto `ButtonGroup`.'
+  },
+  'sw-layout': {
+    t: 'Layouts: Organizando el caos',
+    d: 'Si redimensionas una ventana y los botones se quedan flotando o desaparecen, es porque no usaste Layouts. Son reglas matemáticas de posición.',
+    tbl: `<tr><th>Layout</th><th>Comportamiento</th></tr>
+          <tr><td><strong>BorderLayout</strong></td><td>Mapa: Norte, Sur, Este, Oeste y Centro. Perfecto para la ventana principal.</td></tr>
+          <tr><td><strong>FlowLayout</strong></td><td>Como texto en Word. Se alinean izquierda-derecha y bajan de línea si no caben.</td></tr>
+          <tr><td><strong>GridLayout</strong></td><td>Tabla perfecta (ej: Calculadora, 3 filas x 4 columnas). Todo mide igual.</td></tr>
+          <tr><td><strong>CardLayout</strong></td><td>Cartas superpuestas. Solo se ve una a la vez (ideal para menús "Siguiente, Siguiente").</td></tr>`,
+    a: 'Imagínate hacer una maleta. Sin Layout, tiras la ropa y rezas para que cierre. Con Layout, usas organizadores: camisetas aquí (Norte), zapatos allá (Sur).'
+  },
+  'sw-table': {
+    t: 'JTable: La Hoja de Cálculo',
+    d: 'Las tablas en Swing no se modifican directamente. Tienes que hablar con su "Manager", que se llama DefaultTableModel.',
+    c: `<span class="cmt">// 1. Obtener el modelo de la tabla</span>\n<span class="cls">DefaultTableModel</span> modelo = (<span class="cls">DefaultTableModel</span>) jTable1.getModel();\n\n<span class="cmt">// 2. Añadir fila</span>\nmodelo.addRow(<span class="kw">new</span> <span class="cls">Object</span>[]{<span class="str">"Juan"</span>, <span class="str">"García"</span>, <span class="num">25</span>});\n\n<span class="cmt">// 3. Borrar fila seleccionada</span>\n<span class="kw">int</span> seleccion = jTable1.getSelectedRow();\n<span class="kw">if</span>(seleccion != -<span class="num">1</span>) {\n    modelo.removeRow(seleccion);\n}`,
+    a: 'La JTable es solo la pantalla de la TV. El DefaultTableModel es el reproductor de DVD. Para cambiar la película, le das la orden al reproductor, no a la pantalla.'
+  },
+  'sw-dialog': {
+    t: 'JOptionPane: Mensajes Pop-up',
+    d: 'Ventanas modales prefabricadas para alertar, confirmar o pedir datos.',
+    c: `<span class="cmt">// INFO BÁSICA</span>\n<span class="cls">JOptionPane</span>.showMessageDialog(<span class="kw">this</span>, <span class="str">"Guardado con éxito!"</span>);\n\n<span class="cmt">// ADVERTENCIA / ERROR</span>\n<span class="cls">JOptionPane</span>.showMessageDialog(<span class="kw">this</span>, <span class="str">"Error grave"</span>, <span class="str">"Fallo"</span>, <span class="cls">JOptionPane</span>.ERROR_MESSAGE);\n\n<span class="cmt">// PREGUNTA SI/NO</span>\n<span class="kw">int</span> r = <span class="cls">JOptionPane</span>.showConfirmDialog(<span class="kw">this</span>, <span class="str">"¿Borrar?"</span>);\n<span class="kw">if</span>(r == <span class="cls">JOptionPane</span>.YES_OPTION) {\n    <span class="cmt">// Borrar</span>\n}`,
+    a: 'Es el típico "Pim!" que te salta bloqueando toda la aplicación hasta que le das a "Aceptar".'
+  },
+
+  // === JDBC ===
+  'bd-intro': {
+    t: 'JDBC: El Puente a la Base de Datos',
+    d: 'JDBC (Java Database Connectivity) está en el paquete `java.sql`. Permite que tu app Java hable SQL con MySQL, Oracle, etc.',
+    c: `<span class="kw">import</span> java.sql.*;\n\n<span class="cls">String</span> url = <span class="str">"jdbc:mysql://localhost:3306/mi_bd"</span>;\n<span class="cls">String</span> user = <span class="str">"root"</span>;\n<span class="cls">String</span> pass = <span class="str">"1234"</span>;\n\n<span class="cmt">// DriverManager fabrica la conexión</span>\n<span class="cls">Connection</span> con = <span class="cls">DriverManager</span>.getConnection(url, user, pass);`,
+    tbl: `<tr><th>Clase</th><th>¿Para qué sirve?</th></tr>
+          <tr><td><strong>DriverManager</strong></td><td>El recepcionista que te conecta a la BD.</td></tr>
+          <tr><td><strong>Connection</strong></td><td>El cable abierto entre Java y la BD.</td></tr>
+          <tr><td><strong>Statement</strong></td><td>El mensajero que lleva tu orden SQL.</td></tr>
+          <tr><td><strong>ResultSet</strong></td><td>La caja donde viene la respuesta del SELECT.</td></tr>`,
+  },
+  'bd-select': {
+    t: 'SELECT & ResultSet',
+    d: 'Para leer datos usas `executeQuery()`, que devuelve un objeto `ResultSet`. El ResultSet es como un cursor que apunta fila por fila.',
+    c: `<span class="cls">Statement</span> stmt = con.createStatement();\n<span class="cls">ResultSet</span> rs = stmt.executeQuery(<span class="str">"SELECT id, nombre, edad FROM alumnos"</span>);\n\n<span class="cmt">// rs.next() avanza 1 fila y devuelve TRUE si existe, FALSE si acabó</span>\n<span class="kw">while</span>(rs.next()) {\n    <span class="kw">int</span> id = rs.getInt(<span class="str">"id"</span>);\n    <span class="cls">String</span> nom = rs.getString(<span class="str">"nombre"</span>);\n    System.out.println(id + <span class="str">" - "</span> + nom);\n}`,
+    a: 'El ResultSet es una linterna en una habitación oscura apuntando a la pared. Al principio apunta al techo (antes de la fila 1). Al hacer rs.next() baja a la fila 1 para que puedas leerla.',
+    w: 'Tipos de ResultSet: `FORWARD_ONLY` (solo va hacia abajo), `SCROLL_INSENSITIVE` (puedes subir y bajar), `SCROLL_SENSITIVE` (puedes subir, bajar y detecta si alguien modificó la BD mientras lees).'
+  },
+  'bd-dml': {
+    t: 'INSERT, UPDATE, DELETE',
+    d: 'Para modificar datos (DML) usas `executeUpdate()`. No devuelve un ResultSet, sino un número entero (las filas que fueron afectadas).',
+    c: `<span class="cls">Statement</span> stmt = con.createStatement();\n\n<span class="cmt">// INSERT</span>\n<span class="kw">int</span> filas = stmt.executeUpdate(<span class="str">"INSERT INTO alumnos (nombre) VALUES ('Paco')"</span>);\n\n<span class="cmt">// UPDATE</span>\nstmt.executeUpdate(<span class="str">"UPDATE alumnos SET edad = 20 WHERE nombre = 'Paco'"</span>);\n\n<span class="cmt">// DELETE (¡CUIDADO!)</span>\nstmt.executeUpdate(<span class="str">"DELETE FROM alumnos WHERE id = 5"</span>);`,
+    w: '¡NUNCA HAGAS UN DELETE O UPDATE SIN LA CLÁUSULA WHERE! Si haces `DELETE FROM alumnos;` borrarás a toda la clase y el profe te suspenderá de por vida.'
+  },
+  'bd-ex': {
+    t: 'SQLException y Buenas Prácticas',
+    d: 'Las bases de datos son externas a Java. Pueden estar apagadas, contraseñas mal, red caída. Por eso JDBC obliga a usar try-catch.',
+    c: `<span class="cls">Connection</span> con = <span class="kw">null</span>;\n<span class="kw">try</span> {\n    con = <span class="cls">DriverManager</span>.getConnection(url, u, p);\n    <span class="cmt">// Lógica...</span>\n} <span class="kw">catch</span> (<span class="cls">SQLException</span> e) {\n    System.out.println(<span class="str">"Error de Base de Datos: "</span> + e.getMessage());\n} <span class="kw">finally</span> {\n    <span class="kw">try</span> {\n        <span class="kw">if</span>(con != <span class="kw">null</span>) con.close(); <span class="cmt">// ¡VITAL!</span>\n    } <span class="kw">catch</span> (<span class="cls">SQLException</span> ex) {}\n}`,
+    a: 'La conexión es como dejar el grifo de agua abierto. Si no haces `con.close()` en el bloque `finally` (que se ejecuta SÍ O SÍ aunque haya error), inundarás la base de datos de conexiones fantasma hasta que colapse.'
+  }
+};
+
+function loadContent(id, btn) {
+  // Update buttons
+  document.querySelectorAll('.concept-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Load content
+  const d = data[id];
+  const display = document.getElementById('display');
+  
+  let html = `<div class="t-title">${d.t}</div>`;
+  html += `<div class="t-desc">${d.d}</div>`;
+  
+  if(d.c) html += `<div class="t-code">${d.c}</div>`;
+  if(d.tbl) html += `<table class="t-table">${d.tbl}</table>`;
+  if(d.a) html += `<div class="t-analogy">${d.a}</div>`;
+  if(d.w) html += `<div class="t-warn">${d.w}</div>`;
+
+  display.innerHTML = html;
+}
+</script>
+
+</body>
+</html>

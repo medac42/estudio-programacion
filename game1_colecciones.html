@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colecciones Java · EduGames</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a12;--s:#12121e;--s2:#1a1a2e;--accent:#7c5af6;--green:#00d4aa;--red:#ff6b6b;--yellow:#ffc94a;--text:#e8e8f0;--muted:#8888a8;--border:rgba(255,255,255,0.07);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 30% 20%,rgba(124,90,246,0.13) 0%,transparent 60%);pointer-events:none;}
+
+.topbar{width:100%;max-width:900px;display:flex;align-items:center;justify-content:space-between;padding:20px 24px;position:relative;z-index:10;}
+.back-btn{text-decoration:none;color:var(--muted);font-size:0.9rem;display:flex;align-items:center;gap:8px;transition:color 0.2s;}
+.back-btn:hover{color:var(--text);}
+.hud{display:flex;gap:20px;align-items:center;}
+.hud-item{text-align:center;}
+.hud-val{font-size:1.4rem;font-weight:800;color:var(--accent);}
+.hud-lbl{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+#timer-val{color:var(--yellow);}
+#score-val{color:var(--green);}
+
+.hero{text-align:center;padding:10px 24px 24px;position:relative;z-index:1;}
+.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;background:linear-gradient(135deg,var(--accent),#a88aff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;}
+.hero p{color:var(--muted);font-size:0.95rem;}
+
+/* SCREENS */
+.screen{width:100%;max-width:900px;padding:0 24px 48px;display:none;position:relative;z-index:1;}
+.screen.active{display:block;}
+
+/* START */
+#screen-start{text-align:center;padding-top:20px;}
+.start-card{background:var(--s);border:1px solid var(--border);border-radius:24px;padding:40px;max-width:580px;margin:0 auto;}
+.start-card h2{font-size:1.8rem;font-weight:800;margin-bottom:12px;}
+.start-card p{color:var(--muted);margin-bottom:28px;line-height:1.6;}
+.topic-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px;}
+.chip{background:rgba(124,90,246,0.15);border:1px solid rgba(124,90,246,0.3);color:var(--accent);padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#a88aff);color:#fff;border:none;padding:14px 40px;border-radius:14px;font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all 0.2s;box-shadow:0 8px 32px rgba(124,90,246,0.4);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(124,90,246,0.55);}
+
+/* GAME AREA */
+#screen-game{padding-top:10px;}
+.progress-bar{width:100%;height:6px;background:var(--s2);border-radius:6px;margin-bottom:24px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:6px;transition:width 0.4s ease;}
+
+.question-area{background:var(--s);border:1px solid var(--border);border-radius:20px;padding:28px;margin-bottom:20px;}
+.q-type{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-bottom:8px;}
+.q-text{font-size:1.1rem;font-weight:600;line-height:1.5;margin-bottom:6px;}
+.q-code{font-family:'JetBrains Mono',monospace;background:#0d1117;border:1px solid var(--border);border-radius:10px;padding:14px;font-size:0.85rem;color:#c9d1d9;margin-top:12px;line-height:1.6;}
+.kw{color:#ff7b72;} .cls{color:#79c0ff;} .str{color:#a5d6ff;} .cmt{color:#8b949e;}
+
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:600px){.options{grid-template-columns:1fr;}}
+.opt-btn{background:var(--s2);border:1px solid var(--border);color:var(--text);padding:14px 18px;border-radius:14px;font-family:'Outfit',sans-serif;font-size:0.95rem;font-weight:500;cursor:pointer;text-align:left;transition:all 0.2s;line-height:1.4;}
+.opt-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(124,90,246,0.12);transform:translateX(4px);}
+.opt-btn.correct{background:rgba(0,212,170,0.15);border-color:var(--green);color:var(--green);}
+.opt-btn.wrong{background:rgba(255,107,107,0.15);border-color:var(--red);color:var(--red);}
+.opt-btn:disabled{cursor:default;}
+
+.feedback{padding:14px 18px;border-radius:12px;font-size:0.9rem;font-weight:600;margin-top:14px;display:none;}
+.feedback.show{display:block;}
+.feedback.correct{background:rgba(0,212,170,0.12);border:1px solid rgba(0,212,170,0.3);color:var(--green);}
+.feedback.wrong{background:rgba(255,107,107,0.12);border:1px solid rgba(255,107,107,0.3);color:var(--red);}
+
+.next-btn{display:none;width:100%;margin-top:16px;background:var(--accent);color:#fff;border:none;padding:13px;border-radius:13px;font-family:'Outfit',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.next-btn:hover{background:#a88aff;transform:translateY(-1px);}
+.next-btn.show{display:block;}
+
+/* RESULTADO */
+#screen-result{text-align:center;padding-top:20px;}
+.result-card{background:var(--s);border:1px solid var(--border);border-radius:24px;padding:40px;max-width:540px;margin:0 auto;}
+.result-emoji{font-size:4rem;margin-bottom:16px;}
+.result-score{font-size:3.5rem;font-weight:900;background:linear-gradient(135deg,var(--green),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.result-msg{color:var(--muted);margin:10px 0 24px;font-size:1rem;line-height:1.5;}
+.result-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;}
+.result-detail{background:var(--s2);border-radius:12px;padding:14px;}
+.rd-val{font-size:1.5rem;font-weight:800;}
+.rd-lbl{font-size:0.75rem;color:var(--muted);text-transform:uppercase;}
+.btn-row{display:flex;gap:12px;justify-content:center;}
+.btn-sec{background:var(--s2);border:1px solid var(--border);color:var(--text);padding:12px 24px;border-radius:12px;font-family:'Outfit',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all 0.2s;}
+.btn-sec:hover{border-color:var(--accent);color:var(--accent);}
+
+/* COMBO */
+.combo-badge{position:fixed;top:80px;right:24px;background:linear-gradient(135deg,var(--yellow),#ff9a00);color:#000;font-weight:800;font-size:1rem;padding:8px 18px;border-radius:20px;opacity:0;transition:opacity 0.3s;pointer-events:none;z-index:100;}
+.combo-badge.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="combo-badge" id="comboBadge">🔥 ×<span id="comboNum">2</span> COMBO!</div>
+<div class="topbar">
+  <a href="index.html" class="back-btn">← Inicio</a>
+  <div class="hud">
+    <div class="hud-item"><div class="hud-val" id="score-val">0</div><div class="hud-lbl">Puntos</div></div>
+    <div class="hud-item"><div class="hud-val" id="q-counter">1/15</div><div class="hud-lbl">Pregunta</div></div>
+    <div class="hud-item"><div class="hud-val" id="timer-val">20</div><div class="hud-lbl">Segundos</div></div>
+  </div>
+</div>
+
+<div class="hero">
+  <h1>📦 Colecciones Java</h1>
+  <p>Tema 16 · List, Set, Map, Queue, Iteradores y Genéricos</p>
+</div>
+
+<!-- START -->
+<div class="screen active" id="screen-start">
+  <div class="start-card">
+    <h2>¿Listo para dominar las colecciones?</h2>
+    <p>15 preguntas sobre los tipos de colecciones Java, sus métodos, cuándo usar cada una y los iteradores. Tienes <strong>20 segundos</strong> por pregunta.</p>
+    <div class="topic-chips">
+      <span class="chip">ArrayList</span><span class="chip">LinkedList</span><span class="chip">HashSet</span>
+      <span class="chip">TreeSet</span><span class="chip">HashMap</span><span class="chip">Queue</span>
+      <span class="chip">Iteradores</span><span class="chip">Genéricos</span>
+    </div>
+    <button class="btn-primary" onclick="startGame()">🚀 Comenzar</button>
+  </div>
+</div>
+
+<!-- GAME -->
+<div class="screen" id="screen-game">
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  <div class="question-area">
+    <div class="q-type" id="q-type">Tipo</div>
+    <div class="q-text" id="q-text">Pregunta</div>
+    <div class="q-code" id="q-code" style="display:none"></div>
+  </div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="next-btn" id="next-btn" onclick="nextQuestion()">Siguiente →</button>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="result-card">
+    <div class="result-emoji" id="result-emoji">🏆</div>
+    <div class="result-score" id="result-score">0 pts</div>
+    <div class="result-msg" id="result-msg"></div>
+    <div class="result-details">
+      <div class="result-detail"><div class="rd-val" id="r-correct" style="color:var(--green)">0</div><div class="rd-lbl">Correctas</div></div>
+      <div class="result-detail"><div class="rd-val" id="r-wrong" style="color:var(--red)">0</div><div class="rd-lbl">Falladas</div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-sec" onclick="restartGame()">🔄 Repetir</button>
+      <a href="index.html" class="btn-sec">🏠 Inicio</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {type:"Concepto",text:"¿Qué interfaz es la RAÍZ de la jerarquía de colecciones en Java?",code:null,opts:["Collection","List","Iterable","Object"],correct:0,exp:"Collection es la interfaz raíz. List, Set y Queue extienden Collection."},
+  {type:"Elige la correcta",text:"¿Cuál de estas afirmaciones sobre ArrayList es VERDADERA?",code:null,opts:["No permite duplicados","Mantiene orden de inserción y permite duplicados","Ordena automáticamente los elementos","Solo acepta tipos primitivos"],correct:1,exp:"ArrayList implementa List: mantiene orden de inserción y permite elementos duplicados."},
+  {type:"Código",text:"¿Qué imprime este código?",code:`<span class="cls">List</span>&lt;<span class="cls">String</span>&gt; lista = <span class="kw">new</span> <span class="cls">ArrayList</span>&lt;&gt;();\nlista.add(<span class="str">"A"</span>); lista.add(<span class="str">"B"</span>); lista.add(<span class="str">"A"</span>);\n<span class="cls">System</span>.out.println(lista.size());`,opts:["1","2","3","Error"],correct:2,exp:"ArrayList permite duplicados, por tanto size() = 3."},
+  {type:"Concepto",text:"¿Cuál es la principal diferencia entre ArrayList y LinkedList?",code:null,opts:["LinkedList no permite nulos","ArrayList usa lista enlazada, LinkedList usa array","ArrayList es más rápido en inserción/eliminación al medio","LinkedList tiene mejor rendimiento en inserción/eliminación"],correct:3,exp:"LinkedList es más eficiente para insertar/eliminar en cualquier posición; ArrayList para acceso aleatorio por índice."},
+  {type:"Elige la correcta",text:"¿Qué implementación de Set mantiene el ORDEN DE INSERCIÓN?",code:null,opts:["HashSet","TreeSet","LinkedHashSet","ArraySet"],correct:2,exp:"LinkedHashSet combina tabla hash con lista enlazada, manteniendo el orden de inserción."},
+  {type:"Código",text:"¿Qué ocurre al añadir un duplicado a un HashSet?",code:`<span class="cls">Set</span>&lt;<span class="cls">Integer</span>&gt; s = <span class="kw">new</span> <span class="cls">HashSet</span>&lt;&gt;();\ns.add(<span class="str">5</span>); s.add(<span class="str">3</span>); s.add(<span class="str">5</span>);\n<span class="cls">System</span>.out.println(s.size());`,opts:["3","2","1","Lanza excepción"],correct:1,exp:"Set no admite duplicados. El segundo '5' es ignorado, quedando size = 2."},
+  {type:"Concepto",text:"TreeSet ordena sus elementos según:",code:null,opts:["El orden de inserción","El orden natural (Comparable) o un Comparator","El hash code del objeto","El tamaño en bytes del objeto"],correct:1,exp:"TreeSet usa un árbol binario balanceado y ordena por orden natural o por el Comparator que se le pase."},
+  {type:"Concepto",text:"En un HashMap, ¿pueden existir claves duplicadas?",code:null,opts:["Sí, se acumulan","No, la nueva sobreescribe la anterior","Sí, se ignora la nueva","Lanza IllegalArgumentException"],correct:1,exp:"En Map, las claves son únicas. Si insertas con una clave existente, el valor anterior es reemplazado."},
+  {type:"Código",text:"¿Qué método del Map devuelve el valor asociado a una clave?",code:`<span class="cls">Map</span>&lt;<span class="cls">String</span>,<span class="cls">Integer</span>&gt; m = <span class="kw">new</span> <span class="cls">HashMap</span>&lt;&gt;();\nm.put(<span class="str">"edad"</span>, 20);\n<span class="cls">System</span>.out.println(m.___(<span class="str">"edad"</span>)); <span class="cmt">// imprime 20</span>`,opts:["fetch","get","getValue","retrieve"],correct:1,exp:"El método get(clave) devuelve el valor asociado a la clave, o null si no existe."},
+  {type:"Concepto",text:"¿Qué principio sigue la interfaz Queue?",code:null,opts:["LIFO: último en entrar, primero en salir","FIFO: primero en entrar, primero en salir","Acceso aleatorio por índice","Orden alfabético"],correct:1,exp:"Queue sigue el principio FIFO (First-In, First-Out). Se inserta al final con offer() y se extrae del inicio con poll()."},
+  {type:"Elige la correcta",text:"¿Qué método de Queue devuelve el primer elemento SIN eliminarlo?",code:null,opts:["poll()","offer()","peek()","pop()"],correct:2,exp:"peek() mira el elemento frontal sin eliminarlo. poll() lo elimina y lo devuelve. offer() añade."},
+  {type:"Código",text:"¿Cuántos métodos aporta el Iterador en Java?",code:`<span class="cls">Iterator</span>&lt;<span class="cls">String</span>&gt; it = lista.iterator();\n<span class="kw">while</span>(it.hasNext()){\n    <span class="cls">String</span> s = it.next();\n}`,opts:["2 (next, hasNext)","3 (next, hasNext, remove)","4 (next, hasNext, remove, reset)","1 (next)"],correct:1,exp:"Iterator tiene 3 métodos: next() devuelve el elemento actual, hasNext() indica si hay más, remove() elimina el elemento actual."},
+  {type:"Genéricos",text:"En los tipos genéricos de Java, ¿cuál es la clase wrapper para 'int'?",code:null,opts:["Int","integer","Integer","Number"],correct:2,exp:"Los tipos primitivos usan clases wrapper: int→Integer, char→Character, double→Double, boolean→Boolean, etc."},
+  {type:"Concepto",text:"¿Cuándo es preferible usar HashSet en lugar de ArrayList?",code:null,opts:["Cuando el orden importa","Cuando necesitas acceso por índice","Cuando necesitas elementos únicos sin orden específico","Cuando el tamaño es fijo"],correct:2,exp:"HashSet garantiza unicidad con O(1) en búsqueda/inserción. Ideal cuando no necesitas duplicados ni orden concreto."},
+  {type:"Aplicación",text:"Necesitas guardar las notas de 30 alumnos (pueden repetirse). ¿Qué estructura usarías?",code:null,opts:["HashSet","TreeMap","ArrayList","Queue"],correct:2,exp:"Las notas pueden repetirse y necesitan mantener orden de inserción → ArrayList es la mejor opción."},
+];
+
+let cur=0, score=0, correct=0, wrong=0, timer=null, timeLeft=20, combo=0, comboTimer=null;
+
+function startGame(){
+  document.getElementById('screen-start').classList.remove('active');
+  document.getElementById('screen-game').classList.add('active');
+  cur=0; score=0; correct=0; wrong=0; combo=0;
+  showQuestion();
+}
+
+function showQuestion(){
+  const q = questions[cur];
+  document.getElementById('q-type').textContent = q.type;
+  document.getElementById('q-text').textContent = q.text;
+  const codeEl = document.getElementById('q-code');
+  if(q.code){ codeEl.style.display='block'; codeEl.innerHTML=q.code; }
+  else { codeEl.style.display='none'; }
+  document.getElementById('progress-fill').style.width = ((cur/questions.length)*100)+'%';
+  document.getElementById('q-counter').textContent = `${cur+1}/${questions.length}`;
+  const opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.opts.forEach((o,i)=>{
+    const btn = document.createElement('button');
+    btn.className='opt-btn'; btn.textContent=o;
+    btn.onclick=()=>answer(i);
+    opts.appendChild(btn);
+  });
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('next-btn').className='next-btn';
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timer); timeLeft=20;
+  const tv = document.getElementById('timer-val');
+  tv.textContent=timeLeft; tv.style.color='var(--yellow)';
+  timer=setInterval(()=>{
+    timeLeft--;
+    tv.textContent=timeLeft;
+    if(timeLeft<=5) tv.style.color='var(--red)';
+    if(timeLeft<=0){ clearInterval(timer); timeExpired(); }
+  },1000);
+}
+
+function timeExpired(){
+  combo=0;
+  const q=questions[cur]; wrong++;
+  document.querySelectorAll('.opt-btn').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.correct) b.classList.add('correct');
+  });
+  showFeedback(false,'⏰ Tiempo agotado · '+q.exp);
+}
+
+function answer(idx){
+  clearInterval(timer);
+  const q=questions[cur];
+  const btns=document.querySelectorAll('.opt-btn');
+  btns.forEach(b=>b.disabled=true);
+  btns[q.correct].classList.add('correct');
+  if(idx===q.correct){
+    combo++;
+    const pts = 100 + (timeLeft*5) + (combo>1? (combo-1)*25 : 0);
+    score+=pts; correct++;
+    if(combo>=2) showCombo(combo);
+    showFeedback(true,'✅ ¡Correcto! +'+pts+' pts · '+q.exp);
+  } else {
+    btns[idx].classList.add('wrong');
+    combo=0; wrong++;
+    showFeedback(false,'❌ Incorrecto · '+q.exp);
+  }
+  document.getElementById('score-val').textContent=score;
+  document.getElementById('next-btn').classList.add('show');
+}
+
+function showFeedback(ok, msg){
+  const el=document.getElementById('feedback');
+  el.textContent=msg; el.className='feedback show '+(ok?'correct':'wrong');
+}
+
+function showCombo(n){
+  document.getElementById('comboNum').textContent=n;
+  const b=document.getElementById('comboBadge');
+  b.classList.add('show');
+  clearTimeout(comboTimer);
+  comboTimer=setTimeout(()=>b.classList.remove('show'),2000);
+}
+
+function nextQuestion(){
+  cur++;
+  if(cur>=questions.length) showResult();
+  else showQuestion();
+}
+
+function showResult(){
+  document.getElementById('screen-game').classList.remove('active');
+  document.getElementById('screen-result').classList.add('active');
+  document.getElementById('result-score').textContent=score+' pts';
+  document.getElementById('r-correct').textContent=correct;
+  document.getElementById('r-wrong').textContent=wrong;
+  const pct=Math.round((correct/questions.length)*100);
+  const emojis=['😅','🤔','👍','🌟','🏆'];
+  const msgs=['Sigue practicando, ¡tú puedes!','Vas por buen camino, repasa los conceptos.','¡Buen trabajo! Algunos conceptos más y lo bordas.','¡Excelente! Dominas las colecciones Java.','¡PERFECTO! Eres un maestro de las colecciones 🎉'];
+  const idx=Math.min(Math.floor(pct/20),4);
+  document.getElementById('result-emoji').textContent=emojis[idx];
+  document.getElementById('result-msg').textContent=`${pct}% de respuestas correctas. ${msgs[idx]}`;
+}
+
+function restartGame(){
+  document.getElementById('screen-result').classList.remove('active');
+  document.getElementById('screen-start').classList.add('active');
+}
+</script>
+</body>
+</html>

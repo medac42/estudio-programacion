@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cap II · Las Colecciones Perdidas</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080810;--s:#111120;--s2:#181830;--acc:#a78bfa;--green:#34d399;--yellow:#fbbf24;--cyan:#22d3ee;--text:#e8e8f0;--muted:#7a7a9a;--border:rgba(255,255,255,.06)}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7}a{color:var(--acc)}
+.w{max-width:760px;margin:0 auto;padding:24px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.88rem;margin-bottom:16px;text-decoration:none;transition:color .2s}.back:hover{color:var(--text)}
+.hero{text-align:center;padding:32px 0 28px}
+.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;background:linear-gradient(135deg,var(--acc),#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--muted);margin-top:6px}
+.narr{background:linear-gradient(135deg,rgba(167,139,250,.06),rgba(167,139,250,.02));border-left:3px solid var(--acc);padding:16px 20px;border-radius:0 12px 12px 0;margin:20px 0;font-style:italic;color:#b0b0d0}
+.skill{background:var(--s);border:1px solid var(--border);border-radius:16px;margin:20px 0;overflow:hidden}
+.skill-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;transition:background .2s}
+.skill-head:hover{background:rgba(167,139,250,.05)}
+.skill-icon{font-size:1.6rem}.skill-name{font-weight:700;font-size:1rem;flex:1}
+.skill-tag{font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:10px;text-transform:uppercase;letter-spacing:1px;background:rgba(167,139,250,.12);color:var(--acc);border:1px solid rgba(167,139,250,.2)}
+.skill-toggle{color:var(--muted);font-size:1.1rem;transition:transform .3s}
+.skill.open .skill-toggle{transform:rotate(180deg)}
+.skill-body{display:none;padding:20px}.skill.open .skill-body{display:block}
+.skill-body p{margin-bottom:12px;color:#c0c0d8}.skill-body strong{color:var(--text)}.skill-body em{color:var(--acc)}
+.code{font-family:'JetBrains Mono',monospace;background:#0a0e18;border:1px solid var(--border);border-radius:10px;padding:14px;font-size:.82rem;color:#c9d1d9;margin:12px 0;line-height:1.7;overflow-x:auto}
+.kw{color:#ff7b72}.cls{color:#79c0ff}.str{color:#a5d6ff}.cmt{color:#8b949e}.num{color:#d2a8ff}
+.analogy{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.15);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:.9rem}.analogy::before{content:'💡 '}.analogy strong{color:var(--yellow)}
+.key-point{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.15);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:.9rem}.key-point::before{content:'✅ '}.key-point strong{color:var(--green)}
+.warn{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.15);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:.9rem}.warn::before{content:'⚠️ '}.warn strong{color:#f87171}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:12px 0}
+th{background:var(--s2);color:var(--acc);text-align:left;padding:10px 14px;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:1px}
+td{padding:10px 14px;border-bottom:1px solid var(--border);color:#c0c0d8}
+.nav-bottom{display:flex;justify-content:space-between;padding:32px 0;gap:12px}
+.nav-btn{background:var(--s);border:1px solid var(--border);padding:12px 24px;border-radius:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:.9rem;transition:all .2s}.nav-btn:hover{border-color:var(--acc);color:var(--acc)}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--acc);z-index:100;transition:width .2s}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="w">
+<a href="historia.html" class="back">← Volver a capítulos</a>
+<div class="hero"><h1>📦 Capítulo II: Las Colecciones Perdidas</h1><p>Programación T16 · List, Set, Map, Queue, Iteradores, Genéricos</p></div>
+
+<div class="narr">En los archivos ancestrales de Java existe un tesoro: las Colecciones. Son estructuras que permiten almacenar y manipular grupos de objetos. Cada tipo tiene poderes únicos. Aprende a elegir el arma correcta para cada batalla...</div>
+
+<div class="skill open" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🗂️</span><span class="skill-name">¿Qué son las Colecciones?</span><span class="skill-tag">Base</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p>Son <strong>estructuras de datos dinámicas</strong> que almacenan grupos de objetos del mismo tipo. A diferencia de los arrays, pueden crecer y reducirse automáticamente.</p>
+<div class="code"><span class="kw">import</span> java.util.Collection; <span class="cmt">// Import necesario</span></div>
+<p>La interfaz <strong>Collection</strong> es la raíz. De ella nacen: <em>List</em>, <em>Set</em> y <em>Queue</em>. <em>Map</em> es aparte (no hereda de Collection directamente).</p>
+<p><strong>Métodos comunes de todas las colecciones:</strong></p>
+<table>
+<tr><th>Método</th><th>¿Qué hace?</th></tr>
+<tr><td><code>size()</code></td><td>Devuelve el número de elementos</td></tr>
+<tr><td><code>add(obj)</code></td><td>Añade un elemento</td></tr>
+<tr><td><code>remove(obj)</code></td><td>Elimina un elemento</td></tr>
+<tr><td><code>isEmpty()</code></td><td>¿Está vacía?</td></tr>
+<tr><td><code>clear()</code></td><td>Elimina TODO</td></tr>
+</table>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">📋</span><span class="skill-name">List: ArrayList vs LinkedList</span><span class="skill-tag">List</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p><strong>List</strong> = Colección <em>ordenada</em> que <em>permite duplicados</em>. Acceso por índice.</p>
+<p><strong>ArrayList</strong> — Array dinámico interno:</p>
+<div class="code"><span class="cls">List</span>&lt;<span class="cls">String</span>&gt; lista = <span class="kw">new</span> <span class="cls">ArrayList</span>&lt;&gt;();<br>lista.add(<span class="str">"Ana"</span>); lista.add(<span class="str">"Bob"</span>); lista.add(<span class="str">"Ana"</span>); <span class="cmt">// duplicados OK</span><br>lista.get(<span class="num">0</span>); <span class="cmt">// "Ana" — acceso por índice, MUY rápido</span><br>lista.set(<span class="num">1</span>, <span class="str">"Carlos"</span>); <span class="cmt">// reemplazar elemento</span></div>
+<p><strong>LinkedList</strong> — Lista doblemente enlazada:</p>
+<table>
+<tr><th></th><th>ArrayList</th><th>LinkedList</th></tr>
+<tr><td>Acceso por índice</td><td>✅ Muy rápido</td><td>❌ Lento (recorre nodos)</td></tr>
+<tr><td>Insertar/Eliminar al medio</td><td>❌ Lento (desplaza elementos)</td><td>✅ Rápido</td></tr>
+<tr><td>Memoria</td><td>Menos memoria</td><td>Más memoria (refs extra)</td></tr>
+</table>
+<div class="analogy"><strong>Analogía:</strong> ArrayList es un estante con libros numerados — encontrar el libro #5 es inmediato. LinkedList es una cadena de clips — insertar uno nuevo al medio es fácil, pero encontrar el #5 requiere recorrer los anteriores.</div>
+<div class="key-point"><strong>¿Cuándo usar qué?</strong> Tamaño fijo + acceso rápido → Array. Tamaño dinámico + acceso por índice → ArrayList. Muchas inserciones/eliminaciones → LinkedList.</div>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🔷</span><span class="skill-name">Set: HashSet, TreeSet, LinkedHashSet</span><span class="skill-tag">Set</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p><strong>Set</strong> = Colección que <em>NO permite duplicados</em>.</p>
+<div class="code"><span class="cls">Set</span>&lt;<span class="cls">Integer</span>&gt; s = <span class="kw">new</span> <span class="cls">HashSet</span>&lt;&gt;();<br>s.add(<span class="num">5</span>); s.add(<span class="num">3</span>); s.add(<span class="num">5</span>); <span class="cmt">// el segundo 5 se IGNORA</span><br>System.out.println(s.size()); <span class="cmt">// 2 (no 3)</span></div>
+<table>
+<tr><th>Implementación</th><th>Orden</th><th>Uso ideal</th></tr>
+<tr><td><strong>HashSet</strong></td><td>❌ Sin orden</td><td>Elementos únicos, búsqueda O(1)</td></tr>
+<tr><td><strong>TreeSet</strong></td><td>✅ Orden natural (Comparable)</td><td>Elementos únicos ORDENADOS</td></tr>
+<tr><td><strong>LinkedHashSet</strong></td><td>✅ Orden de inserción</td><td>Únicos + mantener orden en que entraron</td></tr>
+</table>
+<div class="key-point"><strong>Caso práctico:</strong> "Genera 50 números sin repetir" → Usa HashSet. El Set rechaza duplicados automáticamente.</div>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🗺️</span><span class="skill-name">Map: HashMap, TreeMap</span><span class="skill-tag">Map</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p><strong>Map</strong> = Colección de pares <em>clave → valor</em>. Las claves NO se repiten, los valores SÍ.</p>
+<div class="code"><span class="cls">Map</span>&lt;<span class="cls">String</span>,<span class="cls">Integer</span>&gt; m = <span class="kw">new</span> <span class="cls">HashMap</span>&lt;&gt;();<br>m.put(<span class="str">"Ana"</span>, <span class="num">20</span>);     <span class="cmt">// clave="Ana", valor=20</span><br>m.put(<span class="str">"Bob"</span>, <span class="num">25</span>);<br>m.get(<span class="str">"Ana"</span>);            <span class="cmt">// devuelve 20</span><br>m.containsKey(<span class="str">"Bob"</span>);   <span class="cmt">// true</span><br>m.remove(<span class="str">"Bob"</span>);         <span class="cmt">// elimina el par</span></div>
+<div class="warn"><strong>Si pones una clave que ya existe</strong>, el nuevo valor SOBREESCRIBE el anterior. No lanza error.</div>
+<div class="analogy"><strong>Analogía:</strong> Un Map es como un diccionario: la palabra (clave) es única, y tiene una definición (valor). No puedes tener la misma palabra dos veces.</div>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🎟️</span><span class="skill-name">Queue: Colas FIFO</span><span class="skill-tag">Queue</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p><strong>Queue</strong> = Cola FIFO (First-In, First-Out). El primero que entra es el primero que sale.</p>
+<div class="code"><span class="cls">Queue</span>&lt;<span class="cls">String</span>&gt; cola = <span class="kw">new</span> <span class="cls">LinkedList</span>&lt;&gt;();<br>cola.offer(<span class="str">"A"</span>);  <span class="cmt">// añadir al FINAL</span><br>cola.offer(<span class="str">"B"</span>);  cola.offer(<span class="str">"C"</span>);<br>cola.poll();       <span class="cmt">// devuelve "A" y lo ELIMINA</span><br>cola.peek();       <span class="cmt">// devuelve "B" SIN eliminarlo</span></div>
+<table><tr><th>Método</th><th>Acción</th></tr>
+<tr><td><code>offer(e)</code></td><td>Añade al final de la cola</td></tr>
+<tr><td><code>poll()</code></td><td>Saca y devuelve el primero (lo elimina)</td></tr>
+<tr><td><code>peek()</code></td><td>Mira el primero SIN eliminarlo</td></tr>
+</table>
+<div class="analogy"><strong>Analogía:</strong> Como la cola del supermercado. El primero que llega es el primero en ser atendido. offer() = ponerse a la cola. poll() = atender al siguiente.</div>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🔄</span><span class="skill-name">Iteradores y for-each</span><span class="skill-tag">Iteradores</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p>Los <strong>iteradores</strong> recorren colecciones de forma segura, sin exponer la estructura interna.</p>
+<p><strong>3 métodos del Iterator:</strong></p>
+<table><tr><th>Método</th><th>Función</th></tr>
+<tr><td><code>hasNext()</code></td><td>¿Hay un elemento siguiente?</td></tr>
+<tr><td><code>next()</code></td><td>Devuelve el elemento actual y avanza</td></tr>
+<tr><td><code>remove()</code></td><td>Elimina el elemento actual de la colección</td></tr>
+</table>
+<div class="code"><span class="cmt">// Forma clásica con Iterator</span><br><span class="cls">Iterator</span>&lt;<span class="cls">String</span>&gt; it = lista.iterator();<br><span class="kw">while</span>(it.hasNext()) {<br>    <span class="cls">String</span> s = it.next();<br>}<br><br><span class="cmt">// Forma abreviada: for-each (usa iterador internamente)</span><br><span class="kw">for</span>(<span class="cls">String</span> s : lista) {<br>    System.out.println(s);<br>}</div>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🧬</span><span class="skill-name">Tipos Genéricos y Wrappers</span><span class="skill-tag">Genéricos</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p>Los <strong>genéricos</strong> permiten crear clases/métodos que trabajan con <em>cualquier tipo</em>, definido al instanciar.</p>
+<p>Las colecciones <strong>solo aceptan objetos</strong> (no primitivos). Se usan clases wrapper:</p>
+<table><tr><th>Primitivo</th><th>Wrapper</th></tr>
+<tr><td>int</td><td><strong>Integer</strong></td></tr><tr><td>double</td><td><strong>Double</strong></td></tr>
+<tr><td>char</td><td><strong>Character</strong></td></tr><tr><td>boolean</td><td><strong>Boolean</strong></td></tr>
+</table>
+<div class="code"><span class="cmt">// Genérico: el &lt;&gt; es el "operador diamante"</span><br><span class="cls">List</span>&lt;<span class="cls">Integer</span>&gt; nums = <span class="kw">new</span> <span class="cls">ArrayList</span>&lt;&gt;();<br><span class="cmt">// ❌ List&lt;int&gt; — NO se puede con primitivos</span></div>
+</div></div>
+
+<div class="nav-bottom">
+<a href="historia_cap1.html" class="nav-btn">← Cap I: Redes</a>
+<a href="historia_cap3.html" class="nav-btn">Cap III: Interfaces →</a>
+</div>
+</div>
+<script>window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('prog').style.width=(window.scrollY/h*100)+'%';});</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>📖 Historia del Código · EduGames</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080810;--s:#111120;--s2:#181830;--accent:#a78bfa;--green:#34d399;--red:#f87171;--yellow:#fbbf24;--cyan:#22d3ee;--text:#e8e8f0;--muted:#7a7a9a;--border:rgba(255,255,255,.06)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(167,139,250,.08),transparent 70%);pointer-events:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:800px;margin:0 auto;padding:24px}
+header{text-align:center;padding:48px 0 36px}
+header h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+header p{color:var(--muted);margin-top:8px;font-size:1.05rem}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.88rem;margin-bottom:20px;transition:color .2s}.back:hover{color:var(--text)}
+.intro{background:var(--s);border:1px solid var(--border);border-radius:18px;padding:28px;margin-bottom:32px;line-height:1.7;color:var(--muted)}
+.intro strong{color:var(--text)}
+.intro em{color:var(--accent)}
+.chapters{display:flex;flex-direction:column;gap:16px}
+.ch{display:flex;gap:18px;background:var(--s);border:1px solid var(--border);border-radius:16px;padding:20px;transition:all .25s;cursor:pointer;align-items:center}
+.ch:hover{border-color:var(--accent);transform:translateX(6px);box-shadow:0 8px 32px rgba(167,139,250,.15)}
+.ch-num{font-size:2.2rem;font-weight:900;min-width:48px;text-align:center;line-height:1}
+.ch1 .ch-num{color:var(--cyan)}.ch2 .ch-num{color:var(--accent)}.ch3 .ch-num{color:var(--green)}.ch4 .ch-num{color:var(--yellow)}.ch5 .ch-num{color:var(--red)}
+.ch-info{flex:1}
+.ch-title{font-size:1.15rem;font-weight:700;margin-bottom:4px}
+.ch-desc{font-size:.85rem;color:var(--muted);line-height:1.5}
+.ch-arrow{font-size:1.2rem;color:var(--muted);transition:transform .2s}
+.ch:hover .ch-arrow{transform:translateX(4px);color:var(--accent)}
+.ch-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chp{font-size:.68rem;padding:2px 8px;border-radius:10px;font-weight:600}
+.ch1 .chp{background:rgba(34,211,238,.1);color:var(--cyan);border:1px solid rgba(34,211,238,.2)}
+.ch2 .chp{background:rgba(167,139,250,.1);color:var(--accent);border:1px solid rgba(167,139,250,.2)}
+.ch3 .chp{background:rgba(52,211,153,.1);color:var(--green);border:1px solid rgba(52,211,153,.2)}
+.ch4 .chp{background:rgba(251,191,36,.1);color:var(--yellow);border:1px solid rgba(251,191,36,.2)}
+.ch5 .chp{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.2)}
+footer{text-align:center;padding:40px 0;color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="index.html" class="back">← Volver al inicio</a>
+<header>
+<h1>📖 La Historia del Código</h1>
+<p>Aprende todo el temario como una aventura épica en 5 capítulos</p>
+</header>
+<div class="intro">
+Bienvenido, <strong>Aprendiz del Código</strong>. Estás a punto de embarcarte en un viaje épico a través de 5 reinos del conocimiento. Cada capítulo te enseñará un tema completo con <em>explicaciones claras</em>, <em>ejemplos de código</em> y <em>analogías memorables</em>. Al final de cada capítulo, dominarás una nueva habilidad. <strong>¡Tu aventura comienza ahora!</strong>
+</div>
+<div class="chapters">
+<a href="historia_cap1.html" class="ch ch1">
+<div class="ch-num">I</div>
+<div class="ch-info">
+<div class="ch-title">🌐 El Reino de las Redes</div>
+<div class="ch-desc">Protocolos HTTP, DNS, TCP/UDP, puertos, HTML, CSS, JavaScript y cómo funciona Internet desde que escribes una URL hasta que ves la página.</div>
+<div class="ch-chips"><span class="chp">HTTP</span><span class="chp">DNS</span><span class="chp">TCP/UDP</span><span class="chp">HTML</span><span class="chp">CSS</span><span class="chp">Puertos</span></div>
+</div>
+<div class="ch-arrow">→</div>
+</a>
+<a href="historia_cap2.html" class="ch ch2">
+<div class="ch-num">II</div>
+<div class="ch-info">
+<div class="ch-title">📦 Las Colecciones Perdidas</div>
+<div class="ch-desc">ArrayList, LinkedList, HashSet, TreeSet, HashMap, Queue, Iteradores y Genéricos. Aprende cuándo usar cada estructura de datos Java.</div>
+<div class="ch-chips"><span class="chp">List</span><span class="chp">Set</span><span class="chp">Map</span><span class="chp">Queue</span><span class="chp">Iterator</span><span class="chp">Genéricos</span></div>
+</div>
+<div class="ch-arrow">→</div>
+</a>
+<a href="historia_cap3.html" class="ch ch3">
+<div class="ch-num">III</div>
+<div class="ch-info">
+<div class="ch-title">🖥️ La Forja de Interfaces</div>
+<div class="ch-desc">Swing, JButton, JTable, JOptionPane, Layouts, JComboBox, JRadioButton, menús y comunicación entre ventanas.</div>
+<div class="ch-chips"><span class="chp">Swing</span><span class="chp">JButton</span><span class="chp">Layouts</span><span class="chp">JTable</span><span class="chp">JOptionPane</span><span class="chp">Menús</span></div>
+</div>
+<div class="ch-arrow">→</div>
+</a>
+<a href="historia_cap4.html" class="ch ch4">
+<div class="ch-num">IV</div>
+<div class="ch-info">
+<div class="ch-title">🗄️ La Cripta de los Datos</div>
+<div class="ch-desc">Bases de datos relacionales, JDBC, Connection, Statement, ResultSet, sentencias SQL (SELECT, INSERT, UPDATE, DELETE) y manejo de excepciones.</div>
+<div class="ch-chips"><span class="chp">JDBC</span><span class="chp">SQL</span><span class="chp">Connection</span><span class="chp">ResultSet</span><span class="chp">Statement</span></div>
+</div>
+<div class="ch-arrow">→</div>
+</a>
+<a href="historia_cap5.html" class="ch ch5">
+<div class="ch-num">V</div>
+<div class="ch-info">
+<div class="ch-title">🔧 El Templo del Código Limpio</div>
+<div class="ch-desc">Refactorización, Code Smells, atajos de IntelliJ IDEA (Rename, Extract Method, Extract Variable) y buenas prácticas de calidad de código.</div>
+<div class="ch-chips"><span class="chp">Refactoring</span><span class="chp">Code Smells</span><span class="chp">IntelliJ</span><span class="chp">Clean Code</span></div>
+</div>
+<div class="ch-arrow">→</div>
+</a>
+</div>
+<footer>EduGames · La Historia del Código · DAW 1.º MEDAC</footer>
+</div>
+</body>
+</html>

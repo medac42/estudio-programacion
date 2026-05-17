@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cap V · El Templo del Código Limpio</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080810;--s:#111120;--s2:#181830;--acc:#f87171;--green:#34d399;--yellow:#fbbf24;--cyan:#22d3ee;--text:#e8e8f0;--muted:#7a7a9a;--border:rgba(255,255,255,.06)}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7}a{color:var(--acc)}
+.w{max-width:760px;margin:0 auto;padding:24px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.88rem;margin-bottom:16px;text-decoration:none}.back:hover{color:var(--text)}
+.hero{text-align:center;padding:32px 0 28px}.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;background:linear-gradient(135deg,var(--acc),#fca5a5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.hero p{color:var(--muted);margin-top:6px}
+.narr{background:linear-gradient(135deg,rgba(248,113,113,.06),rgba(248,113,113,.02));border-left:3px solid var(--acc);padding:16px 20px;border-radius:0 12px 12px 0;margin:20px 0;font-style:italic;color:#b0b0d0}
+.skill{background:var(--s);border:1px solid var(--border);border-radius:16px;margin:20px 0;overflow:hidden}
+.skill-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none}.skill-head:hover{background:rgba(248,113,113,.05)}
+.skill-icon{font-size:1.6rem}.skill-name{font-weight:700;flex:1}.skill-tag{font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:10px;text-transform:uppercase;letter-spacing:1px;background:rgba(248,113,113,.12);color:var(--acc);border:1px solid rgba(248,113,113,.2)}
+.skill-toggle{color:var(--muted);font-size:1.1rem;transition:transform .3s}.skill.open .skill-toggle{transform:rotate(180deg)}
+.skill-body{display:none;padding:20px}.skill.open .skill-body{display:block}.skill-body p{margin-bottom:12px;color:#c0c0d8}.skill-body strong{color:var(--text)}.skill-body em{color:var(--acc)}
+.code{font-family:'JetBrains Mono',monospace;background:#0a0e18;border:1px solid var(--border);border-radius:10px;padding:14px;font-size:.82rem;color:#c9d1d9;margin:12px 0;line-height:1.7;overflow-x:auto}
+.kw{color:#ff7b72}.cls{color:#79c0ff}.str{color:#a5d6ff}.cmt{color:#8b949e}.bad{color:#f87171;background:rgba(248,113,113,.15);padding:0 3px;border-radius:3px}.good{color:#34d399;background:rgba(52,211,153,.15);padding:0 3px;border-radius:3px}
+.analogy{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.15);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:.9rem}.analogy::before{content:'💡 '}.analogy strong{color:var(--yellow)}
+.key-point{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.15);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:.9rem}.key-point::before{content:'✅ '}.key-point strong{color:var(--green)}
+.warn{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.15);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:.9rem}.warn::before{content:'⚠️ '}.warn strong{color:#f87171}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:12px 0}th{background:var(--s2);color:var(--acc);text-align:left;padding:10px 14px;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:1px}td{padding:10px 14px;border-bottom:1px solid var(--border);color:#c0c0d8}
+.kbd{font-family:'JetBrains Mono',monospace;background:var(--s2);border:1px solid var(--border);border-radius:5px;padding:2px 8px;font-size:.82rem;color:var(--cyan)}
+.transform{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:16px 0}
+.transform-arrow{font-size:1.8rem;color:var(--green);text-align:center}
+.transform-box{background:#0a0e18;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.6}
+.transform-box.before{border-color:rgba(248,113,113,.3)}
+.transform-box.after{border-color:rgba(52,211,153,.3)}
+.transform-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.transform-label.bad-l{color:var(--acc)}.transform-label.good-l{color:var(--green)}
+.nav-bottom{display:flex;justify-content:space-between;padding:32px 0}.nav-btn{background:var(--s);border:1px solid var(--border);padding:12px 24px;border-radius:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:.9rem;transition:all .2s}.nav-btn:hover{border-color:var(--acc);color:var(--acc)}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--acc);z-index:100;transition:width .2s}
+.final-box{background:linear-gradient(135deg,rgba(167,139,250,.1),rgba(52,211,153,.1));border:1px solid rgba(167,139,250,.2);border-radius:18px;padding:28px;margin:28px 0;text-align:center}
+.final-box h2{font-size:1.5rem;font-weight:800;margin-bottom:10px;background:linear-gradient(135deg,#a78bfa,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.final-box p{color:var(--muted);margin-bottom:16px}
+.final-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.final-link{background:var(--s);border:1px solid var(--border);padding:10px 20px;border-radius:10px;color:var(--text);text-decoration:none;font-weight:600;font-size:.88rem;transition:all .2s}.final-link:hover{border-color:#a78bfa;color:#a78bfa}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="w">
+<a href="historia.html" class="back">← Capítulos</a>
+<div class="hero"><h1>🔧 Capítulo V: El Templo del Código Limpio</h1><p>Entornos de Desarrollo · Refactorización · Code Smells · IntelliJ IDEA</p></div>
+<div class="narr">El código funciona... pero ¿es mantenible? En este último capítulo aprenderás a detectar "malos olores" en tu código y transformarlos en código limpio usando las herramientas de IntelliJ IDEA. Refactorizar es el arte de mejorar sin romper.</div>
+
+<div class="skill open" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🧹</span><span class="skill-name">¿Qué es la Refactorización?</span><span class="skill-tag">Concepto</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p><strong>Reestructurar código existente SIN alterar su comportamiento externo.</strong></p>
+<div class="analogy"><strong>Analogía:</strong> Es como cambiar las tuberías de una casa sin que el usuario note que el agua sale distinta. El sistema sigue funcionando igual, pero ahora es más eficiente y fácil de mantener.</div>
+<p>El código ANTES y DESPUÉS de refactorizar produce <em>exactamente el mismo resultado</em>. Solo cambia la calidad interna.</p>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">👃</span><span class="skill-name">Los 4 Code Smells principales</span><span class="skill-tag">Code Smells</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<table><tr><th>Code Smell</th><th>Descripción</th><th>Ejemplo</th></tr>
+<tr><td>🏷️ <strong>Nombres genéricos</strong></td><td>Variables sin significado</td><td><code class="bad">x</code>, <code class="bad">data</code>, <code class="bad">temp</code>, <code class="bad">d</code></td></tr>
+<tr><td>📜 <strong>Métodos largos</strong></td><td>Funciones que requieren scroll</td><td>procesarTodo() con 200 líneas</td></tr>
+<tr><td>🔢 <strong>Números mágicos</strong></td><td>Valores literales sin explicar</td><td><code class="bad">precio * 1.21</code> ¿Qué es 1.21?</td></tr>
+<tr><td>📋 <strong>Código duplicado</strong></td><td>Copiar y pegar lógica</td><td>El mismo cálculo en 3 sitios</td></tr>
+</table>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🔄</span><span class="skill-name">Ejemplo práctico: El flujo completo</span><span class="skill-tag">Práctico</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p><strong>Paso 1:</strong> Detectar el problema</p>
+<div class="code"><span class="cmt">// ❌ Código sucio: nombre genérico + número mágico</span><br><span class="kw">double</span> <span class="bad">d</span> = cant * <span class="bad">1.21</span>;</div>
+
+<p><strong>Paso 2:</strong> Aplicar refactorizaciones en IntelliJ</p>
+<div class="code"><span class="cmt">// 1. Selecciona 1.21 → Ctrl+Alt+V → nómbralo IVA_GENERAL</span><br><span class="cmt">// 2. Clic en 'd' → Shift+F6 → cámbialo a precioFinal</span></div>
+
+<p><strong>Paso 3:</strong> Resultado limpio</p>
+<div class="code"><span class="cmt">// ✅ Código limpio: nombres claros, constante nombrada</span><br><span class="kw">final double</span> <span class="good">IVA_GENERAL</span> = <span class="str">1.21</span>;<br><span class="kw">double</span> <span class="good">precioFinal</span> = cantidad * IVA_GENERAL;</div>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">⌨️</span><span class="skill-name">Atajos de IntelliJ IDEA (¡MEMORIZAR!)</span><span class="skill-tag">Atajos</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<table>
+<tr><th>Acción</th><th>Windows/Linux</th><th>¿Qué hace?</th></tr>
+<tr><td><strong>Rename</strong></td><td><span class="kbd">Shift + F6</span></td><td>Renombra en TODO el proyecto</td></tr>
+<tr><td><strong>Extract Method</strong></td><td><span class="kbd">Ctrl + Alt + M</span></td><td>Crea un nuevo método del bloque seleccionado</td></tr>
+<tr><td><strong>Extract Variable</strong></td><td><span class="kbd">Ctrl + Alt + V</span></td><td>Extrae expresión a variable/constante</td></tr>
+<tr><td><strong>Change Signature</strong></td><td><span class="kbd">Ctrl + F6</span></td><td>Cambia parámetros del método en todas las llamadas</td></tr>
+<tr><td><strong>Reformat Code</strong></td><td><span class="kbd">Ctrl + Alt + L</span></td><td>Limpia sangría, espacios y formato visual</td></tr>
+</table>
+<div class="key-point"><strong>Truco para recordar:</strong> F6 = cambiar cosas (Shift+F6 rename, Ctrl+F6 signature). M = Method. V = Variable. L = Limpiar.</div>
+<div class="warn"><strong>NUNCA hagas cambios a mano.</strong> IntelliJ actualiza TODAS las referencias automáticamente, evitando errores humanos.</div>
+</div></div>
+
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🛡️</span><span class="skill-name">Regla de oro: Tests antes de refactorizar</span><span class="skill-tag">Buenas prácticas</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p>Antes de refactorizar, necesitas <strong>tests unitarios</strong> que verifiquen que el comportamiento no cambia.</p>
+<p>Los tests son tu red de seguridad. Si refactorizas y un test falla, sabes que algo se rompió.</p>
+<div class="key-point"><strong>Resumen final de refactorización:</strong><br>1. Detectar el code smell<br>2. Tener tests que cubran el código<br>3. Aplicar la refactorización con IntelliJ (no a mano)<br>4. Ejecutar los tests → si pasan ✅, el código es mejor sin haber cambiado su función</div>
+</div></div>
+
+<div class="final-box">
+<h2>🎓 ¡Has completado La Historia del Código!</h2>
+<p>Has recorrido los 5 reinos: Redes, Colecciones, Interfaces, Bases de Datos y Código Limpio.<br>Ahora pon a prueba tus conocimientos con los juegos:</p>
+<div class="final-links">
+<a href="game1_colecciones.html" class="final-link">📦 Colecciones</a>
+<a href="game2_swing.html" class="final-link">🖥️ Swing</a>
+<a href="game3_jdbc.html" class="final-link">🗄️ SQL Ninja</a>
+<a href="game4_marcas.html" class="final-link">🌐 Protocolos</a>
+<a href="game5_refactor.html" class="final-link">🔧 Refactoring</a>
+</div>
+</div>
+
+<div class="nav-bottom">
+<a href="historia_cap4.html" class="nav-btn">← Cap IV: BD</a>
+<a href="historia.html" class="nav-btn">📖 Todos los capítulos</a>
+</div>
+</div>
+<script>window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('prog').style.width=(window.scrollY/h*100)+'%';});</script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduGames | Juegos de Programación DAW</title>
+  <meta name="description" content="Juegos educativos interactivos para aprender Programación Java, Lenguaje de Marcas, Colecciones, Interfaces Gráficas y Bases de Datos JDBC">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a12;
+      --surface: #12121e;
+      --surface2: #1a1a2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e8e8f0;
+      --muted: #8888a8;
+      --accent1: #7c5af6;
+      --accent2: #00d4aa;
+      --accent3: #ff6b6b;
+      --accent4: #ffc94a;
+      --accent5: #4af0ff;
+      --glow1: rgba(124,90,246,0.35);
+      --glow2: rgba(0,212,170,0.35);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* Animated background */
+    body::before {
+      content:'';
+      position:fixed; inset:0;
+      background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(124,90,246,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse 60% 50% at 80% 80%, rgba(0,212,170,0.10) 0%, transparent 60%);
+      pointer-events:none;
+    }
+    .header {
+      text-align:center;
+      padding: 60px 20px 40px;
+      position: relative;
+    }
+    .logo {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent5));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+    .logo span { font-family: 'JetBrains Mono', monospace; }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.15rem;
+      font-weight: 400;
+      max-width: 500px;
+      margin: 0 auto 8px;
+    }
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      padding: 16px 20px;
+      margin: 0 auto 48px;
+      max-width: 600px;
+    }
+    .stat { text-align:center; }
+    .stat-val {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent2), var(--accent5));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform:uppercase; letter-spacing:1px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px 24px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .card::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      opacity:0;
+      transition: opacity 0.3s;
+      border-radius: 20px;
+    }
+    .card.c1::before { background: radial-gradient(circle at 70% 20%, var(--glow1), transparent 65%); }
+    .card.c2::before { background: radial-gradient(circle at 70% 20%, var(--glow2), transparent 65%); }
+    .card.c3::before { background: radial-gradient(circle at 70% 20%, rgba(255,107,107,0.25), transparent 65%); }
+    .card.c4::before { background: radial-gradient(circle at 70% 20%, rgba(255,201,74,0.25), transparent 65%); }
+    .card.c5::before { background: radial-gradient(circle at 70% 20%, rgba(74,240,255,0.25), transparent 65%); }
+    .card:hover { transform: translateY(-6px) scale(1.01); }
+    .card.c1:hover { border-color: var(--accent1); box-shadow: 0 20px 60px rgba(124,90,246,0.25); }
+    .card.c2:hover { border-color: var(--accent2); box-shadow: 0 20px 60px rgba(0,212,170,0.25); }
+    .card.c3:hover { border-color: var(--accent3); box-shadow: 0 20px 60px rgba(255,107,107,0.25); }
+    .card.c4:hover { border-color: var(--accent4); box-shadow: 0 20px 60px rgba(255,201,74,0.25); }
+    .card.c5:hover { border-color: var(--accent5); box-shadow: 0 20px 60px rgba(74,240,255,0.25); }
+    .card:hover::before { opacity: 1; }
+    .card-icon {
+      font-size: 2.8rem;
+      margin-bottom: 16px;
+      display: block;
+      filter: drop-shadow(0 0 12px currentColor);
+    }
+    .card-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .c1 .card-tag { background: rgba(124,90,246,0.2); color: var(--accent1); border:1px solid rgba(124,90,246,0.3); }
+    .c2 .card-tag { background: rgba(0,212,170,0.15); color: var(--accent2); border:1px solid rgba(0,212,170,0.3); }
+    .c3 .card-tag { background: rgba(255,107,107,0.15); color: var(--accent3); border:1px solid rgba(255,107,107,0.3); }
+    .c4 .card-tag { background: rgba(255,201,74,0.15); color: var(--accent4); border:1px solid rgba(255,201,74,0.3); }
+    .c5 .card-tag { background: rgba(74,240,255,0.15); color: var(--accent5); border:1px solid rgba(74,240,255,0.3); }
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .difficulty {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .c1 .dot.on { background: var(--accent1); }
+    .c2 .dot.on { background: var(--accent2); }
+    .c3 .dot.on { background: var(--accent3); }
+    .c4 .dot.on { background: var(--accent4); }
+    .c5 .dot.on { background: var(--accent5); }
+    .play-btn {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 20px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .c1 .play-btn { background: var(--accent1); color: #fff; }
+    .c2 .play-btn { background: var(--accent2); color: #0a0a12; }
+    .c3 .play-btn { background: var(--accent3); color: #fff; }
+    .c4 .play-btn { background: var(--accent4); color: #0a0a12; }
+    .c5 .play-btn { background: var(--accent5); color: #0a0a12; }
+    .play-btn:hover { transform: scale(1.05); filter: brightness(1.15); }
+    .card-mini { font-size: 0.75rem; color: var(--muted); }
+
+    .section-title {
+      text-align:center;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      padding: 0 24px;
+      max-width: 1200px;
+      margin: 0 auto 20px;
+    }
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: float linear infinite;
+      opacity: 0.4;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0); opacity:0; }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-50px) rotate(360deg); opacity:0; }
+    }
+    .content { position:relative; z-index:1; }
+  </style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<div class="content">
+  <header class="header">
+    <h1 class="logo"><span>&lt;/&gt;</span> EduGames</h1>
+    <p class="subtitle">Aprende programación jugando · DAW 1.º MEDAC</p>
+    <span class="badge">🎮 5 juegos · Temario completo</span>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-val">5</div><div class="stat-label">Juegos</div></div>
+    <div class="stat"><div class="stat-val">4</div><div class="stat-label">Materias</div></div>
+    <div class="stat"><div class="stat-val">∞</div><div class="stat-label">Intentos</div></div>
+  </div>
+
+  <div style="max-width:1200px;margin:0 auto 32px;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:24px;">
+    
+    <!-- VÍDEO CINEMÁTICO -->
+    <a href="video_programacion.html" style="display:block;background:linear-gradient(135deg,rgba(0,240,255,0.12),rgba(255,0,85,0.08));border:1px solid rgba(0,240,255,0.25);border-radius:18px;padding:24px 28px;text-decoration:none;transition:all 0.25s;color:var(--text);" onmouseover="this.style.borderColor='#00f0ff';this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 40px rgba(0,240,255,0.2)'" onmouseout="this.style.borderColor='rgba(0,240,255,0.25)';this.style.transform='none';this.style.boxShadow='none'">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <span style="font-size:2.4rem;">🎬</span>
+        <div style="flex:1;min-width:200px;">
+          <div style="font-size:1.25rem;font-weight:800;margin-bottom:4px;background:linear-gradient(135deg,#00f0ff,#ff0055);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Vídeo: Masterclass Java</div>
+          <div style="color:#8888a8;font-size:0.9rem;">Experiencia visual cinemática. <b>Haz clic para avanzar a tu ritmo.</b> Abarca todo Programación: Colecciones, Swing y JDBC en profundidad.</div>
+        </div>
+        <span style="font-size:0.85rem;font-weight:700;color:#00f0ff;">Reproducir →</span>
+      </div>
+    </a>
+
+    <!-- HISTORIA DEL CÓDIGO -->
+    <a href="historia.html" style="display:block;background:linear-gradient(135deg,rgba(167,139,250,0.12),rgba(52,211,153,0.08));border:1px solid rgba(167,139,250,0.25);border-radius:18px;padding:24px 28px;text-decoration:none;transition:all 0.25s;color:var(--text);" onmouseover="this.style.borderColor='#a78bfa';this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 40px rgba(167,139,250,0.2)'" onmouseout="this.style.borderColor='rgba(167,139,250,0.25)';this.style.transform='none';this.style.boxShadow='none'">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <span style="font-size:2.4rem;">📖</span>
+        <div style="flex:1;min-width:200px;">
+          <div style="font-size:1.25rem;font-weight:800;margin-bottom:4px;background:linear-gradient(135deg,#a78bfa,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Teoría: La Historia del Código</div>
+          <div style="color:#8888a8;font-size:0.9rem;">Aprende TODO el temario leyendo la teoría explicada como una aventura en 5 capítulos.</div>
+        </div>
+        <span style="font-size:0.85rem;font-weight:700;color:#a78bfa;">Leer Teoría →</span>
+      </div>
+    </a>
+
+    <!-- AVENTURA RPG -->
+    <a href="historia_interactiva_prog.html" style="display:block;background:linear-gradient(135deg,rgba(244,63,94,0.12),rgba(139,92,246,0.08));border:1px solid rgba(244,63,94,0.25);border-radius:18px;padding:24px 28px;text-decoration:none;transition:all 0.25s;color:var(--text);" onmouseover="this.style.borderColor='#f43f5e';this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 40px rgba(244,63,94,0.2)'" onmouseout="this.style.borderColor='rgba(244,63,94,0.25)';this.style.transform='none';this.style.boxShadow='none'">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <span style="font-size:2.4rem;">🐉</span>
+        <div style="flex:1;min-width:200px;">
+          <div style="font-size:1.25rem;font-weight:800;margin-bottom:4px;background:linear-gradient(135deg,#f43f5e,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Aventura RPG: Búsqueda del Main()</div>
+          <div style="color:#8888a8;font-size:0.9rem;">JUEGO DE ROL INTERACTIVO. Toma decisiones para derrotar al Dragón NullPointerException.</div>
+        </div>
+        <span style="font-size:0.85rem;font-weight:700;color:#f43f5e;">¡Jugar Historia! →</span>
+      </div>
+    </a>
+
+    <!-- TYPING MASTER -->
+    <a href="typing_programacion.html" style="display:block;background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(56,189,248,0.08));border:1px solid rgba(16,185,129,0.25);border-radius:18px;padding:24px 28px;text-decoration:none;transition:all 0.25s;color:var(--text);" onmouseover="this.style.borderColor='#10b981';this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 40px rgba(16,185,129,0.2)'" onmouseout="this.style.borderColor='rgba(16,185,129,0.25)';this.style.transform='none';this.style.boxShadow='none'">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <span style="font-size:2.4rem;">⌨️</span>
+        <div style="flex:1;min-width:200px;">
+          <div style="font-size:1.25rem;font-weight:800;margin-bottom:4px;background:linear-gradient(135deg,#10b981,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Typing Master: Memoria Muscular</div>
+          <div style="color:#8888a8;font-size:0.9rem;">Practica tu memoria muscular copiando a mano el código exacto que necesitas saberte de memoria.</div>
+        </div>
+        <span style="font-size:0.85rem;font-weight:700;color:#10b981;">Empezar a teclear →</span>
+      </div>
+    </a>
+
+    <!-- MODO TDAH -->
+    <a href="tdah_programacion.html" style="display:block;background:linear-gradient(135deg,rgba(56,189,248,0.12),rgba(244,114,182,0.08));border:1px solid rgba(56,189,248,0.25);border-radius:18px;padding:24px 28px;text-decoration:none;transition:all 0.25s;color:var(--text);" onmouseover="this.style.borderColor='#38bdf8';this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 40px rgba(56,189,248,0.2)'" onmouseout="this.style.borderColor='rgba(56,189,248,0.25)';this.style.transform='none';this.style.boxShadow='none'">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <span style="font-size:2.4rem;">🧠</span>
+        <div style="flex:1;min-width:200px;">
+          <div style="font-size:1.25rem;font-weight:800;margin-bottom:4px;background:linear-gradient(135deg,#38bdf8,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Modo Enfoque TDAH</div>
+          <div style="color:#8888a8;font-size:0.9rem;">Método científico: Temporizador Pomodoro de 15 min + Micro-metas con Flashcards (Recuerdo Activo) de todo Programación.</div>
+        </div>
+        <span style="font-size:0.85rem;font-weight:700;color:#38bdf8;">Estudiar Ahora →</span>
+      </div>
+    </a>
+
+  </div>
+
+  <p class="section-title">🎯 Pon a prueba tus conocimientos</p>
+
+  <main class="grid">
+    <!-- Game 1 -->
+    <a href="game1_colecciones.html" class="card c1" id="card-colecciones">
+      <span class="card-icon">📦</span>
+      <span class="card-tag">T16 · Programación</span>
+      <h2 class="card-title">Colecciones Java: El Laberinto</h2>
+      <p class="card-desc">Navega por el laberinto de colecciones. Clasifica ArrayList, LinkedList, HashSet, TreeMap y Queue arrastrando elementos a sus contenedores. ¡Contra el reloj!</p>
+      <div class="card-footer">
+        <div>
+          <div class="difficulty">
+            <div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+          </div>
+          <span class="card-mini">Dificultad media</span>
+        </div>
+        <button class="play-btn">¡Jugar →</button>
+      </div>
+    </a>
+
+    <!-- Game 2 -->
+    <a href="game2_swing.html" class="card c2" id="card-swing">
+      <span class="card-icon">🖥️</span>
+      <span class="card-tag">T17 · Interfaces Gráficas</span>
+      <h2 class="card-title">Swing Constructor</h2>
+      <p class="card-desc">Construye interfaces Swing respondiendo preguntas sobre JButton, JTable, Layouts, JOptionPane y comunicación entre ventanas. Modo pregunta rápida.</p>
+      <div class="card-footer">
+        <div>
+          <div class="difficulty">
+            <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div>
+          </div>
+          <span class="card-mini">Dificultad alta</span>
+        </div>
+        <button class="play-btn">¡Jugar →</button>
+      </div>
+    </a>
+
+    <!-- Game 3 -->
+    <a href="game3_jdbc.html" class="card c3" id="card-jdbc">
+      <span class="card-icon">🗄️</span>
+      <span class="card-tag">T18 · Bases de Datos</span>
+      <h2 class="card-title">SQL Ninja · JDBC Battle</h2>
+      <p class="card-desc">Completa sentencias SQL incompletas (SELECT, INSERT, DELETE, UPDATE) antes de que el tiempo expire. Aprende JDBC mientras derrotas bugs.</p>
+      <div class="card-footer">
+        <div>
+          <div class="difficulty">
+            <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div>
+          </div>
+          <span class="card-mini">Dificultad alta</span>
+        </div>
+        <button class="play-btn">¡Jugar →</button>
+      </div>
+    </a>
+
+    <!-- Game 4 -->
+    <a href="game4_marcas.html" class="card c4" id="card-marcas">
+      <span class="card-icon">🌐</span>
+      <span class="card-tag">LMD · Redes y Web</span>
+      <h2 class="card-title">Protocolo Express</h2>
+      <p class="card-desc">Preguntas relámpago sobre protocolos (HTTP, FTP, DNS), HTML, CSS, JavaScript, puertos y conceptos de red. Responde y sube de nivel.</p>
+      <div class="card-footer">
+        <div>
+          <div class="difficulty">
+            <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+          <span class="card-mini">Dificultad baja</span>
+        </div>
+        <button class="play-btn">¡Jugar →</button>
+      </div>
+    </a>
+
+    <!-- Game 5 -->
+    <a href="game5_refactor.html" class="card c5" id="card-refactor">
+      <span class="card-icon">🔧</span>
+      <span class="card-tag">ED · Entornos</span>
+      <h2 class="card-title">Code Cleaner: Refactoring</h2>
+      <p class="card-desc">Detecta code smells en fragmentos de código, elige la refactorización correcta (Rename, Extract Method, Extract Variable) y aplica los atajos de IntelliJ.</p>
+      <div class="card-footer">
+        <div>
+          <div class="difficulty">
+            <div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+          </div>
+          <span class="card-mini">Dificultad media</span>
+        </div>
+        <button class="play-btn">¡Jugar →</button>
+      </div>
+    </a>
+  </main>
+</div>
+
+<script>
+  // Particle system
+  const container = document.getElementById('particles');
+  const colors = ['#7c5af6','#00d4aa','#ff6b6b','#ffc94a','#4af0ff'];
+  for(let i=0;i<25;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random()*6+3;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*20+15}s;
+      animation-delay:${Math.random()*-20}s;
+      box-shadow:0 0 ${size*2}px currentColor;
+    `;
+    container.appendChild(p);
+  }
+</script>
+</body>
+</html>

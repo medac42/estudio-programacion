@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swing Constructor · EduGames</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a12;--s:#12121e;--s2:#1a1a2e;--accent:#00d4aa;--red:#ff6b6b;--yellow:#ffc94a;--purple:#7c5af6;--text:#e8e8f0;--muted:#8888a8;--border:rgba(255,255,255,0.07);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 70% 30%,rgba(0,212,170,0.10) 0%,transparent 60%);pointer-events:none;}
+
+.topbar{width:100%;max-width:900px;display:flex;align-items:center;justify-content:space-between;padding:20px 24px;position:relative;z-index:10;}
+.back-btn{text-decoration:none;color:var(--muted);font-size:0.9rem;display:flex;align-items:center;gap:8px;transition:color 0.2s;}
+.back-btn:hover{color:var(--text);}
+.hud{display:flex;gap:20px;}
+.hud-item{text-align:center;}
+.hud-val{font-size:1.4rem;font-weight:800;}
+.hud-lbl{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+
+.hero{text-align:center;padding:10px 24px 24px;position:relative;z-index:1;}
+.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;background:linear-gradient(135deg,var(--accent),#80ffea);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;}
+.hero p{color:var(--muted);font-size:0.95rem;}
+
+.screen{width:100%;max-width:900px;padding:0 24px 48px;display:none;position:relative;z-index:1;}
+.screen.active{display:block;}
+
+#screen-start{text-align:center;padding-top:20px;}
+.start-card{background:var(--s);border:1px solid var(--border);border-radius:24px;padding:40px;max-width:580px;margin:0 auto;}
+.start-card h2{font-size:1.8rem;font-weight:800;margin-bottom:12px;}
+.start-card p{color:var(--muted);margin-bottom:28px;line-height:1.6;}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px;}
+.chip{background:rgba(0,212,170,0.12);border:1px solid rgba(0,212,170,0.3);color:var(--accent);padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#80ffea);color:#0a0a12;border:none;padding:14px 40px;border-radius:14px;font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all 0.2s;box-shadow:0 8px 32px rgba(0,212,170,0.35);}
+.btn-primary:hover{transform:translateY(-2px);}
+
+.progress-bar{width:100%;height:6px;background:var(--s2);border-radius:6px;margin-bottom:24px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--purple));border-radius:6px;transition:width 0.4s;}
+
+.q-panel{background:var(--s);border:1px solid var(--border);border-radius:20px;padding:28px;margin-bottom:18px;}
+.q-badge{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px;}
+.q-text{font-size:1.1rem;font-weight:600;line-height:1.5;}
+.q-code{font-family:'JetBrains Mono',monospace;background:#0d1117;border:1px solid var(--border);border-radius:10px;padding:14px;font-size:0.84rem;color:#c9d1d9;margin-top:14px;line-height:1.6;}
+.kw{color:#ff7b72;}.cls{color:#79c0ff;}.str{color:#a5d6ff;}.cmt{color:#8b949e;}.ann{color:#ffa657;}
+
+/* MATCH GAME */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;}
+.match-col h3{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px;text-align:center;}
+.match-items{display:flex;flex-direction:column;gap:8px;}
+.match-item{background:var(--s2);border:1px solid var(--border);padding:10px 14px;border-radius:10px;font-size:0.85rem;text-align:center;cursor:pointer;transition:all 0.2s;user-select:none;}
+.match-item:hover{border-color:var(--accent);}
+.match-item.selected{border-color:var(--accent);background:rgba(0,212,170,0.15);color:var(--accent);}
+.match-item.matched{border-color:var(--accent);background:rgba(0,212,170,0.1);opacity:0.6;pointer-events:none;}
+.match-item.wrong-flash{animation:wrongFlash 0.4s;}
+@keyframes wrongFlash{0%,100%{border-color:var(--border);}50%{border-color:var(--red);background:rgba(255,107,107,0.2);}}
+
+/* OPTIONS */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:560px){.opts{grid-template-columns:1fr;}}
+.opt{background:var(--s2);border:1px solid var(--border);color:var(--text);padding:13px 16px;border-radius:13px;font-family:'Outfit',sans-serif;font-size:0.93rem;font-weight:500;cursor:pointer;text-align:left;transition:all 0.2s;}
+.opt:hover:not(:disabled){border-color:var(--accent);background:rgba(0,212,170,0.1);transform:translateX(3px);}
+.opt.correct{background:rgba(0,212,170,0.15);border-color:var(--accent);color:var(--accent);}
+.opt.wrong{background:rgba(255,107,107,0.12);border-color:var(--red);color:var(--red);}
+
+.feedback{padding:12px 16px;border-radius:11px;font-size:0.88rem;font-weight:600;margin-top:12px;display:none;}
+.feedback.show{display:block;}
+.feedback.ok{background:rgba(0,212,170,0.1);border:1px solid rgba(0,212,170,0.3);color:var(--accent);}
+.feedback.bad{background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);color:var(--red);}
+
+.next-btn{display:none;width:100%;margin-top:14px;background:var(--accent);color:#0a0a12;border:none;padding:13px;border-radius:13px;font-family:'Outfit',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.next-btn:hover{filter:brightness(1.1);}
+.next-btn.show{display:block;}
+
+/* TIMER RING */
+.timer-ring-wrap{position:relative;width:52px;height:52px;}
+.timer-ring{transform:rotate(-90deg);}
+.timer-ring circle{fill:none;stroke:var(--s2);stroke-width:4;}
+.timer-ring .arc{stroke:var(--yellow);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke 0.3s;}
+.timer-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;color:var(--yellow);}
+
+#screen-result{text-align:center;padding-top:20px;}
+.result-card{background:var(--s);border:1px solid var(--border);border-radius:24px;padding:40px;max-width:540px;margin:0 auto;}
+.result-emoji{font-size:4rem;margin-bottom:16px;}
+.result-score{font-size:3.2rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.result-msg{color:var(--muted);margin:10px 0 24px;line-height:1.5;}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px;}
+.rg-item{background:var(--s2);border-radius:12px;padding:12px;}
+.rg-val{font-size:1.4rem;font-weight:800;}
+.rg-lbl{font-size:0.7rem;color:var(--muted);text-transform:uppercase;}
+.btn-row{display:flex;gap:10px;justify-content:center;}
+.btn-sec{background:var(--s2);border:1px solid var(--border);color:var(--text);padding:11px 22px;border-radius:11px;font-family:'Outfit',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all 0.2s;}
+.btn-sec:hover{border-color:var(--accent);color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="index.html" class="back-btn">← Inicio</a>
+  <div class="hud">
+    <div class="hud-item"><div class="hud-val" id="score-val" style="color:var(--accent)">0</div><div class="hud-lbl">Puntos</div></div>
+    <div class="hud-item"><div class="hud-val" id="q-num" style="color:var(--yellow)">1/14</div><div class="hud-lbl">Pregunta</div></div>
+    <div class="hud-item">
+      <div class="timer-ring-wrap">
+        <svg class="timer-ring" width="52" height="52" viewBox="0 0 52 52">
+          <circle cx="26" cy="26" r="22"/>
+          <circle class="arc" id="timer-arc" cx="26" cy="26" r="22" stroke-dasharray="138.2" stroke-dashoffset="0"/>
+        </svg>
+        <div class="timer-center" id="timer-num">20</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="hero">
+  <h1>🖥️ Swing Constructor</h1>
+  <p>Tema 17 · Interfaces Gráficas · JButton, JTable, Layouts, JOptionPane</p>
+</div>
+
+<div class="screen active" id="screen-start">
+  <div class="start-card">
+    <h2>¡Construye tu interfaz Swing!</h2>
+    <p>14 preguntas sobre elementos gráficos Java Swing, layouts, ventanas de diálogo y comunicación entre ventanas. Tienes <strong>20 segundos</strong> por pregunta.</p>
+    <div class="chip-row">
+      <span class="chip">JButton</span><span class="chip">JLabel</span><span class="chip">JTextField</span>
+      <span class="chip">JTable</span><span class="chip">Layouts</span><span class="chip">JOptionPane</span>
+      <span class="chip">JComboBox</span><span class="chip">JRadioButton</span>
+    </div>
+    <button class="btn-primary" onclick="startGame()">🚀 Comenzar</button>
+  </div>
+</div>
+
+<div class="screen" id="screen-game">
+  <div class="progress-bar"><div class="progress-fill" id="pfill" style="width:0%"></div></div>
+  <div class="q-panel">
+    <div class="q-badge" id="qbadge">Tipo</div>
+    <div class="q-text" id="qtext">Pregunta</div>
+    <div class="q-code" id="qcode" style="display:none"></div>
+  </div>
+  <div id="answer-area"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="next-btn" id="next-btn" onclick="nextQ()">Siguiente →</button>
+</div>
+
+<div class="screen" id="screen-result">
+  <div class="result-card">
+    <div class="result-emoji" id="remoji">🏆</div>
+    <div class="result-score" id="rscore">0 pts</div>
+    <div class="result-msg" id="rmsg"></div>
+    <div class="result-grid">
+      <div class="rg-item"><div class="rg-val" id="rc" style="color:var(--accent)">0</div><div class="rg-lbl">Correctas</div></div>
+      <div class="rg-item"><div class="rg-val" id="rw" style="color:var(--red)">0</div><div class="rg-lbl">Falladas</div></div>
+      <div class="rg-item"><div class="rg-val" id="rp" style="color:var(--yellow)">0</div><div class="rg-lbl">Puntos</div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-sec" onclick="restartGame()">🔄 Repetir</button>
+      <a href="index.html" class="btn-sec">🏠 Inicio</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const qs=[
+  {type:"Concepto",text:"¿Qué biblioteca Java se usa para crear interfaces gráficas en NetBeans?",code:null,opts:["AWT","JavaFX","SWING","SWT"],correct:2,exp:"SWING es la biblioteca integrada en la JDK que provee los componentes gráficos (JFrame, JButton, etc.)"},
+  {type:"Código",text:"¿Qué hace este método sobre un JLabel?",code:`jLabel1.setText(<span class="str">"Hola Mundo"</span>);`,opts:["Obtiene el texto","Cambia el texto a 'Hola Mundo'","Crea un nuevo JLabel","Elimina el JLabel"],correct:1,exp:"setText(String) modifica el texto del componente. getText() lo obtiene."},
+  {type:"Componente",text:"¿Qué componente Swing permite SELECCIÓN MÚLTIPLE de opciones?",code:null,opts:["JRadioButton","JComboBox","JCheckBox","JSpinner"],correct:2,exp:"JCheckBox permite marcar/desmarcar varias opciones independientemente. JRadioButton es de única selección."},
+  {type:"Componente",text:"Para que solo se pueda seleccionar UN JRadioButton de un grupo, se usa:",code:null,opts:["JPanel","ButtonGroup","JFrame","ActionListener"],correct:1,exp:"ButtonGroup agrupa los JRadioButton asegurando que solo uno puede estar activo a la vez."},
+  {type:"Código",text:"¿Qué método se ejecuta al pulsar un JButton?",code:`jButton1.addActionListener(<span class="kw">new</span> <span class="cls">ActionListener</span>(){\n  <span class="kw">public void</span> <span class="ann">actionPerformed</span>(<span class="cls">ActionEvent</span> e){\n    <span class="cmt">// código aquí</span>\n  }\n});`,opts:["onClick()","actionPerformed()","mouseClicked()","buttonPressed()"],correct:1,exp:"El evento actionPerformed se dispara al pulsar el botón. En NetBeans se genera haciendo doble clic sobre el componente."},
+  {type:"Layout",text:"¿Qué Layout organiza los elementos en NORTE, SUR, ESTE, OESTE y CENTRO?",code:null,opts:["FlowLayout","GridLayout","BorderLayout","CardLayout"],correct:2,exp:"BorderLayout gestiona 5 posiciones: North, South, East, West, Center. Es muy útil para estructuras principales."},
+  {type:"Layout",text:"¿Qué Layout coloca los elementos centrados y los baja a la siguiente línea si no caben?",code:null,opts:["GridLayout","BorderLayout","FlowLayout","BoxLayout"],correct:2,exp:"FlowLayout coloca componentes de izquierda a derecha, centrados, bajando de línea cuando es necesario."},
+  {type:"Código",text:"¿Cómo se muestra una ventana de información al usuario?",code:`<span class="cls">JOptionPane</span>.showMessageDialog(<span class="kw">this</span>, <span class="str">"Mensaje"</span>);`,opts:["Muestra una ventana de error","Muestra una ventana modal de información","Abre un archivo","Crea un JFrame nuevo"],correct:1,exp:"showMessageDialog muestra una ventana modal de información. El usuario debe cerrarla para continuar."},
+  {type:"Código",text:"¿Qué parámetro en showMessageDialog indica que es una advertencia?",code:`<span class="cls">JOptionPane</span>.showMessageDialog(<span class="kw">this</span>, msg, titulo, ???);`,opts:["JOptionPane.INFO_MESSAGE","JOptionPane.ERROR_MESSAGE","JOptionPane.WARNING_MESSAGE","JOptionPane.PLAIN_MESSAGE"],correct:2,exp:"WARNING_MESSAGE muestra el icono de advertencia ⚠. ERROR_MESSAGE muestra ❌ e INFO_MESSAGE muestra ℹ."},
+  {type:"Tabla",text:"¿Qué modelo se obtiene para manipular un JTable?",code:`<span class="cls">DefaultTableModel</span> modelo = (<span class="cls">DefaultTableModel</span>) jTable1.getModel();`,opts:["TableModel","DefaultTableModel","JTableModel","DataModel"],correct:1,exp:"DefaultTableModel es el modelo por defecto de JTable. Se usa para addRow(), removeRow(), addColumn()."},
+  {type:"Concepto",text:"¿Qué método devuelve el índice de la fila seleccionada en un JTable?",code:null,opts:["getSelectedRow()","getSelectedIndex()","getRow()","getCurrentRow()"],correct:0,exp:"getSelectedRow() devuelve el índice de la fila seleccionada (o -1 si ninguna). getSelectedRows() devuelve un array."},
+  {type:"Ventanas",text:"Para lanzar una segunda ventana desde la principal, necesitas:",code:null,opts:["Extender JPanel","Crear un JFrame nuevo y llamar setVisible(true)","Usar JOptionPane.showConfirmDialog","Llamar a repaint()"],correct:1,exp:"Se crea un objeto de la nueva ventana (JFrame), se configura su tamaño con setSize() y se muestra con setVisible(true)."},
+  {type:"Concepto",text:"¿Dónde se escribe el código de inicialización en una ventana Swing?",code:null,opts:["En el método main()","En el evento actionPerformed","En el constructor, después de initComponents()","En el método paint()"],correct:2,exp:"El código de inicio se escribe en el constructor justo después de initComponents(), que inicializa todos los componentes gráficos."},
+  {type:"JComboBox",text:"¿Qué método se usa para agregar un elemento a un JComboBox?",code:null,opts:["add()","insert()","addItem()","append()"],correct:2,exp:"addItem(Object) añade un elemento al JComboBox. getSelectedItem() obtiene el elemento actualmente seleccionado."},
+];
+
+let cur=0,score=0,corr=0,bad=0,timer=null,tLeft=20;
+const TOTAL=138.2;
+
+function startGame(){
+  document.getElementById('screen-start').classList.remove('active');
+  document.getElementById('screen-game').classList.add('active');
+  cur=0;score=0;corr=0;bad=0;showQ();
+}
+function showQ(){
+  const q=qs[cur];
+  document.getElementById('qbadge').textContent=q.type;
+  document.getElementById('qtext').textContent=q.text;
+  const ce=document.getElementById('qcode');
+  if(q.code){ce.style.display='block';ce.innerHTML=q.code;}else{ce.style.display='none';}
+  document.getElementById('pfill').style.width=(cur/qs.length*100)+'%';
+  document.getElementById('q-num').textContent=`${cur+1}/${qs.length}`;
+  const aa=document.getElementById('answer-area');
+  aa.innerHTML='<div class="opts"></div>';
+  const og=aa.querySelector('.opts');
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=o;b.onclick=()=>answer(i);og.appendChild(b);
+  });
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('next-btn').className='next-btn';
+  startTimer();
+}
+function startTimer(){
+  clearInterval(timer);tLeft=20;
+  const arc=document.getElementById('timer-arc'),tn=document.getElementById('timer-num');
+  arc.style.stroke='var(--yellow)';tn.style.color='var(--yellow)';
+  arc.style.strokeDashoffset=0;tn.textContent=20;
+  timer=setInterval(()=>{
+    tLeft--;
+    tn.textContent=tLeft;
+    arc.style.strokeDashoffset=TOTAL*(1-tLeft/20);
+    if(tLeft<=5){arc.style.stroke='var(--red)';tn.style.color='var(--red)';}
+    if(tLeft<=0){clearInterval(timer);timeout();}
+  },1000);
+}
+function timeout(){
+  bad++;
+  const q=qs[cur];
+  document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('correct');});
+  showFeedback(false,'⏰ Tiempo agotado · '+q.exp);
+  document.getElementById('next-btn').classList.add('show');
+}
+function answer(idx){
+  clearInterval(timer);
+  const q=qs[cur];
+  const btns=document.querySelectorAll('.opt');
+  btns.forEach(b=>b.disabled=true);
+  btns[q.correct].classList.add('correct');
+  if(idx===q.correct){
+    const pts=100+tLeft*5;score+=pts;corr++;
+    showFeedback(true,'✅ ¡Correcto! +'+pts+' pts · '+q.exp);
+  }else{btns[idx].classList.add('wrong');bad++;showFeedback(false,'❌ Incorrecto · '+q.exp);}
+  document.getElementById('score-val').textContent=score;
+  document.getElementById('next-btn').classList.add('show');
+}
+function showFeedback(ok,msg){
+  const el=document.getElementById('feedback');
+  el.textContent=msg;el.className='feedback show '+(ok?'ok':'bad');
+}
+function nextQ(){cur++;if(cur>=qs.length)showResult();else showQ();}
+function showResult(){
+  document.getElementById('screen-game').classList.remove('active');
+  document.getElementById('screen-result').classList.add('active');
+  document.getElementById('rscore').textContent=score+' pts';
+  document.getElementById('rc').textContent=corr;
+  document.getElementById('rw').textContent=bad;
+  document.getElementById('rp').textContent=score;
+  const pct=Math.round(corr/qs.length*100);
+  const msgs=[['😅','Repasa los componentes Swing y vuelve a intentarlo.'],['🤔','Vas mejorando, revisa los layouts y JOptionPane.'],['👍','¡Bien! Tienes buena base en interfaces gráficas.'],['🌟','¡Excelente! Dominas Swing casi por completo.'],['🏆','¡PERFECTO! Eres un experto en interfaces Swing 🎉']];
+  const i=Math.min(Math.floor(pct/20),4);
+  document.getElementById('remoji').textContent=msgs[i][0];
+  document.getElementById('rmsg').textContent=`${pct}% correctas. ${msgs[i][1]}`;
+}
+function restartGame(){
+  document.getElementById('screen-result').classList.remove('active');
+  document.getElementById('screen-start').classList.add('active');
+}
+</script>
+</body>
+</html>

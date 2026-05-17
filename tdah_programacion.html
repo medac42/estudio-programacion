@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TDAH Focus Mode: Programación</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+    --acc1: #38bdf8; --acc2: #f472b6; --success: #34d399; --warn: #fbbf24; --err: #f87171;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text);
+    display: flex; flex-direction: column; height: 100vh; overflow: hidden;
+  }
+  
+  /* HEADER & POMODORO */
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center; padding: 15px 30px;
+    background: var(--panel); border-bottom: 2px solid #334155;
+  }
+  .title-area h1 { font-size: 1.5rem; font-weight: 900; background: linear-gradient(90deg, var(--acc1), var(--acc2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .title-area p { font-size: 0.8rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  
+  .pomodoro {
+    display: flex; align-items: center; gap: 15px; background: #020617; padding: 10px 20px; border-radius: 30px; border: 2px solid var(--acc1);
+  }
+  .timer { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 700; color: var(--acc1); }
+  .btn-timer { background: var(--acc1); color: #000; border: none; padding: 8px 15px; border-radius: 20px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+  .btn-timer:hover { transform: scale(1.05); }
+
+  /* MAIN WORKSPACE */
+  .workspace {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;
+  }
+
+  /* FLASHCARD (Active Recall) */
+  .card-container {
+    width: 90%; max-width: 600px; height: 350px; perspective: 1000px; margin-bottom: 30px;
+  }
+  .card {
+    width: 100%; height: 100%; position: relative; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d; cursor: pointer;
+  }
+  .card.flipped { transform: rotateY(180deg); }
+  
+  .card-face {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 30px; border-radius: 20px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  }
+  .card-front {
+    background: linear-gradient(135deg, #1e293b, #0f172a); border: 3px solid var(--acc1);
+  }
+  
+  .card-back {
+    background: linear-gradient(135deg, #0f172a, #1e293b); border: 3px solid var(--success);
+    transform: rotateY(180deg);
+  }
+  
+  .card-hint { font-size: 0.8rem; color: var(--acc1); font-weight: 900; letter-spacing: 2px; margin-bottom: 15px; }
+  .success-hint { color: var(--success); }
+
+  .q-text { font-size: 1.8rem; font-weight: 800; line-height: 1.4; }
+  .a-text { font-size: 1.4rem; font-weight: 700; margin-bottom: 15px; color: var(--success); }
+  .a-code { font-family: 'JetBrains Mono', monospace; background: #020617; padding: 15px; border-radius: 8px; font-size: 1rem; color: #a3e635; width: 100%; text-align: left; }
+
+  /* CONTROLS */
+  .controls { display: flex; gap: 20px; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+  .controls.visible { opacity: 1; pointer-events: auto; }
+  .btn-action {
+    padding: 15px 30px; border: none; border-radius: 30px; font-size: 1.2rem; font-weight: 800; cursor: pointer;
+    font-family: 'Outfit', sans-serif; transition: 0.2s; display: flex; align-items: center; gap: 10px;
+  }
+  .btn-bad { background: rgba(248,113,113,0.1); color: var(--err); border: 2px solid var(--err); }
+  .btn-bad:hover { background: var(--err); color: #fff; transform: translateY(-3px); }
+  .btn-good { background: rgba(52,211,153,0.1); color: var(--success); border: 2px solid var(--success); }
+  .btn-good:hover { background: var(--success); color: #000; transform: translateY(-3px); }
+
+  /* PROGRESS BAR */
+  .progress-container { width: 90%; max-width: 600px; margin-top: 40px; }
+  .progress-bar { width: 100%; height: 8px; background: #334155; border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--acc1), var(--success)); width: 0%; transition: width 0.3s; }
+  .progress-stats { display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.9rem; color: var(--muted); font-weight: 700; }
+
+  /* CONFETTI FX */
+  .confetti { position: absolute; width: 10px; height: 10px; background: var(--acc2); animation: fall 1s forwards; pointer-events: none; }
+  @keyframes fall { to { transform: translateY(200px) rotate(360deg); opacity: 0; } }
+
+  .back-menu { position: absolute; top: 25px; left: 30px; color: var(--muted); text-decoration: none; font-weight: 700; }
+  .back-menu:hover { color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div style="width: 100px;"></div> <!-- Spacer for centering -->
+  <div class="title-area" style="text-align: center;">
+    <h1>Modo Enfoque TDAH</h1>
+    <p>Micro-metas + Recuerdo Activo</p>
+  </div>
+  <div class="pomodoro">
+    <span class="timer" id="time">15:00</span>
+    <button class="btn-timer" id="btnPomodoro" onclick="toggleTimer()">Iniciar</button>
+  </div>
+</div>
+
+<a href="index.html" class="back-menu">← Salir</a>
+
+<div class="workspace">
+  
+  <div class="card-container" onclick="flipCard()">
+    <div class="card" id="flashcard">
+      <div class="card-front">
+        <div class="card-hint">❓ PREGUNTA (Toca para girar)</div>
+        <div style="flex:1; display:flex; align-items:center;">
+          <div class="q-text" id="qText">¿Cargando... ?</div>
+        </div>
+      </div>
+      <div class="card-back">
+        <div class="card-hint success-hint">💡 RESPUESTA</div>
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; width: 100%;">
+          <div class="a-text" id="aText">Respuesta</div>
+          <div class="a-code" id="aCode">Código</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls" id="controls">
+    <button class="btn-action btn-bad" onclick="handleAnswer(false)">🔄 Repasar luego</button>
+    <button class="btn-action btn-good" onclick="handleAnswer(true)">✅ Me lo sé</button>
+  </div>
+
+  <div class="progress-container">
+    <div class="progress-bar"><div class="progress-fill" id="pFill"></div></div>
+    <div class="progress-stats">
+      <span>Aprendidas: <span id="sLearned" style="color:var(--success)">0</span></span>
+      <span>Restantes: <span id="sLeft">0</span></span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Pomodoro Timer Logic (Shorter blocks for ADHD - 15 mins)
+let time = 15 * 60;
+let timerInt = null;
+const timeEl = document.getElementById('time');
+const btnPomo = document.getElementById('btnPomodoro');
+
+function updateTimerDisplay() {
+  const m = Math.floor(time / 60).toString().padStart(2, '0');
+  const s = (time % 60).toString().padStart(2, '0');
+  timeEl.innerText = `${m}:${s}`;
+}
+
+function toggleTimer() {
+  if (timerInt) {
+    clearInterval(timerInt);
+    timerInt = null;
+    btnPomo.innerText = "Reanudar";
+    timeEl.style.color = "var(--warn)";
+  } else {
+    btnPomo.innerText = "Pausar";
+    timeEl.style.color = "var(--acc1)";
+    timerInt = setInterval(() => {
+      time--;
+      updateTimerDisplay();
+      if (time <= 0) {
+        clearInterval(timerInt);
+        alert("¡Tiempo! Tómate 3 minutos de descanso. Camina o estírate.");
+        time = 15 * 60;
+        updateTimerDisplay();
+        btnPomo.innerText = "Iniciar";
+      }
+    }, 1000);
+  }
+}
+
+// Flashcards Data (Micro-chunking the syllabus)
+let deck = [
+  { q: "Quiero guardar una lista de alumnos, buscar muy rápido por su posición, pero no voy a insertar nada en medio. ¿Qué uso?", a: "ArrayList", c: "List<String> a = new ArrayList<>();" },
+  { q: "Quiero guardar DNIs de clientes y asegurarme de que NINGUNO esté repetido. El orden me da igual.", a: "HashSet", c: "Set<String> dnis = new HashSet<>();" },
+  { q: "Quiero un diccionario donde a cada 'DNI' (Clave única) le corresponda un 'Nombre' (Valor).", a: "HashMap", c: "Map<String, String> dicc = new HashMap<>();\ndicc.put(\"123A\", \"Ana\");" },
+  { q: "Estoy en un for-each y quiero borrar un elemento de la lista. ¿Qué va a pasar?", a: "Explotará (ConcurrentModificationException)", c: "// NUNCA hagas lista.remove() aquí.\n// Usa un Iterator." },
+  { q: "Quiero agrupar 3 JRadioButton para que, si marco uno, los demás se desmarquen solos.", a: "ButtonGroup", c: "ButtonGroup bg = new ButtonGroup();\nbg.add(radio1);\nbg.add(radio2);" },
+  { q: "Quiero colocar mis botones ordenados por Norte, Sur, Este, Oeste y Centro.", a: "BorderLayout", c: "ventana.setLayout(new BorderLayout());" },
+  { q: "Quiero añadir una fila nueva a mi JTable. ¿A quién le doy la orden?", a: "Al DefaultTableModel", c: "DefaultTableModel m = (DefaultTableModel) jTable.getModel();\nm.addRow(new Object[]{\"Data\"});" },
+  { q: "¿Qué clase fabrica la conexión con la Base de Datos al pasarle la URL?", a: "DriverManager", c: "Connection con = DriverManager.getConnection(url, user, pass);" },
+  { q: "¿Qué método se usa para ejecutar un SELECT y qué devuelve?", a: "executeQuery() -> Devuelve un ResultSet", c: "ResultSet rs = stmt.executeQuery(\"SELECT * FROM t\");" },
+  { q: "¿Qué método se usa para ejecutar INSERT, UPDATE o DELETE?", a: "executeUpdate() -> Devuelve un int (filas afectadas)", c: "int filas = stmt.executeUpdate(\"DELETE FROM t WHERE id=1\");" },
+  { q: "Pase lo que pase, la conexión JDBC debe cerrarse siempre. ¿En qué bloque lo pongo?", a: "En el bloque finally", c: "finally {\n  if(con != null) con.close();\n}" }
+];
+
+let currentCard = null;
+let cardsLearned = 0;
+const totalCards = deck.length;
+
+function loadNextCard() {
+  if (deck.length === 0) {
+    document.getElementById('qText').innerText = "¡MAZO COMPLETADO! 🎉";
+    document.getElementById('flashcard').onclick = null;
+    document.getElementById('controls').classList.remove('visible');
+    shootConfetti();
+    return;
+  }
+  // Shuffle/Pick random
+  const rIdx = Math.floor(Math.random() * deck.length);
+  currentCard = deck[rIdx];
+  
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('controls').classList.remove('visible');
+  
+  setTimeout(() => {
+    document.getElementById('qText').innerText = currentCard.q;
+    document.getElementById('aText').innerText = currentCard.a;
+    document.getElementById('aCode').innerText = currentCard.c;
+  }, 300); // Wait for unflip
+  
+  updateProgress();
+}
+
+function flipCard() {
+  if(deck.length === 0) return;
+  document.getElementById('flashcard').classList.add('flipped');
+  document.getElementById('controls').classList.add('visible');
+}
+
+function handleAnswer(knewIt) {
+  if (knewIt) {
+    // Remove from deck
+    deck = deck.filter(c => c.q !== currentCard.q);
+    cardsLearned++;
+    shootConfetti();
+  } else {
+    // Keep in deck, just load another one
+  }
+  loadNextCard();
+}
+
+function updateProgress() {
+  const pct = (cardsLearned / totalCards) * 100;
+  document.getElementById('pFill').style.width = pct + '%';
+  document.getElementById('sLearned').innerText = cardsLearned;
+  document.getElementById('sLeft').innerText = deck.length;
+}
+
+function shootConfetti() {
+  for(let i=0; i<20; i++) {
+    const conf = document.createElement('div');
+    conf.className = 'confetti';
+    conf.style.left = Math.random() * 100 + 'vw';
+    conf.style.backgroundColor = Math.random() > 0.5 ? 'var(--acc1)' : 'var(--acc2)';
+    document.body.appendChild(conf);
+    setTimeout(() => conf.remove(), 1000);
+  }
+}
+
+// Init
+loadNextCard();
+</script>
+
+</body>
+</html>

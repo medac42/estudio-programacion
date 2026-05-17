@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cap I · El Reino de las Redes</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080810;--s:#111120;--s2:#181830;--acc:#22d3ee;--green:#34d399;--yellow:#fbbf24;--text:#e8e8f0;--muted:#7a7a9a;--border:rgba(255,255,255,.06)}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7}
+a{color:var(--acc)}
+.w{max-width:760px;margin:0 auto;padding:24px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.88rem;margin-bottom:16px;text-decoration:none;transition:color .2s}.back:hover{color:var(--text)}
+.hero{text-align:center;padding:32px 0 28px}
+.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;background:linear-gradient(135deg,var(--acc),#67e8f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--muted);margin-top:6px}
+.narr{background:linear-gradient(135deg,rgba(34,211,238,.06),rgba(34,211,238,.02));border-left:3px solid var(--acc);padding:16px 20px;border-radius:0 12px 12px 0;margin:20px 0;font-style:italic;color:#b0b0d0}
+/* SKILL CARDS */
+.skill{background:var(--s);border:1px solid var(--border);border-radius:16px;margin:20px 0;overflow:hidden}
+.skill-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;transition:background .2s}
+.skill-head:hover{background:rgba(34,211,238,.05)}
+.skill-icon{font-size:1.6rem}
+.skill-name{font-weight:700;font-size:1rem;flex:1}
+.skill-tag{font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:10px;text-transform:uppercase;letter-spacing:1px;background:rgba(34,211,238,.12);color:var(--acc);border:1px solid rgba(34,211,238,.2)}
+.skill-toggle{color:var(--muted);font-size:1.1rem;transition:transform .3s}
+.skill.open .skill-toggle{transform:rotate(180deg)}
+.skill-body{display:none;padding:20px}
+.skill.open .skill-body{display:block}
+.skill-body p{margin-bottom:12px;color:#c0c0d8}
+.skill-body strong{color:var(--text)}
+.skill-body em{color:var(--acc)}
+.code{font-family:'JetBrains Mono',monospace;background:#0a0e18;border:1px solid var(--border);border-radius:10px;padding:14px;font-size:.82rem;color:#c9d1d9;margin:12px 0;line-height:1.7;overflow-x:auto}
+.kw{color:#ff7b72}.cls{color:#79c0ff}.str{color:#a5d6ff}.cmt{color:#8b949e}.num{color:#79c0ff}
+.analogy{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.15);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:.9rem}
+.analogy::before{content:'💡 ';font-size:1.1rem}
+.analogy strong{color:var(--yellow)}
+.key-point{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.15);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:.9rem}
+.key-point::before{content:'✅ '}
+.key-point strong{color:var(--green)}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{background:var(--s2);color:var(--acc);text-align:left;padding:10px 14px;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:1px}
+td{padding:10px 14px;border-bottom:1px solid var(--border);color:#c0c0d8}
+tr:hover td{background:rgba(34,211,238,.03)}
+.nav-bottom{display:flex;justify-content:space-between;padding:32px 0;gap:12px}
+.nav-btn{background:var(--s);border:1px solid var(--border);padding:12px 24px;border-radius:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:.9rem;transition:all .2s}
+.nav-btn:hover{border-color:var(--acc);color:var(--acc)}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--acc);z-index:100;transition:width .2s}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="w">
+<a href="historia.html" class="back">← Volver a capítulos</a>
+<div class="hero">
+<h1>🌐 Capítulo I: El Reino de las Redes</h1>
+<p>Lenguaje de Marcas · Redes, Protocolos, Web y Almacenamiento</p>
+</div>
+
+<div class="narr">Imagina que Internet es un reino inmenso. Cada vez que escribes una URL en tu navegador, envías un mensajero a través de caminos invisibles. Este capítulo te revelará cómo funciona cada paso de ese viaje mágico...</div>
+
+<!-- SKILL 1 -->
+<div class="skill open" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🌍</span><span class="skill-name">¿Cómo funciona Internet?</span><span class="skill-tag">Fundamental</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p>Cuando escribes una <strong>URL</strong> en tu <strong>navegador</strong>, ocurre una cadena de eventos:</p>
+<div class="code">1. Tu PC consulta al servidor <span class="cls">DNS</span> → obtiene la <span class="cls">dirección IP</span><br>2. Se establece conexión <span class="cls">HTTP</span> con el <span class="cls">servidor web</span><br>3. El servidor devuelve la página (<span class="cls">HTML</span> + <span class="cls">CSS</span> + <span class="cls">JS</span>)<br>4. Tu navegador la renderiza en pantalla</div>
+<div class="analogy"><strong>Analogía:</strong> Es como enviar una carta. La URL es la dirección postal, el DNS es la guía telefónica que traduce el nombre a números, y el servidor web es la oficina de correos que tiene tu paquete.</div>
+</div>
+</div>
+
+<!-- SKILL 2 -->
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">📡</span><span class="skill-name">Protocolos de Red: HTTP, FTP, SMTP</span><span class="skill-tag">Protocolos</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p>Un <strong>protocolo</strong> es un conjunto de reglas que definen cómo se comunican dos dispositivos.</p>
+<div class="table-wrap"><table>
+<tr><th>Protocolo</th><th>Función</th><th>Puerto</th></tr>
+<tr><td><strong>HTTP</strong></td><td>Transferir páginas web</td><td>80</td></tr>
+<tr><td><strong>HTTPS</strong></td><td>HTTP + cifrado seguro (candado 🔒)</td><td>443</td></tr>
+<tr><td><strong>FTP</strong></td><td>Transferir archivos entre equipos</td><td>21</td></tr>
+<tr><td><strong>SMTP</strong></td><td>Enviar correos electrónicos</td><td>25</td></tr>
+<tr><td><strong>DNS</strong></td><td>Traduce nombres de dominio → IPs</td><td>53</td></tr>
+<tr><td><strong>DHCP</strong></td><td>Asigna IPs automáticamente</td><td>67/68</td></tr>
+</table></div>
+<div class="key-point"><strong>Recuerda:</strong> HTTP transfiere webs, FTP transfiere archivos, DNS traduce nombres a IPs, DHCP asigna IPs automáticamente.</div>
+</div>
+</div>
+
+<!-- SKILL 3 -->
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🔀</span><span class="skill-name">TCP vs UDP</span><span class="skill-tag">Transporte</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<div class="table-wrap"><table>
+<tr><th></th><th>TCP</th><th>UDP</th></tr>
+<tr><td><strong>Tipo</strong></td><td>Orientado a conexión</td><td>No orientado a conexión</td></tr>
+<tr><td><strong>Garantía</strong></td><td>✅ Garantiza entrega ordenada</td><td>❌ Sin garantía de entrega</td></tr>
+<tr><td><strong>Velocidad</strong></td><td>Más lento</td><td>Más rápido</td></tr>
+<tr><td><strong>Uso</strong></td><td>Web, email, archivos</td><td>Streaming, videojuegos</td></tr>
+</table></div>
+<div class="analogy"><strong>Analogía:</strong> TCP es como enviar un paquete por correo certificado (confirmas que llegó). UDP es lanzar una pelota al vecino — más rápido, pero si no la pilla, mala suerte.</div>
+</div>
+</div>
+
+<!-- SKILL 4 -->
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🏗️</span><span class="skill-name">HTML, CSS y JavaScript</span><span class="skill-tag">Web</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<div class="table-wrap"><table>
+<tr><th>Tecnología</th><th>Función</th><th>Analogía</th></tr>
+<tr><td><strong>HTML</strong></td><td>Estructura y contenido</td><td>Los huesos del cuerpo 🦴</td></tr>
+<tr><td><strong>CSS</strong></td><td>Estilos y diseño visual</td><td>La ropa y maquillaje 👗</td></tr>
+<tr><td><strong>JavaScript</strong></td><td>Comportamiento e interactividad</td><td>Los músculos y cerebro 🧠</td></tr>
+</table></div>
+<p>⚠️ <strong>HTML NO es un lenguaje de programación</strong>. Es un lenguaje de <em>marcas</em> (HyperText Markup Language). No tiene bucles, condicionales ni lógica propia.</p>
+<p><strong>JavaScript</strong> SÍ es un lenguaje de programación. Se ejecuta en el <em>navegador del cliente</em>, no en el servidor. No es compilado, es interpretado.</p>
+</div>
+</div>
+
+<!-- SKILL 5 -->
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🔌</span><span class="skill-name">Redes LAN y puertos clave</span><span class="skill-tag">Infraestructura</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p><strong>LAN</strong> (Local Area Network): Red de área local que conecta dispositivos en espacio reducido (casa, aula, oficina).</p>
+<p><strong>Puertos estándar que debes memorizar:</strong></p>
+<div class="code">80  → HTTP<br>443 → HTTPS<br>21  → FTP<br>25  → SMTP<br>53  → DNS<br><span class="cmt">⚠️ 404 NO es un puerto — es un código de error HTTP ("no encontrado")</span></div>
+<div class="key-point"><strong>Truco examen:</strong> Si te preguntan qué NO es un puerto estándar y ves el 404, ¡ese es el intruso!</div>
+</div>
+</div>
+
+<!-- SKILL 6 -->
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">💾</span><span class="skill-name">Almacenamiento: SSD, HDD, RAM, ROM</span><span class="skill-tag">Hardware</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<div class="table-wrap"><table>
+<tr><th>Componente</th><th>Tipo</th><th>Clave</th></tr>
+<tr><td><strong>SSD</strong></td><td>Almacenamiento</td><td>Sin partes móviles, MÁS rápido</td></tr>
+<tr><td><strong>HDD</strong></td><td>Almacenamiento</td><td>Platos giratorios, más lento</td></tr>
+<tr><td><strong>RAM</strong></td><td>Memoria volátil</td><td>Se borran datos al apagar. Programas en ejecución</td></tr>
+<tr><td><strong>ROM</strong></td><td>Memoria solo lectura</td><td>Firmware del sistema. No se borra</td></tr>
+<tr><td><strong>USB</strong></td><td>Interfaz</td><td>Conectar periféricos externos</td></tr>
+</table></div>
+<div class="key-point"><strong>Trampas examen:</strong> MySQL NO es un sistema operativo (es un SGBD). Apache NO es un navegador (es un servidor web). Outlook NO es un navegador (es email).</div>
+</div>
+</div>
+
+<!-- SKILL 7 -->
+<div class="skill" onclick="this.classList.toggle('open')">
+<div class="skill-head"><span class="skill-icon">🍪</span><span class="skill-name">Cookies y conceptos web</span><span class="skill-tag">Web</span><span class="skill-toggle">▼</span></div>
+<div class="skill-body">
+<p><strong>Cookie:</strong> Pequeño archivo que un sitio web almacena en el navegador del usuario. Guarda sesiones, preferencias, etc.</p>
+<p><strong>URL:</strong> Dirección única que identifica un recurso en Internet.</p>
+<p><strong>Dominio:</strong> Nombre único que identifica un sitio web (ej: google.com).</p>
+<p><strong>Servidor web:</strong> Equipo que aloja páginas web y las entrega a los clientes que las solicitan (Apache, Nginx).</p>
+<p><strong>Navegadores web:</strong> Chrome, Firefox, Safari, Edge. <em>(Outlook NO es un navegador, es email)</em></p>
+</div>
+</div>
+
+<div class="nav-bottom">
+<a href="historia.html" class="nav-btn">← Capítulos</a>
+<a href="historia_cap2.html" class="nav-btn">Capítulo II →</a>
+</div>
+</div>
+<script>
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('prog').style.width=(window.scrollY/h*100)+'%';
+});
+</script>
+</body>
+</html>

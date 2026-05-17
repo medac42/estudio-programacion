@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SQL Ninja · EduGames</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a12;--s:#12121e;--s2:#1a1a2e;--acc:#ff6b6b;--green:#00d4aa;--yellow:#ffc94a;--blue:#4af0ff;--text:#e8e8f0;--muted:#8888a8;--border:rgba(255,255,255,0.08);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 50% at 80% 20%,rgba(255,107,107,0.10),transparent 60%);pointer-events:none;}
+.topbar{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;z-index:10;}
+.back{text-decoration:none;color:var(--muted);font-size:.88rem;}
+.back:hover{color:var(--text);}
+.hud{display:flex;gap:18px;}
+.hv{font-size:1.35rem;font-weight:800;text-align:center;}
+.hl{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;text-align:center;}
+.hero{text-align:center;padding:6px 24px 20px;z-index:1;}
+.hero h1{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;background:linear-gradient(135deg,var(--acc),#ffaa80);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px;}
+.hero p{color:var(--muted);font-size:.9rem;}
+.screen{width:100%;max-width:860px;padding:0 24px 48px;display:none;z-index:1;}
+.screen.active{display:block;}
+#ss{text-align:center;padding-top:10px;}
+.sc{background:var(--s);border:1px solid var(--border);border-radius:22px;padding:36px;max-width:560px;margin:0 auto;}
+.sc h2{font-size:1.7rem;font-weight:800;margin-bottom:10px;}
+.sc p{color:var(--muted);margin-bottom:24px;line-height:1.6;}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:24px;}
+.chip{background:rgba(255,107,107,0.12);border:1px solid rgba(255,107,107,0.3);color:var(--acc);padding:5px 13px;border-radius:20px;font-size:.78rem;font-weight:600;}
+.bp{background:linear-gradient(135deg,var(--acc),#ff9a6c);color:#fff;border:none;padding:13px 36px;border-radius:13px;font-family:'Outfit',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 8px 28px rgba(255,107,107,.35);}
+.bp:hover{transform:translateY(-2px);}
+.pbar{width:100%;height:5px;background:var(--s2);border-radius:5px;margin-bottom:20px;overflow:hidden;}
+.pf{height:100%;background:linear-gradient(90deg,var(--acc),var(--yellow));border-radius:5px;transition:width .4s;}
+.qp{background:var(--s);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:16px;}
+.qb{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--acc);margin-bottom:8px;}
+.qt{font-size:1.05rem;font-weight:600;line-height:1.5;}
+.code{font-family:'JetBrains Mono',monospace;background:#0d1117;border:1px solid var(--border);border-radius:9px;padding:13px;font-size:.82rem;color:#c9d1d9;margin-top:12px;line-height:1.65;}
+.kw{color:#ff7b72;}.fn{color:#d2a8ff;}.str{color:#a5d6ff;}.cmt{color:#8b949e;}.tb{color:#ffa657;}
+/* fill-blank */
+.fill-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:.9rem;line-height:2;}
+.blank{border:none;border-bottom:2px solid var(--acc);background:transparent;color:var(--acc);font-family:'JetBrains Mono',monospace;font-size:.9rem;width:120px;text-align:center;outline:none;padding:2px 4px;}
+.blank.ok{border-color:var(--green);color:var(--green);}
+.blank.err{border-color:var(--acc);color:var(--acc);}
+.check-btn{background:var(--acc);color:#fff;border:none;padding:10px 28px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;margin-top:12px;transition:all .2s;}
+.check-btn:hover{filter:brightness(1.1);}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+@media(max-width:540px){.opts{grid-template-columns:1fr;}}
+.opt{background:var(--s2);border:1px solid var(--border);color:var(--text);padding:12px 15px;border-radius:12px;font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;text-align:left;transition:all .2s;}
+.opt:hover:not(:disabled){border-color:var(--acc);background:rgba(255,107,107,.1);transform:translateX(3px);}
+.opt.correct{background:rgba(0,212,170,.13);border-color:var(--green);color:var(--green);}
+.opt.wrong{background:rgba(255,107,107,.13);border-color:var(--acc);color:var(--acc);}
+.fb{padding:11px 15px;border-radius:10px;font-size:.86rem;font-weight:600;margin-top:11px;display:none;}
+.fb.show{display:block;}
+.fb.ok{background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.3);color:var(--green);}
+.fb.bad{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);color:var(--acc);}
+.nb{display:none;width:100%;margin-top:13px;background:var(--acc);color:#fff;border:none;padding:12px;border-radius:12px;font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.nb:hover{filter:brightness(1.1);}
+.nb.show{display:block;}
+#sr{text-align:center;padding-top:20px;}
+.rc{background:var(--s);border:1px solid var(--border);border-radius:22px;padding:38px;max-width:500px;margin:0 auto;}
+.re{font-size:3.8rem;margin-bottom:14px;}
+.rs{font-size:3rem;font-weight:900;background:linear-gradient(135deg,var(--acc),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.rm{color:var(--muted);margin:8px 0 22px;line-height:1.5;}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;}
+.ri{background:var(--s2);border-radius:11px;padding:12px;}
+.rv{font-size:1.4rem;font-weight:800;}
+.rl{font-size:.68rem;color:var(--muted);text-transform:uppercase;}
+.br{display:flex;gap:10px;justify-content:center;}
+.bs{background:var(--s2);border:1px solid var(--border);color:var(--text);padding:10px 20px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:.86rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .2s;}
+.bs:hover{border-color:var(--acc);color:var(--acc);}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="index.html" class="back">← Inicio</a>
+  <div class="hud">
+    <div><div class="hv" id="sv" style="color:var(--acc)">0</div><div class="hl">Puntos</div></div>
+    <div><div class="hv" id="qn" style="color:var(--yellow)">1/14</div><div class="hl">Pregunta</div></div>
+    <div><div class="hv" id="tv" style="color:var(--blue)">20</div><div class="hl">Seg</div></div>
+  </div>
+</div>
+<div class="hero">
+  <h1>🗄️ SQL Ninja · JDBC Battle</h1>
+  <p>Tema 18 · Bases de Datos Relacionales · JDBC · SELECT, INSERT, DELETE, UPDATE</p>
+</div>
+
+<div class="screen active" id="ss">
+  <div class="sc">
+    <h2>¡Derrota a los bugs SQL!</h2>
+    <p>14 preguntas sobre bases de datos relacionales, API JDBC, sentencias SQL y ResultSet. Completa huecos y elige la respuesta correcta.</p>
+    <div class="chips">
+      <span class="chip">SELECT</span><span class="chip">INSERT</span><span class="chip">DELETE</span>
+      <span class="chip">UPDATE</span><span class="chip">JDBC</span><span class="chip">ResultSet</span>
+      <span class="chip">Connection</span><span class="chip">Statement</span>
+    </div>
+    <button class="bp" onclick="startGame()">🚀 Comenzar</button>
+  </div>
+</div>
+
+<div class="screen" id="sg">
+  <div class="pbar"><div class="pf" id="pf" style="width:0%"></div></div>
+  <div class="qp">
+    <div class="qb" id="qb">Tipo</div>
+    <div class="qt" id="qt">Pregunta</div>
+    <div class="code" id="qcode" style="display:none"></div>
+  </div>
+  <div id="aa"></div>
+  <div class="fb" id="fb"></div>
+  <button class="nb" id="nb" onclick="nextQ()">Siguiente →</button>
+</div>
+
+<div class="screen" id="sr">
+  <div class="rc">
+    <div class="re" id="re">🏆</div>
+    <div class="rs" id="rs">0 pts</div>
+    <div class="rm" id="rm"></div>
+    <div class="rg">
+      <div class="ri"><div class="rv" id="rc2" style="color:var(--green)">0</div><div class="rl">Correctas</div></div>
+      <div class="ri"><div class="rv" id="rw" style="color:var(--acc)">0</div><div class="rl">Falladas</div></div>
+    </div>
+    <div class="br">
+      <button class="bs" onclick="restartGame()">🔄 Repetir</button>
+      <a href="index.html" class="bs">🏠 Inicio</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const qs=[
+  {type:"Concepto",text:"¿Qué significa SGBD?",code:null,opts:["Sistema de Gestión de Bases de Datos","Software de Gestión Binaria de Datos","Servidor Global de Bases Digitales","Sistema General de Búsqueda de Datos"],correct:0,exp:"SGBD = Sistema Gestor de Bases de Datos (MySQL, PostgreSQL, Oracle, etc.)"},
+  {type:"Concepto",text:"¿En qué paquete Java está incluida la API JDBC?",code:null,opts:["java.database","javax.sql","java.sql","java.jdbc"],correct:2,exp:"La API JDBC se encuentra en el paquete java.sql, con clases como Connection, Statement y ResultSet."},
+  {type:"Código",text:"¿Qué clase permite crear la conexión a la BD en JDBC?",code:`<span class="fn">Connection</span> con = <span class="tb">DriverManager</span>.getConnection(url, user, pass);`,opts:["ConnectionFactory","DriverManager","DBManager","SQLConnector"],correct:1,exp:"DriverManager.getConnection() crea la conexión. Recibe la URL, usuario y contraseña como parámetros."},
+  {type:"SQL",text:"¿Qué sentencia SQL se usa para CONSULTAR datos?",code:null,opts:["FETCH","GET","SELECT","QUERY"],correct:2,exp:"SELECT es el comando SQL para consultar datos. Ejemplo: SELECT * FROM persona WHERE edad >= 18"},
+  {type:"Código",text:"¿Qué método ejecuta una sentencia SELECT en JDBC?",code:`<span class="tb">ResultSet</span> rs = stmt.___(<span class="str">"SELECT * FROM alumnos"</span>);`,opts:["execute()","executeUpdate()","executeQuery()","runQuery()"],correct:2,exp:"executeQuery() se usa para SELECT y devuelve un ResultSet. executeUpdate() se usa para INSERT/UPDATE/DELETE."},
+  {type:"SQL",text:"¿Qué sentencia SQL inserta un nuevo registro?",code:`___ <span class="kw">INTO</span> Alumno (DNI, nombre) <span class="kw">VALUES</span> (<span class="str">'12A'</span>, <span class="str">'Ana'</span>)`,opts:["ADD","INSERT","CREATE","PUT"],correct:1,exp:"INSERT INTO tabla (columnas) VALUES (valores) añade una nueva fila a la tabla."},
+  {type:"Código",text:"¿Qué método se usa para INSERT/UPDATE/DELETE en JDBC?",code:`<span class="kw">int</span> filas = stmt.<span class="fn">___</span>(sql_delete);`,opts:["executeQuery()","runSQL()","executeUpdate()","execute()"],correct:2,exp:"executeUpdate() devuelve el número de filas afectadas. Se usa para INSERT, UPDATE y DELETE."},
+  {type:"SQL",text:"¿Cuál es el peligro de un DELETE sin cláusula WHERE?",code:`<span class="kw">DELETE FROM</span> persona; <span class="cmt">-- ¡sin WHERE!</span>`,opts:["Lanza SQLException","Borra solo la primera fila","Borra TODOS los registros de la tabla","No hace nada"],correct:2,exp:"Un DELETE sin WHERE elimina TODOS los registros. Siempre usa WHERE para limitar qué filas se borran."},
+  {type:"SQL",text:"¿Qué sentencia SQL modifica datos existentes?",code:`___ persona <span class="kw">SET</span> edad=<span class="str">'20'</span> <span class="kw">WHERE</span> nombre <span class="kw">LIKE</span> <span class="str">'F%'</span>`,opts:["MODIFY","EDIT","CHANGE","UPDATE"],correct:3,exp:"UPDATE tabla SET columna=valor WHERE condición. Modifica filas existentes que cumplen la condición."},
+  {type:"ResultSet",text:"¿Qué hace el método next() del ResultSet?",code:`<span class="kw">while</span>(rs.<span class="fn">next</span>()){\n  <span class="cmt">// procesar fila</span>\n}`,opts:["Cierra el ResultSet","Vuelve al inicio","Avanza al siguiente registro y devuelve false si no hay más","Elimina el registro actual"],correct:2,exp:"next() mueve el cursor a la siguiente fila. Devuelve true si hay fila, false si se acabaron los resultados."},
+  {type:"Excepción",text:"¿Qué excepción principal debe capturarse al usar JDBC?",code:null,opts:["IOException","NullPointerException","SQLException","DatabaseException"],correct:2,exp:"SQLException es la excepción base de JDBC. Se lanza por conexiones fallidas, SQL incorrecto, permisos, etc."},
+  {type:"Concepto",text:"¿Cuál es la URL de conexión MySQL en JDBC?",code:null,opts:[`"jdbc:mysql://localhost/miBD"`,"mysql://localhost/miBD","jdbc://mysql/localhost/miBD","localhost:3306/miBD"],correct:0,exp:'El formato es "jdbc:mysql://servidor/baseDeDatos". Para local usa localhost como servidor.'},
+  {type:"ResultSet",text:"¿Qué tipo de ResultSet permite moverse hacia adelante Y atrás?",code:null,opts:["TYPE_FORWARD_ONLY","TYPE_SCROLL_INSENSITIVE","TYPE_STATIC","TYPE_BIDIRECTIONAL"],correct:1,exp:"TYPE_SCROLL_INSENSITIVE permite moverse en ambas direcciones. TYPE_FORWARD_ONLY solo avanza. TYPE_SCROLL_SENSITIVE también es bidireccional pero refleja cambios externos."},
+  {type:"Concepto",text:"¿Cómo se cierra correctamente una conexión JDBC?",code:null,opts:["connection.end()","connection.disconnect()","connection.close()","connection.stop()"],correct:2,exp:"connection.close() libera la conexión con la BD. Debe hacerse en el bloque finally para garantizar que siempre se ejecute."},
+];
+
+let cur=0,score=0,corr=0,bad=0,timer=null,tl=20;
+
+function startGame(){
+  document.getElementById('ss').classList.remove('active');
+  document.getElementById('sg').classList.add('active');
+  cur=0;score=0;corr=0;bad=0;showQ();
+}
+function showQ(){
+  const q=qs[cur];
+  document.getElementById('qb').textContent=q.type;
+  document.getElementById('qt').textContent=q.text;
+  const ce=document.getElementById('qcode');
+  if(q.code){ce.style.display='block';ce.innerHTML=q.code;}else ce.style.display='none';
+  document.getElementById('pf').style.width=(cur/qs.length*100)+'%';
+  document.getElementById('qn').textContent=`${cur+1}/${qs.length}`;
+  const aa=document.getElementById('aa');
+  aa.innerHTML='<div class="opts"></div>';
+  const og=aa.querySelector('.opts');
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=o;b.onclick=()=>ans(i);og.appendChild(b);
+  });
+  document.getElementById('fb').className='fb';
+  document.getElementById('nb').className='nb';
+  startT();
+}
+function startT(){
+  clearInterval(timer);tl=20;
+  const tv=document.getElementById('tv');
+  tv.textContent=20;tv.style.color='var(--blue)';
+  timer=setInterval(()=>{
+    tl--;tv.textContent=tl;
+    if(tl<=5)tv.style.color='var(--acc)';
+    if(tl<=0){clearInterval(timer);timeout();}
+  },1000);
+}
+function timeout(){
+  bad++;
+  const q=qs[cur];
+  document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('correct');});
+  showFb(false,'⏰ Tiempo agotado · '+q.exp);
+  document.getElementById('nb').classList.add('show');
+}
+function ans(idx){
+  clearInterval(timer);
+  const q=qs[cur];
+  const btns=document.querySelectorAll('.opt');
+  btns.forEach(b=>b.disabled=true);
+  btns[q.correct].classList.add('correct');
+  if(idx===q.correct){const pts=100+tl*5;score+=pts;corr++;showFb(true,'✅ ¡Correcto! +'+pts+' pts · '+q.exp);}
+  else{btns[idx].classList.add('wrong');bad++;showFb(false,'❌ Incorrecto · '+q.exp);}
+  document.getElementById('sv').textContent=score;
+  document.getElementById('nb').classList.add('show');
+}
+function showFb(ok,msg){const el=document.getElementById('fb');el.textContent=msg;el.className='fb show '+(ok?'ok':'bad');}
+function nextQ(){cur++;if(cur>=qs.length)showResult();else showQ();}
+function showResult(){
+  document.getElementById('sg').classList.remove('active');
+  document.getElementById('sr').classList.add('active');
+  document.getElementById('rs').textContent=score+' pts';
+  document.getElementById('rc2').textContent=corr;
+  document.getElementById('rw').textContent=bad;
+  const pct=Math.round(corr/qs.length*100);
+  const msgs=[['😅','Repasa JDBC y las sentencias SQL.'],['🤔','Buen inicio, sigue practicando.'],['👍','¡Bien! Tienes buena base en bases de datos.'],['🌟','¡Excelente trabajo con JDBC!'],['🏆','¡PERFECTO! Eres un SQL Ninja 🥷']];
+  const i=Math.min(Math.floor(pct/20),4);
+  document.getElementById('re').textContent=msgs[i][0];
+  document.getElementById('rm').textContent=`${pct}% correctas. ${msgs[i][1]}`;
+}
+function restartGame(){
+  document.getElementById('sr').classList.remove('active');
+  document.getElementById('ss').classList.add('active');
+}
+</script>
+</body>
+</html>
